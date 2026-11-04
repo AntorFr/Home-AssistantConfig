@@ -17,19 +17,18 @@ Un sélecteur **« Ambiance maison »** permet de choisir l'ambiance globale, pa
 | Ambiance | Effet |
 |---|---|
 | **Normal** | Thème des interrupteurs tactiles : **Default** |
-| **Noël** | Thème des interrupteurs tactiles : **Christmas** |
+| **Noël** | Thème des interrupteurs tactiles : **Christmas** ; décor de Noël sur l'écran de veille des tablettes et sur les horloges à LED |
 | **Réveillon** | Thème des interrupteurs tactiles : **Explore the Stars** |
 | **Halloween** | Thème des interrupteurs tactiles : **Halloween** ; décor Halloween sur l'écran de veille des tablettes et sur les horloges à LED |
 
 Ce réglage agit sur le **thème de tous les interrupteurs tactiles** de la maison (couleurs, effets, sons) et sur le sélecteur **« Ambiance »** de chaque tablette murale et de chaque horloge à LED (chambre d'Émilie, bibliothèque de Timothée) :
 
-- **tablettes** : en Halloween, leur horloge de veille se décore (citrouille, chauves-souris, fantôme) et leurs écrans passent en violet nuit, heure et onglet actif en orange ;
-- **horloges à LED** : en Halloween, en mode « Heure », une citrouille éclairée à la bougie remplace l'icône d'horloge. Toutes les une à deux minutes, un personnage passe sur l'heure :
-    - un fantôme,
-    - une chauve-souris,
-    - une araignée au bout de son fil,
-    - une sorcière sur son balai,
-    - deux yeux verts à la place des deux-points.
+- **tablettes** :
+    - en Halloween, leur horloge de veille se décore (citrouille, chauves-souris, fantôme) et leurs écrans passent en violet nuit, heure et onglet actif en orange. Si le clic tactile est activé, un appui sur l'écran fait le bruit d'os des interrupteurs ;
+    - en Noël, leurs écrans passent en bleu nuit d'hiver, heure dorée et onglet actif en rouge. L'horloge de veille se décore d'un sapin aux boules qui changent de couleur, d'un cadeau et de flocons qui tombent. Sous la date, elle compte les jours jusqu'à Noël, puis affiche « C'est ce soir ! » le 24 décembre et « Joyeux Noël ! » le 25. Si le clic tactile est activé, un appui sur l'écran fait sonner la clochette des interrupteurs ;
+- **horloges à LED**, en mode « Heure » :
+    - en Halloween, une citrouille éclairée à la bougie remplace l'icône d'horloge. Toutes les une à deux minutes, un personnage passe sur l'heure : un fantôme, une chauve-souris, une araignée au bout de son fil, une sorcière sur son balai, ou deux yeux verts à la place des deux-points ;
+    - en Noël, un sapin dont les guirlandes changent de couleur remplace l'icône d'horloge. Toutes les une à deux minutes, quelque chose passe sur l'heure : le traîneau du Père Noël, une chute de neige, une guirlande qui s'allume au-dessus de l'heure, une étoile filante, ou un bonhomme de neige.
 
   L'heure garde la couleur donnée par la [routine des enfants](../routines/enfants.md). Quand l'horloge est baissée (heure du coucher), elle reste sobre.
 
