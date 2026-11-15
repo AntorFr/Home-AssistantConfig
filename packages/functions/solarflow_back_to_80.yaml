@@ -50,24 +50,44 @@ automation:
     maison, puis restaure ses réglages d'avant.
   mode: single
   max_exceeded: silent
+  # Uniquement des déclencheurs événementiels : chaque condition de démarrage ou
+  # d'arrêt est couverte par un changement d'état de l'entité qui la porte, avec
+  # une durée de confirmation pour ne pas réagir à une valeur qui oscille.
+  # Démarrage de HA et rechargement des automatisations : évaluer l'état initial,
+  # qu'aucun changement ne signalera.
   triggers:
     - trigger: homeassistant
       event: start
+    - trigger: event
+      event_type: automation_reloaded
+    # Même confirmation de 10 s que l'orchestration des jours rouges.
+    - trigger: state
+      entity_id: sensor.template_teleinfo_periode_tarifaire
+      to: ~
+      for:
+        seconds: 10
     - trigger: state
       entity_id:
-        - sensor.template_teleinfo_periode_tarifaire
         - sensor.linky_couleur_actuelle
         - sensor.rte_tempo_prochaine_couleur
         - sensor.solarflow_800_pro_soc_status
       to: ~
+      for:
+        minutes: 1
     - trigger: numeric_state
       entity_id: sensor.solarflow_800_pro_electric_level
       above: 80
+      for:
+        minutes: 5
     - trigger: numeric_state
       entity_id: sensor.solarflow_800_pro_electric_level
       below: 81
-    - trigger: time_pattern
-      minutes: "/15"
+      for:
+        minutes: 2
+    # Remise à zéro à la main de la décharge en cours : réévaluer aussitôt.
+    - trigger: state
+      entity_id: input_boolean.solarflow_decharge_80_en_cours
+      to: "off"
   conditions: []
   actions:
     - variables:

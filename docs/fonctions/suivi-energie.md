@@ -112,7 +112,14 @@ La décharge s'arrête dès que **l'une** de ces situations se présente :
 
 À l'arrêt, la batterie retrouve le **mode de fonctionnement AC** et la **limite de sortie** qu'elle avait avant la décharge. Si la décharge n'est pas terminée au passage en heures creuses, elle reprend aux heures pleines suivantes.
 
-La situation est réévaluée **toutes les 15 minutes**, à chaque changement de période tarifaire ou de couleur Tempo, et au redémarrage du système domotique. Une décharge en cours est mémorisée et survit à ce redémarrage.
+La situation est réévaluée **à chaque changement** qui peut faire démarrer ou arrêter la décharge, une fois ce changement confirmé :
+
+- changement de période tarifaire, confirmé pendant **10 secondes**,
+- changement de couleur Tempo du jour ou du lendemain, début ou fin d'auto-calibration, confirmés pendant **1 minute**,
+- passage de la batterie **au-dessus de 80 %**, confirmé pendant **5 minutes**,
+- retour de la batterie à **80 % ou moins**, confirmé pendant **2 minutes**.
+
+Elle l'est aussi au redémarrage du système domotique et au rechargement de ses automatisations. Une décharge en cours est mémorisée et survit à ce redémarrage. Marquer à la main la décharge comme terminée provoque une nouvelle évaluation immédiate.
 
 ## Utilisée par
 
