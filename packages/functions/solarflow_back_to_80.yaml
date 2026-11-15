@@ -1,0 +1,138 @@
+###############################################
+# Batterie photovoltaïque (SolarFlow 800 Pro) : retour à 80 % hors jours rouges
+#
+# Pourquoi : la SolarFlow fait d'elle-même une auto-calibration mensuelle qui la
+# recharge à 100 % depuis le secteur, quelle que soit sa limite de charge (vu le
+# 2026-11-06 : 80 -> 100 % à ~1000 W). Ensuite elle restait des semaines à
+# 95-100 %, puisqu'en dehors des jours rouges elle ne débite rien.
+#
+# Règle : en heures pleines, si le jour en cours ET le lendemain sont bleus ou
+# blancs, et hors auto-calibration, une batterie au-dessus de 80 % débite 400 W
+# vers la maison jusqu'à 80 %. On restaure ensuite le mode AC et la limite de
+# sortie d'avant la décharge.
+#
+# 400 W : la maison ne descend quasiment jamais sous ~1,2 kVA en heures pleines
+# (1er centile 1 228 VA, semaine du 07 au 14/11/2026), donc rien ne part sur
+# le réseau ; 100 -> 80 % (~1,15 kWh) en ~3 h.
+#
+# Robustesse : l'état « décharge en cours » et les réglages d'avant vivent dans
+# des entrées persistantes, pour survivre à un redémarrage de HA. Démarrage
+# exigeant (tout doit être connu et favorable), arrêt seulement sur un signal
+# explicite (HC, rouge annoncé, calibration, 80 % atteint) : une indisponibilité
+# passagère d'un capteur ne fait pas osciller la décharge.
+###############################################
+input_boolean:
+  solarflow_decharge_80_en_cours:
+    name: SolarFlow - Décharge vers 80 % en cours
+    icon: mdi:battery-arrow-down
+
+input_text:
+  solarflow_decharge_80_mode_avant:
+    name: SolarFlow - Mode AC avant décharge
+    max: 20
+
+input_number:
+  solarflow_decharge_80_sortie_avant:
+    name: SolarFlow - Limite de sortie avant décharge
+    min: 0
+    max: 800
+    step: 1
+    unit_of_measurement: W
+    mode: box
+
+automation:
+###############################################
+- id: energie_solarflow_retour_80
+  alias: Function - Energie - SolarFlow retour à 80 %
+  description: >-
+    Hors jour rouge et hors veille de jour rouge, en heures pleines, fait
+    redescendre la batterie photovoltaïque à 80 % en débitant 400 W vers la
+    maison, puis restaure ses réglages d'avant.
+  mode: single
+  max_exceeded: silent
+  triggers:
+    - trigger: homeassistant
+      event: start
+    - trigger: state
+      entity_id:
+        - sensor.template_teleinfo_periode_tarifaire
+        - sensor.linky_couleur_actuelle
+        - sensor.rte_tempo_prochaine_couleur
+        - sensor.solarflow_800_pro_soc_status
+      to: ~
+    - trigger: numeric_state
+      entity_id: sensor.solarflow_800_pro_electric_level
+      above: 80
+    - trigger: numeric_state
+      entity_id: sensor.solarflow_800_pro_electric_level
+      below: 81
+    - trigger: time_pattern
+      minutes: "/15"
+  conditions: []
+  actions:
+    - variables:
+        niveau: "{{ states('sensor.solarflow_800_pro_electric_level') | int(-1) }}"
+        en_cours: "{{ is_state('input_boolean.solarflow_decharge_80_en_cours', 'on') }}"
+        peut_demarrer: >-
+          {{ is_state('sensor.template_teleinfo_periode_tarifaire', 'HP')
+             and states('sensor.linky_couleur_actuelle') in ['bleu', 'blanc']
+             and states('sensor.rte_tempo_prochaine_couleur') in ['Bleu', 'Blanc']
+             and is_state('sensor.solarflow_800_pro_soc_status', '0')
+             and niveau > 80 }}
+        doit_arreter: >-
+          {{ is_state('sensor.template_teleinfo_periode_tarifaire', 'HC')
+             or is_state('sensor.linky_couleur_actuelle', 'rouge')
+             or is_state('sensor.rte_tempo_prochaine_couleur', 'Rouge')
+             or is_state('sensor.solarflow_800_pro_soc_status', '1')
+             or (niveau >= 0 and niveau <= 80) }}
+    - choose:
+        - alias: Démarrer la décharge vers 80 %
+          conditions:
+            - "{{ not en_cours and peut_demarrer }}"
+          sequence:
+            # Mémoriser les réglages d'avant, puis marquer la décharge en cours
+            # AVANT de toucher la batterie : si l'appel à la batterie échoue, la
+            # restauration au prochain arrêt remettra quand même les bonnes valeurs.
+            - action: input_text.set_value
+              target:
+                entity_id: input_text.solarflow_decharge_80_mode_avant
+              data:
+                value: "{{ states('select.solarflow_800_pro_ac_mode') }}"
+            - action: input_number.set_value
+              target:
+                entity_id: input_number.solarflow_decharge_80_sortie_avant
+              data:
+                value: "{{ states('number.solarflow_800_pro_output_limit') | float(0) }}"
+            - action: input_boolean.turn_on
+              target:
+                entity_id: input_boolean.solarflow_decharge_80_en_cours
+            - action: select.select_option
+              target:
+                entity_id: select.solarflow_800_pro_ac_mode
+              data:
+                option: output
+            - action: number.set_value
+              target:
+                entity_id: number.solarflow_800_pro_output_limit
+              data:
+                value: 400
+        - alias: Arrêter la décharge et restaurer les réglages d'avant
+          conditions:
+            - "{{ en_cours and doit_arreter }}"
+          sequence:
+            - action: number.set_value
+              target:
+                entity_id: number.solarflow_800_pro_output_limit
+              data:
+                value: "{{ states('input_number.solarflow_decharge_80_sortie_avant') | float(0) }}"
+            - if:
+                - "{{ states('input_text.solarflow_decharge_80_mode_avant') in (state_attr('select.solarflow_800_pro_ac_mode', 'options') or []) }}"
+              then:
+                - action: select.select_option
+                  target:
+                    entity_id: select.solarflow_800_pro_ac_mode
+                  data:
+                    option: "{{ states('input_text.solarflow_decharge_80_mode_avant') }}"
+            - action: input_boolean.turn_off
+              target:
+                entity_id: input_boolean.solarflow_decharge_80_en_cours

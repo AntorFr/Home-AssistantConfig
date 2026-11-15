@@ -1,15 +1,16 @@
-<!-- source: package:packages/functions/energy_monitor.yaml -->
+<!-- source: package:packages/functions/energy_monitor.yaml, package:packages/functions/solarflow_back_to_80.yaml -->
 
 # Suivi de l'énergie
 
 ## But
 
-Mesurer la **consommation cumulée d'énergie** d'un certain nombre de **prises pilotées** de la maison, et **adapter le fonctionnement** de la maison aux **jours rouges Tempo** (basculement de mode du chauffage, de l'eau chaude, des batteries de stockage, et coupure des appareils non essentiels en heure pleine).
+Mesurer la **consommation cumulée d'énergie** d'un certain nombre de **prises pilotées** de la maison, et **adapter le fonctionnement** de la maison aux **jours rouges Tempo** (basculement de mode du chauffage, de l'eau chaude, des batteries de stockage, et coupure des appareils non essentiels en heure pleine). En dehors des jours rouges, la **batterie photovoltaïque** est ramenée à **80 %** quand elle dépasse ce niveau.
 
 ## Périmètre
 
 - mesure d'énergie pour un ensemble de prises individuelles (ordinateurs du bureau, télévision du salon, mezzanine, prises diverses du bureau, prise du bureau dans la chambre d'Émilie, etc.),
-- orchestration automatique des équipements lors des transitions liées au tarif **Tempo Rouge**.
+- orchestration automatique des équipements lors des transitions liées au tarif **Tempo Rouge**,
+- retour à 80 % de la batterie photovoltaïque en dehors des jours rouges.
 
 ## Règles de fonctionnement
 
@@ -87,6 +88,31 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 - bascule du **convecteur prise « petit Mars »** en mode « Normal »,
 - **allumage** du chauffage de la pompe à chaleur,
 - réglage de la **consigne d'eau chaude** à **55 °C** en mode performance (la maison vérifie que la consigne lue est revenue à 53 °C, à 2 °C près).
+
+### Retour à 80 % de la batterie photovoltaïque
+
+<!-- source: automation:energie_solarflow_retour_80, input_boolean:solarflow_decharge_80_en_cours -->
+
+En dehors des jours rouges, la batterie photovoltaïque ne reste pas chargée au-dessus de **80 %**. Quand elle dépasse ce niveau, la maison la fait **débiter 400 W vers la maison** jusqu'à ce qu'elle revienne à **80 %**.
+
+La décharge ne démarre que si **toutes** ces conditions sont réunies :
+
+- la maison est en **heures pleines**,
+- le **jour en cours** est **bleu ou blanc**,
+- le **lendemain** est annoncé **bleu ou blanc**,
+- la batterie n'est **pas en cours d'auto-calibration**,
+- son niveau est **au-dessus de 80 %**.
+
+La décharge s'arrête dès que **l'une** de ces situations se présente :
+
+- la batterie est revenue à **80 %** ou moins,
+- la maison passe en **heures creuses**,
+- le jour en cours ou le lendemain est **rouge**,
+- la batterie **commence une auto-calibration**.
+
+À l'arrêt, la batterie retrouve le **mode de fonctionnement AC** et la **limite de sortie** qu'elle avait avant la décharge. Si la décharge n'est pas terminée au passage en heures creuses, elle reprend aux heures pleines suivantes.
+
+La situation est réévaluée **toutes les 15 minutes**, à chaque changement de période tarifaire ou de couleur Tempo, et au redémarrage du système domotique. Une décharge en cours est mémorisée et survit à ce redémarrage.
 
 ## Utilisée par
 
