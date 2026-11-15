@@ -91,11 +91,11 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 
 ### Retour à 80 % de la batterie photovoltaïque
 
-<!-- source: automation:energie_solarflow_retour_80, input_boolean:solarflow_decharge_80_en_cours -->
+<!-- source: automation:energie_solarflow_retour_80 -->
 
-En dehors des jours rouges, la batterie photovoltaïque ne reste pas chargée au-dessus de **80 %**. Quand elle dépasse ce niveau, la maison la fait **débiter 400 W vers la maison** jusqu'à ce qu'elle revienne à **80 %**.
+En dehors des jours rouges, la batterie photovoltaïque ne reste pas chargée au-dessus de **80 %**. Quand elle dépasse ce niveau, la maison la fait **débiter 200 W vers la maison** jusqu'à ce qu'elle revienne à **80 %**. Cela arrive surtout après son **auto-calibration** mensuelle, qui la recharge à 100 %.
 
-La décharge ne démarre que si **toutes** ces conditions sont réunies :
+La batterie débite 200 W (mode de fonctionnement AC : sortie) quand **toutes** ces conditions sont réunies :
 
 - la maison est en **heures pleines**,
 - le **jour en cours** est **bleu ou blanc**,
@@ -103,23 +103,22 @@ La décharge ne démarre que si **toutes** ces conditions sont réunies :
 - la batterie n'est **pas en cours d'auto-calibration**,
 - son niveau est **au-dessus de 80 %**.
 
-La décharge s'arrête dès que **l'une** de ces situations se présente :
+Sa sortie revient à **0 W** dans l'un de ces cas :
 
-- la batterie est revenue à **80 %** ou moins,
-- la maison passe en **heures creuses**,
-- le jour en cours ou le lendemain est **rouge**,
-- la batterie **commence une auto-calibration**.
+- la batterie est revenue à **80 %** ou moins, sauf un jour rouge, où c'est l'orchestration ci-dessus qui pilote la sortie,
+- la batterie **commence une auto-calibration**, pour la laisser se faire.
 
-À l'arrêt, la batterie retrouve le **mode de fonctionnement AC** et la **limite de sortie** qu'elle avait avant la décharge. Si la décharge n'est pas terminée au passage en heures creuses, elle reprend aux heures pleines suivantes.
+Une décharge commencée continue en heures creuses jusqu'à 80 %. La règle ne mémorise rien : à chaque évaluation, elle regarde l'état de la batterie et de la maison, et renvoie la consigne attendue si elle n'est pas appliquée. Un réglage fait à la main est donc remplacé dès que l'une des deux situations ci-dessus se présente.
 
 La situation est réévaluée **à chaque changement** qui peut faire démarrer ou arrêter la décharge, une fois ce changement confirmé :
 
 - changement de période tarifaire, confirmé pendant **10 secondes**,
-- changement de couleur Tempo du jour ou du lendemain, début ou fin d'auto-calibration, confirmés pendant **1 minute**,
-- passage de la batterie **au-dessus de 80 %**, confirmé pendant **5 minutes**,
+- changement de couleur Tempo du jour ou du lendemain, confirmé pendant **1 minute**,
+- batterie **au-dessus de 80 %** depuis **1 heure**, ou auto-calibration **terminée depuis 1 heure**,
+- **début** d'une auto-calibration, immédiatement,
 - retour de la batterie à **80 % ou moins**, confirmé pendant **2 minutes**.
 
-Elle l'est aussi au redémarrage du système domotique et au rechargement de ses automatisations. Une décharge en cours est mémorisée et survit à ce redémarrage. Marquer à la main la décharge comme terminée provoque une nouvelle évaluation immédiate.
+Elle l'est aussi au redémarrage du système domotique et au rechargement de ses automatisations.
 
 ## Utilisée par
 
