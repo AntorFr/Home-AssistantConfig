@@ -66,6 +66,9 @@ script:
         - toilettes_etage
         - piscine
         - garage
+        - garage_1
+        - garage_3
+        - escalier
         - mezzanine
         - salle_de_douche
         - buanderie

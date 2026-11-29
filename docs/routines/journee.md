@@ -145,14 +145,14 @@ Quand une activité est détectée dans la maison entre **5h00 et 6h29**, à con
 
 ## Déroulé du coucher
 
-<!-- source: automation:routine_night, script:routine_sleep_mode -->
+<!-- source: automation:routine_night, script:routine_sleep_mode, script:routine_night_all_light_turn_off -->
 
 Quand le mode nuit s'active, la maison :
 
 - passe en phase **« Nuit »**,
 - envoie un message **« Bonne nuit »** sur le téléphone de Sébastien,
 - exécute en parallèle :
-    - extinction des éclairages (variante nuit, qui laisse le sapin allumé en mode Noël et n'éteint pas la chambre d'amis si le mode invité est actif),
+    - extinction des éclairages : les mêmes pièces qu'au [départ](depart.md#extinction-des-éclairages), sauf les éclairages extérieurs ; la chambre d'amis n'est éteinte que si le mode invité est inactif, et le sapin est éteint aussi en mode Noël,
     - arrêt de la lecture sur l'ensemble des enceintes,
     - mise hors tension des prises portant l'étiquette « à couper la nuit » (avec attente fin d'impression 3D si nécessaire),
     - extinction de la couverture chauffante des deux occupants si elle est étiquetée à couper la nuit,
