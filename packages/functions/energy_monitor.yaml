@@ -143,17 +143,17 @@ script:
             - default_on
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_soc_maximum
+          entity_id: number.ace_1500_soc_set
         data:
           value: "100"
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_soc_minimum
+          entity_id: number.ace_1500_min_soc
         data:
           value: "10"
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_limite_d_entree
+          entity_id: number.ace_1500_input_limit
         data:
           value: "900"
       - action: number.set_value
@@ -220,7 +220,7 @@ script:
             - red_power_off
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_limite_d_entree
+          entity_id: number.ace_1500_input_limit
         data:
           value: "0"
       - action: number.set_value
@@ -289,17 +289,17 @@ script:
             - default_on
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_soc_maximum
+          entity_id: number.ace_1500_soc_set
         data:
           value: "80"
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_soc_minimum
+          entity_id: number.ace_1500_min_soc
         data:
           value: "10"
       - action: number.set_value
         target:
-          entity_id: number.ace_1500_limite_d_entree
+          entity_id: number.ace_1500_input_limit
         data:
           value: "900"
       - action: number.set_value
