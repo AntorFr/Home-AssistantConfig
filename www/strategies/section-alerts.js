@@ -129,7 +129,11 @@ class AlertsSectionStrategy {
       let rank = severity.length; // non tagué -> après tout le monde
       let sev = null;
       for (const labelId of e.labels ?? []) {
-        const name = slugify(labelById.get(labelId)?.name ?? labelId);
+        // Le label est reconnu par son identifiant (« critique ») ou par son
+        // nom affiché ; « Alert - critique » seul ne correspondrait jamais.
+        const name = severityRank.has(labelId)
+          ? labelId
+          : slugify(labelById.get(labelId)?.name ?? labelId);
         if (severityRank.has(name) && severityRank.get(name) < rank) {
           rank = severityRank.get(name);
           sev = severity[rank];
