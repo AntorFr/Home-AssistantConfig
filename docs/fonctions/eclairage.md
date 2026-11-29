@@ -26,7 +26,7 @@ Chaque pièce automatisée s'appuie sur un mécanisme commun, paramétré par le
 **Allumage** : la lumière s'allume lorsqu'un **mouvement est détecté** dans la pièce, à la condition que :
 
 - l'allumage automatique soit **activé** dans la pièce (pas de neutralisation en cours, voir ci-dessous),
-- si la pièce est configurée pour ne s'allumer **que la nuit**, le soleil soit couché,
+- si la pièce est configurée pour ne s'allumer **que la nuit**, ou si son capteur de luminosité ne donne **aucune valeur**, le soleil soit couché,
 - l'une au moins des conditions suivantes soit vraie :
   - la pièce ne dispose **pas de capteur de luminosité**, ou la valeur n'est pas disponible,
   - la **luminosité mesurée** est **inférieure ou égale au seuil bas** propre à la pièce,
@@ -81,6 +81,12 @@ Lorsqu'un éclairage piloté est allumé, l'**intensité** et la **température 
 
 ## Cas particuliers
 
+<!-- source: blueprint:antorfr/motion_light.yaml -->
+
+- **Capteur de luminosité sans valeur** : quand le capteur de luminosité d'une pièce ne donne plus de valeur (par exemple pile vide), le **coucher du soleil** remplace la mesure de luminosité :
+  - un mouvement n'allume la lumière que si le soleil est couché,
+  - au **coucher du soleil**, la lumière s'allume si une présence est active dans la pièce, sauf si l'éclairage vient d'être éteint moins de 10 secondes auparavant,
+  - l'extinction par excès de lumière ne se produit plus.
 - **Toilettes en mode sommeil** : lorsque la maison est en mode sommeil, la lumière des toilettes (RDC et étage) et de la buanderie passe en **rouge**, à intensité minimale.
 - **Variante « extinction seule »** : le mécanisme commun peut être configuré pour ne **jamais allumer** la lumière, mais seulement l'éteindre quand l'absence de mouvement est constatée. Cet usage est propre à certaines pièces et précisé dans leur page.
 

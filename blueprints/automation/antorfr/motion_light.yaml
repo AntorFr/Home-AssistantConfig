@@ -169,24 +169,24 @@ variables:
   no_motion_wait_sec: '{{ ((no_motion_wait.hours or 0)*3600+(no_motion_wait.minutes or 0)*60+(no_motion_wait.seconds or 0))|int}}'
   warning_disable: '{{ (no_motion_warning==0) or (no_motion_warning>=no_motion_wait_sec)}}'
   duration_before_warning: '{{ (no_motion_wait_sec - no_motion_warning) }}'
+  # A configured illuminance sensor that reports no value (dead battery, out of
+  # network...): fall back to the sun to decide if it is dark.
+  light_sensor_failed: >
+    {{-
+      light_sensor is string
+      and light_sensor != ''
+      and states(light_sensor) in ['unknown', 'unavailable']
+    -}}
   illinance_disable: >
     {{-
       light_sensor==none
       or light_sensor==""
       or light_sensor==[]
-      or states(light_sensor) =="unknown"
+      or light_sensor_failed
       or lux_cutoff==none
     -}}
   night_only_disable: >
-    {{- not (
-        only_during_night 
-        or ( 
-          light_sensor is string
-          and light_sensor != ''
-          and states(light_sensor) =="unknown"
-        )
-       )
-    -}}
+    {{- not (only_during_night or light_sensor_failed) -}}
   turn_on_disable: '{{only_turn_off}}'
   light_entities: >
     {%- set ns = namespace(light_entities=[]) %}
@@ -249,6 +249,11 @@ trigger:
     entity_id: !input light_sensor
     above: !input 'lux_sun_cutoff'
     id: "lux_sensor_sun"
+  # Replaces "lux_sensor_cutoff" when the illuminance sensor has failed.
+  - platform: state
+    entity_id: sun.sun
+    to: "below_horizon"
+    id: "sun_set"
   - !input turn_on_trigger
   - !input turn_off_trigger
   - !input toggle_trigger
@@ -341,6 +346,29 @@ condition:
                     | selectattr('state', 'equalto', 'off')
                     | selectattr('last_changed', '>', now() - timedelta(seconds=10))
                     | list| count <= 0  }}
+          - alias: "Sunset while illuminance sensor has failed"
+            condition: and
+            conditions:
+              - alias: "Sun set"
+                condition: trigger
+                id: 'sun_set'
+              - alias: "illuminance sensor configured but without value"
+                condition: template
+                value_template: '{{ light_sensor_failed }}'
+              - alias: "turn on enabled"
+                condition: template
+                value_template: '{{ not (turn_on_disable) }}'
+              - alias: "presence in the room"
+                condition: template
+                value_template: >
+                  {{ expand(motion_sensor) | selectattr("state", "==", "on") | list | count > 0 }}
+              - alias: "light just not turned off recently"
+                condition: template
+                value_template: >
+                  {{ expand(light_entities)
+                    | selectattr('state', 'equalto', 'off')
+                    | selectattr('last_changed', '>', now() - timedelta(seconds=10))
+                    | list| count <= 0  }}
 
           - alias: "Too much light, Sun detected"
             condition: trigger
@@ -351,9 +379,10 @@ action:
   - alias: "Motion detected or not enough light" 
     conditions:
     - condition: trigger
-      id: 
+      id:
         - motion
         - lux_sensor_cutoff
+        - sun_set
     sequence:
     - choose:
       - conditions: '{{is_state(adaptive_lighting,"on")}}'
