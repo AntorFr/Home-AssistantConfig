@@ -12,6 +12,7 @@ La fonction expose plusieurs indicateurs distincts :
 
 - une indication globale **« Quelqu'un à la maison »**,
 - un groupe **« Parent à la maison »** rassemblant Sébastien et Laurine,
+- la **position d'Émilie et de Timothée**, qui n'ont pas de téléphone suivi,
 - une **activité globale de la maison** (rez-de-chaussée ou étage),
 - une **activité dédiée aux pièces de vie du rez-de-chaussée**,
 - une **activité dédiée aux pièces de vie de l'étage**,
@@ -34,6 +35,24 @@ La maison considère qu'**au moins une personne est présente** dès que l'une d
 <!-- source: group:parent_home -->
 
 Un groupe dédié rassemble les positions de Sébastien et Laurine. Il permet de distinguer une maison où un parent est présent d'une maison où seuls d'autres occupants le sont.
+
+### Position des enfants
+
+<!-- source: template:device_tracker:presence_emilie, template:device_tracker:presence_timothee, script:presence_enfant_basculer, automation:integration_unifi_protect_face_detection -->
+
+Émilie et Timothée n'ont pas de téléphone suivi par la maison. Leur position change dans trois cas :
+
+| Situation | Position de l'enfant |
+|---|---|
+| Son visage est reconnu par une caméra Unifi Protect ou Netatmo | « à la maison » |
+| Les deux parents sont hors de la maison et le mode invité est inactif | « hors maison » |
+| Appui sur sa pastille dans le tableau de bord « Maison » | bascule entre « à la maison » et « hors maison » |
+
+- Le passage à « hors maison » a lieu au moment où la situation devient vraie : au départ du dernier parent, ou à la désactivation du mode invité alors que les deux parents sont déjà dehors. Un enfant reconnu ensuite, parents toujours dehors, repasse « à la maison » et y reste.
+- Il n'y a pas de durée limite : un enfant reconnu reste « à la maison » jusqu'à l'un des cas ci-dessus.
+- La position est conservée lors d'un redémarrage du système domotique.
+
+Un enfant « à la maison » compte pour l'indication [Quelqu'un à la maison](#quelquun-à-la-maison).
 
 ### Activité globale
 
@@ -133,20 +152,20 @@ Le mode invité peut être activé manuellement. Il est aussi déclenché automa
 
 Tant qu'il est actif, la maison est considérée comme occupée même si aucune personne n'est localisée à la maison.
 
-<!-- source: automation:Netatmo_event_person -->
+<!-- source: automation:integration_unifi_protect_face_detection, automation:Netatmo_event_person, template:device_tracker:presence_emilie, template:device_tracker:presence_timothee -->
 ### Reconnaissance de visage
 
-La position des occupants peut aussi être mise à jour par **reconnaissance de visage** sur les caméras. Deux mécanismes coexistent :
+Deux systèmes de caméras reconnaissent les visages connus (Sébastien, Laurine, Émilie, Timothée) :
 
-- les **caméras Unifi Protect** détectent les visages connus (Sébastien, Laurine, Émilie, Timothée) et mettent à jour des traceurs dédiés — voir [reconnaissance de visage](reconnaissance-visage.md),
-- les **caméras Netatmo** émettent des événements de type « personne reconnue » qui mettent à jour les traceurs Netatmo correspondants (Sébastien, Laurine, Émilie, Timothée).
+- les **caméras Unifi Protect** — voir [reconnaissance de visage](reconnaissance-visage.md),
+- les **caméras Netatmo**, qui signalent chaque « personne reconnue ».
 
-Ces mécanismes complètent les positions issues des téléphones et des autres traceurs.
+Seule la position des **enfants** en dépend : un enfant reconnu passe « à la maison » (voir [position des enfants](#position-des-enfants)). La position de Sébastien et de Laurine vient de leurs appareils personnels ; une reconnaissance de leur visage ne la modifie pas.
 
-<!-- source: automation:Netatmo_set_home-away, automation:Netatmo_event_person, automation:Netatmo_event_count -->
+<!-- source: automation:Netatmo_set_home-away, automation:Netatmo_event_count -->
 ### Synchronisation Netatmo
 
-Quand une personne (Sébastien ou Laurine) passe à **« à la maison »** ou **« absente »**, la maison synchronise cette information vers la **caméra Netatmo du bureau** : la personne y est marquée comme présente ou absente. Cette synchronisation est **bidirectionnelle** : la reconnaissance d'un visage par la caméra met à jour la position de la personne côté maison.
+Quand une personne (Sébastien ou Laurine) passe à **« à la maison »** ou **« absente »**, la maison synchronise cette information vers la **caméra Netatmo du bureau** : la personne y est marquée comme présente ou absente.
 
 Tous les événements émis par les caméras Netatmo sont par ailleurs **comptabilisés** par un compteur dédié (suivi de l'activité de l'API).
 
@@ -157,12 +176,6 @@ La position d'un occupant peut aussi être mise à jour depuis l'extérieur :
 
 - via un **webhook IFTTT** (utilisé pour le traceur Invoxia, qui transmet sa position GPS),
 - via les **caméras Netatmo de surveillance** (entrée, parking, salon, couloir) : chaque détection de personne, mouvement, véhicule, fumée ou silence (« hush ») produit un événement qui peut alimenter d'autres comportements.
-
-### Absence des parents et enfants
-
-<!-- source: automation:function_presence_papamobile_left_home -->
-
-Lorsque **plus aucun parent n'est présent** et que le **mode invité** est inactif, la maison force la position des **enfants suivis via Netatmo** (Émilie et Timothée) à « hors maison ». La mise à jour intervient dès que cette situation devient vraie : au départ du dernier parent, ou à la désactivation du mode invité alors que les deux parents sont déjà absents.
 
 ## Utilisée par
 

@@ -50,6 +50,92 @@ template:
       state: >-
         {{ states('sensor.mouvement_bureau_5min') | float(0) > 0 }}
 
+  # Présence des enfants (sans téléphone) : un traceur par enfant, seul traceur de
+  # sa fiche personne. À la maison quand un visage est reconnu ; hors maison quand
+  # les deux parents sont partis sans mode invité ; bascule manuelle depuis le
+  # dashboard. L'état est restauré au redémarrage.
+  - triggers:
+      - trigger: event
+        event_type: visage_reconnu # relayé par integration_unifi_protect_face_detection
+        id: vu
+      - trigger: event
+        event_type: netatmo_event
+        event_data:
+          type: person
+        id: vu_netatmo
+      # Ne se déclenche qu'au passage à vrai (pas à chaque mise à jour GPS d'un parent).
+      - trigger: template
+        value_template: >-
+          {{ states('person.sebastien') not in ['home', 'unknown', 'unavailable']
+             and states('person.laurine') not in ['home', 'unknown', 'unavailable']
+             and is_state('input_boolean.guest_mode', 'off') }}
+        id: parents_partis
+      - trigger: event
+        event_type: presence_enfant_basculer # script.presence_enfant_basculer
+        id: bascule
+    variables:
+      netatmo_ids:
+        6628af07-4e7f-4447-87ec-63793911782a: emilie
+        c5ebc2a4-fc6f-4cba-a933-d4b16f69a61e: timothee
+      vus: >-
+        {% set ns = namespace(vus=[]) %}
+        {% if trigger.id == 'vu' %}
+          {% set ns.vus = [trigger.event.data.visage] %}
+        {% elif trigger.id == 'vu_netatmo' %}
+          {% for p in trigger.event.data.data.persons | default([]) if p.id in netatmo_ids %}
+            {% set ns.vus = ns.vus + [netatmo_ids[p.id]] %}
+          {% endfor %}
+        {% endif %}
+        {{ ns.vus }}
+    device_tracker:
+      - name: Présence Émilie
+        unique_id: presence_emilie
+        default_entity_id: device_tracker.presence_emilie
+        icon: mdi:human-child
+        in_zones: >-
+          {% set enfant = 'emilie' %}
+          {% if trigger.id == 'parents_partis' %} []
+          {% elif enfant in vus %} ['zone.home']
+          {% elif trigger.id == 'bascule' and trigger.event.data.enfant == enfant %}
+            {{ [] if this.state == 'home' else ['zone.home'] }}
+          {% elif this.state in ['unknown', 'unavailable'] %} {{ none }}
+          {% else %} {{ this.attributes.in_zones }}
+          {% endif %}
+      - name: Présence Timothée
+        unique_id: presence_timothee
+        default_entity_id: device_tracker.presence_timothee
+        icon: mdi:human-child
+        in_zones: >-
+          {% set enfant = 'timothee' %}
+          {% if trigger.id == 'parents_partis' %} []
+          {% elif enfant in vus %} ['zone.home']
+          {% elif trigger.id == 'bascule' and trigger.event.data.enfant == enfant %}
+            {{ [] if this.state == 'home' else ['zone.home'] }}
+          {% elif this.state in ['unknown', 'unavailable'] %} {{ none }}
+          {% else %} {{ this.attributes.in_zones }}
+          {% endif %}
+
+script:
+  presence_enfant_basculer:
+    alias: Présence enfant - basculer
+    description: Bascule un enfant entre « à la maison » et « hors maison » (pastilles du dashboard Maison)
+    mode: queued
+    fields:
+      enfant:
+        name: Enfant
+        required: true
+        selector:
+          select:
+            options:
+              - label: Émilie
+                value: emilie
+              - label: Timothée
+                value: timothee
+    sequence:
+      - event: presence_enfant_basculer
+        event_data:
+          enfant: "{{ enfant }}"
+
 binary_sensor:
   - name: "maison_rdc_presence"
     device_class: occupancy
@@ -205,36 +291,6 @@ binary_sensor:
 
 
 automation:
-################################################################################
-- id: 'function_presence_papamobile_left_home'
-  alias: Parents absents - enfants hors maison
-  description: Force les enfants hors maison quand aucun parent n'est présent
-  trigger:
-  - trigger: state
-    entity_id:
-      - person.sebastien
-      - person.laurine
-      - input_boolean.guest_mode
-  condition:
-    - condition: state
-      entity_id: person.sebastien
-      state: not_home
-    - condition: state
-      entity_id: person.laurine
-      state: not_home
-    - condition: state
-      entity_id: input_boolean.guest_mode
-      state: 'off'
-  action:
-  - action: device_tracker.see
-    data:
-      location_name: not_home
-      dev_id: netatmo_emilie
-  - action: device_tracker.see
-    data:
-      location_name: not_home
-      dev_id: netatmo_timothee
-  mode: single
 ################################################################################
 - id: 'function_presence_car_in_front'
   alias: Function Presence - Voiture devant (on/off)

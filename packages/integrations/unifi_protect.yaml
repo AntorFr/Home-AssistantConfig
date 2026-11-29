@@ -57,11 +57,20 @@ automation:
               face_id: "{% from 'util.jinja' import strip_accents %}\n{{ strip_accents(repeat.item)\n
                 \ | regex_replace('[^a-z0-9]', '_')\n  | regex_replace('_+', '_')\n
                 \ | trim('_')\n}}\n"
-          - data:
-              dev_id: unifi_face_{{ face_id }}
-              host_name: '{{ face_name }}'
-              location_name: home
-            action: device_tracker.see
+          # Lu par les traceurs de présence des enfants (packages/functions/presence.yaml)
+          - event: visage_reconnu
+            event_data:
+              visage: '{{ face_id }}'
+              camera: '{{ device_id }}'
+          - if:
+            - condition: template
+              value_template: "{{ face_id not in ['emilie', 'timothee'] }}"
+            then:
+            - data:
+                dev_id: unifi_face_{{ face_id }}
+                host_name: '{{ face_name }}'
+                location_name: home
+              action: device_tracker.see
   variables:
     device_id: "{% if trigger.json is defined and trigger.json.alarm.sources %}\n
       \ {{ trigger.json.alarm.sources[0].device }}\n{% else %}\n  inconnu\n{% endif

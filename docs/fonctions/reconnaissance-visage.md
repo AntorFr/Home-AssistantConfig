@@ -4,7 +4,7 @@
 
 ## But
 
-Mettre à jour la **position « à la maison »** des occupants à partir d'une **détection de visage** sur les caméras, sans attendre que leur téléphone confirme leur présence.
+Savoir qu'**Émilie ou Timothée est à la maison** à partir d'une **détection de visage** sur les caméras : les enfants n'ont pas de téléphone suivi par la maison.
 
 ## Périmètre
 
@@ -20,16 +20,13 @@ Quatre indicateurs **« Visage \<prénom> »** s'allument quand le système Unif
 
 ### Mise à jour de la position des personnes
 
-<!-- source: automation:integration_unifi_protect_face_detection -->
+<!-- source: automation:integration_unifi_protect_face_detection, template:device_tracker:presence_emilie, template:device_tracker:presence_timothee -->
 
-À chaque événement de reconnaissance, la maison met à jour les **positions** des personnes détectées :
+À chaque événement de reconnaissance, pour **chaque visage** présent dans l'événement :
 
-- pour **chaque visage** présent dans l'événement, un **traceur dédié** est créé ou mis à jour avec la position **« home »**,
-- l'identifiant du traceur est dérivé du nom du visage (accents retirés, tout en minuscules, séparé par des tirets bas).
-
-Ce mécanisme **complète** les positions issues des téléphones et des autres traceurs, mais ne **remplace** pas leur logique propre — il les enrichit.
+- **Émilie** ou **Timothée** : l'enfant passe **« à la maison »** (voir [position des enfants](presence.md#position-des-enfants)),
+- **Sébastien** ou **Laurine** : un traceur dédié est mis à jour, sans effet sur leur position, qui vient de leurs appareils personnels.
 
 ## Utilisée par
 
-- la fonction [présence](presence.md) — la position des personnes pilote toute la détection de présence et le mode invité.
-- la fonction [système de sécurité](alarme-systeme-securite.md) — le retour d'au moins un parent désarme la centrale.
+- la fonction [présence](presence.md) — un enfant « à la maison » compte pour l'indication « Quelqu'un à la maison », qui pilote notamment la routine de [départ](../routines/depart.md).
