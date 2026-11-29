@@ -24,7 +24,7 @@ Un compteur expose la **durée de mouvement détectée sur les 5 dernières minu
 
 <!-- source: template:sensor:temperature_cuisine -->
 
-La maison expose un indicateur de **température courante** de la cuisine, recopié depuis le thermostat associé.
+La maison expose un indicateur de **température courante** de la cuisine, recopié depuis la tête thermostatique Shelly du radiateur de la cuisine. L'indicateur n'est disponible que lorsque la tête thermostatique est joignable.
 
 ### Éclairage automatique sur présence
 
