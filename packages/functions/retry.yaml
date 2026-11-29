@@ -183,3 +183,81 @@ script:
                   max_retry: "{{max_retry}}"
 
 
+################################################################################
+  climate_preset_set:
+    alias: Function - Set climate preset (single attempt)
+    description: >
+      Une seule tentative, appelée via script.turn_on par climate_preset_retry
+      pour qu'une erreur de l'API (503, 429…) n'interrompe pas la boucle de réessai.
+    mode: parallel
+    fields:
+      climate:
+        selector:
+          entity:
+            multiple: false
+            filter:
+              - domain: climate
+      preset:
+        selector:
+          text:
+    sequence:
+      - action: climate.set_preset_mode
+        target:
+          entity_id: "{{climate}}"
+        data:
+          preset_mode: "{{preset}}"
+################################################################################
+  climate_preset_retry:
+    alias: Function - Set climate preset with retry
+    # restart : une nouvelle demande (départ, retour…) annule la précédente
+    # pour éviter que deux boucles se disputent le thermostat.
+    mode: restart
+    fields:
+      climate:
+        selector:
+          entity:
+            multiple: false
+            filter:
+              - domain: climate
+      preset:
+        name: Mode
+        selector:
+          text:
+      delay:
+        name: delais
+        description: temps entre 2 essais
+        selector:
+          duration:
+            enable_day: false
+        default: 
+          minutes: 5
+      max_retry:
+        name: Nombre d'essais maximum
+        default: 12
+        selector:
+          number:
+            min: 1
+            max: 100
+            mode: box
+    variables:
+      delay: >
+        {{delay if delay is defined
+          else {'seconds':0,'minutes':5,'hours':0} 
+        }}
+      max_retry: "{{max_retry if max_retry is defined else 12}}"
+    sequence:
+      - repeat:
+          while: "{{ not is_state_attr(climate,'preset_mode',preset) and repeat.index <= max_retry|int }}"
+          sequence:
+            - action: script.turn_on
+              target:
+                entity_id: script.climate_preset_set
+              data:
+                variables:
+                  climate: "{{climate}}"
+                  preset: "{{preset}}"
+            - wait_template: "{{ is_state_attr(climate,'preset_mode',preset) }}"
+              timeout:
+                seconds: "{{delay.seconds|default(0)}}"
+                minutes: "{{delay.minutes|default(0)}}"
+                hours: "{{delay.hours|default(0)}}"

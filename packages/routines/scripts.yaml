@@ -401,20 +401,24 @@ script:
   routine_climate_home:
     alias: Routine - Thermostat presence
     sequence:
-    - action: climate.set_preset_mode
-      data:
-        preset_mode: schedule
+    - action: script.turn_on
       target:
-        entity_id: climate.entree
+        entity_id: script.climate_preset_retry
+      data:
+        variables:
+          climate: climate.entree
+          preset: schedule
 ################################################################################
   routine_climate_away:
     alias: Routine - Thermostat absence
     sequence:
-    - action: climate.set_preset_mode
-      data:
-        preset_mode: away
+    - action: script.turn_on
       target:
-        entity_id: climate.entree
+        entity_id: script.climate_preset_retry
+      data:
+        variables:
+          climate: climate.entree
+          preset: away
     - action: climate.turn_off
       data: {}
       target:
@@ -423,11 +427,13 @@ script:
   routine_climate_long_absence:
     alias: Routine - Thermostat longue absence
     sequence:
-    - action: climate.set_preset_mode
-      data:
-        preset_mode: Frost Guard
+    - action: script.turn_on
       target:
-        entity_id: climate.entree
+        entity_id: script.climate_preset_retry
+      data:
+        variables:
+          climate: climate.entree
+          preset: frost_guard
 
 ## Flag / Settings  ###
 ################################################################################

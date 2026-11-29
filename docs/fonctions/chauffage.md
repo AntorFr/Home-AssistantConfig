@@ -20,7 +20,7 @@ Cette page ne décrit pas la programmation interne du thermostat ni celle de la 
 
 ### Modes du thermostat central
 
-<!-- source: script:routine_climate_home, script:routine_climate_away, script:routine_climate_long_absence -->
+<!-- source: script:routine_climate_home, script:routine_climate_away, script:routine_climate_long_absence, script:climate_preset_retry -->
 
 Le thermostat central bascule entre trois modes prédéfinis, à la demande de la routine de [départ](../routines/depart.md).
 
@@ -28,7 +28,9 @@ Le thermostat central bascule entre trois modes prédéfinis, à la demande de l
 |---|---|---|
 | `schedule` (planification) | retour à la maison ; préparation du retour | Le thermostat reprend son mode de planification interne. |
 | `away` (absence) | activation du mode absence | Le thermostat passe en mode absence, plus économique. Le chauffage d'appoint mobile est **éteint**. |
-| `Frost Guard` (hors gel) | activation du mode absence longue | Le thermostat passe en mode hors gel, qui ne maintient qu'une température minimale. |
+| `frost_guard` (hors gel) | activation du mode absence longue | Le thermostat passe en mode hors gel, qui ne maintient qu'une température minimale. |
+
+Chaque changement de mode est **réessayé automatiquement** tant que le thermostat ne l'a pas pris en compte (par exemple si le service en ligne du thermostat est momentanément indisponible ou saturé) : une nouvelle tentative toutes les **5 minutes**, **12 tentatives** au maximum. Une nouvelle demande de mode (un départ juste après un retour, par exemple) annule les réessais de la demande précédente. Voir [reprise après échec](reprise-apres-echec.md).
 
 Le **chauffage d'appoint mobile** est éteint au passage en absence et **n'est pas rallumé** automatiquement au retour : c'est à l'occupant de le réenclencher si besoin.
 
@@ -51,7 +53,7 @@ Une commande déclenchable à la demande exécute la séquence suivante sur la p
 
 <!-- source: automation:routine_long_absence -->
 
-Le thermostat passe en `Frost Guard` lors de l'activation du mode absence longue. Cette activation est elle-même soit :
+Le thermostat passe en `frost_guard` (hors gel) lors de l'activation du mode absence longue. Cette activation est elle-même soit :
 
 - **automatique**, lorsque le mode absence reste actif pendant **24 heures consécutives**,
 - **manuelle**, en activant explicitement le mode absence longue.
