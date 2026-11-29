@@ -12,12 +12,6 @@ La reconnaissance de visage s'appuie sur les **caméras Unifi Protect** de la ma
 
 ## Règles de fonctionnement
 
-### Indicateurs de visage détecté
-
-<!-- source: template:binary_sensor:Visage Sébastien, template:binary_sensor:Visage Laurine, template:binary_sensor:Visage Émilie, template:binary_sensor:Visage Timothée -->
-
-Quatre indicateurs **« Visage \<prénom> »** s'allument quand le système Unifi détecte le visage correspondant. Chaque indicateur est **automatiquement éteint au bout de 10 secondes** sans nouvelle détection.
-
 ### Mise à jour de la position des personnes
 
 <!-- source: automation:integration_unifi_protect_face_detection, template:device_tracker:presence_emilie, template:device_tracker:presence_timothee -->
