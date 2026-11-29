@@ -4,7 +4,7 @@
 
 ## Présentation
 
-La piscine est une **piscine intérieure** dotée d'une **filtration**, d'une **électrolyse** au sel, d'un **chauffage de l'eau**, d'un **éclairage subaquatique** et d'un éclairage d'ambiance, ainsi que d'une **vanne d'arrivée d'eau** automatisée. Plusieurs **mesures** suivent la santé de la piscine (température, niveau d'eau, pH, oxydoréduction, puissance de la pompe), avec des alertes associées. La filtration est pilotée automatiquement selon le **tarif électrique** (heures pleines / creuses, jour Tempo rouge), la **température de l'eau** et la **présence**.
+La piscine est une **piscine intérieure** dotée d'une **filtration**, d'une **électrolyse** au sel, d'un **chauffage de l'eau**, d'un **éclairage subaquatique** et d'un éclairage d'ambiance. Plusieurs **mesures** suivent la santé de la piscine (température, pH, oxydoréduction, puissance de la pompe), avec des alertes associées. La filtration est pilotée automatiquement selon le **tarif électrique** (heures pleines / creuses, jour Tempo rouge), la **température de l'eau** et la **présence**.
 
 La qualité de l'eau (pH, température, oxydoréduction, salinité) est mesurée par une **sonde flottante** dont la santé fait l'objet d'une fonction dédiée — voir [sonde piscine](../fonctions/sonde-piscine.md).
 
@@ -42,12 +42,6 @@ L'indicateur de sécurité de la piscine est **vrai** quand :
 - l'**alarme piscine** est activée,
 - la **porte de la piscine** n'est pas dans un état différent de « fermée »,
 - aucune **présence** n'est détectée à proximité immédiate.
-
-### Niveau d'eau bas
-
-<!-- source: template:binary_sensor:water_low_level_pool_problem -->
-
-Un indicateur **« Niveau d'eau piscine bas »** s'allume si la mesure du niveau d'eau est **inférieure à 17 400** (valeur brute du capteur), avec un anti-rebond de **2 minutes** dans chaque sens.
 
 ### Filtre encrassé
 
@@ -100,17 +94,6 @@ Le **chauffe-eau de la piscine** est piloté en fonction du tarif :
 - en **heures creuses**, à condition que la maison ne soit ni en mode absence ni en hivernage : **allumé**,
 - dans tous les autres cas : **éteint**.
 
-### Arrêt automatique du remplissage
-
-<!-- source: automation:Swimingpool_auto_stop_filling -->
-
-La **vanne d'arrivée d'eau** est coupée automatiquement dans deux cas :
-
-- elle a été ouverte depuis **2 heures**,
-- le **niveau d'eau dépasse** une valeur cible (19 500 brute), pendant **10 minutes consécutives**, et qu'il était au-dessus de 18 500 au moment du déclenchement.
-
-À la coupure, une **notification** est envoyée à **tous les téléphones de la maison** : « Arrosage piscine coupée. ».
-
 ### Éclairage automatique sur présence
 
 <!-- source: automation:Swimingpool_light_auto, blueprint:antorfr/motion_light.yaml, light:piscine -->
@@ -153,12 +136,6 @@ Si l'indicateur dédié au pH passe en alerte, une notification est envoyée cha
 
 Si l'oxydoréduction sort de sa plage cible (trop bas ou trop haut), une notification est envoyée chaque **24 heures**, indiquant la valeur et le sens du dépassement. Acquittement possible. La première occurrence est sautée.
 
-### Niveau d'eau bas
-
-<!-- source: alert:pool_low_level -->
-
-Si l'indicateur de niveau d'eau bas est actif, une notification est envoyée chaque **24 heures**. Acquittement possible. La première occurrence est sautée.
-
 ### Filtre encrassé
 
 <!-- source: alert:pool_filter_clogged -->
@@ -169,5 +146,4 @@ Si l'indicateur de filtre encrassé est actif, une notification est envoyée à 
 
 - **Détection de présence à l'extérieur** : le mouvement à la piscine est l'un des signaux pondérés du capteur probabiliste de présence à l'extérieur.
 - **[Système de sécurité](../fonctions/alarme-systeme-securite.md)** : la porte de la piscine déclenche son alerte spécifique, et l'extérieur est surveillé en mode armée nuit / armée absence.
-- **[Suivi de l'eau](../fonctions/suivi-eau.md)** : la consommation d'eau de la piscine est mesurée via la vanne d'arrivée.
 - **[Tarif Tempo](../fonctions/tarif-tempo.md)** : la filtration et le chauffe-eau sont éteints en jour Tempo rouge.

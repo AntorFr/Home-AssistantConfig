@@ -57,4 +57,4 @@ Les indicateurs de pH, de température et d'oxydoréduction de cette page **alim
 
 ## Utilisée par
 
-- la page [piscine](../pieces/piscine.md) — utilise les valeurs courantes pour piloter la filtration et l'électrolyse, et expose les alertes pH, oxydoréduction, niveau d'eau associées.
+- la page [piscine](../pieces/piscine.md) — utilise les valeurs courantes pour piloter la filtration et l'électrolyse, et expose les alertes pH et oxydoréduction associées.
