@@ -38,14 +38,18 @@ template:
         unique_id: binary_sensor.vacances_scolaires_aujourdhui
         state: |-
           {% set aujourdhui = now().strftime('%Y-%m-%d')%}
-          {{ aujourdhui >= state_attr('sensor.vacances_scolaires', 'start_date') 
-             and aujourdhui <= state_attr('sensor.vacances_scolaires', 'end_date')
+          {{ (state_attr('sensor.vacances_scolaires', 'start_date') is string
+             and state_attr('sensor.vacances_scolaires', 'end_date') is string
+             and aujourdhui >= state_attr('sensor.vacances_scolaires', 'start_date')
+             and aujourdhui <= state_attr('sensor.vacances_scolaires', 'end_date'))
              or is_state('binary_sensor.workday_sensor','off') }}
         attributes:
           vacances: |-
             {% set aujourdhui = now().strftime('%Y-%m-%d')%}
-            {{ aujourdhui >= state_attr('sensor.vacances_scolaires', 'start_date') 
-             and aujourdhui <= state_attr('sensor.vacances_scolaires', 'end_date') }}
+            {{ (state_attr('sensor.vacances_scolaires', 'start_date') is string
+             and state_attr('sensor.vacances_scolaires', 'end_date') is string
+             and aujourdhui >= state_attr('sensor.vacances_scolaires', 'start_date')
+             and aujourdhui <= state_attr('sensor.vacances_scolaires', 'end_date')) }}
           dayoff: >
             {{- is_state('binary_sensor.workday_sensor','off') -}}
       - name: school_holliday_active
@@ -53,20 +57,26 @@ template:
         unique_id: binary_sensor.school_holliday_active
         state: |-
           {% set aujourdhui = now().strftime('%Y-%m-%d')%}
-          {{ aujourdhui >= state_attr('sensor.vacances_scolaires', 'start_date') 
-             and aujourdhui <= state_attr('sensor.vacances_scolaires', 'end_date')
+          {{ (state_attr('sensor.vacances_scolaires', 'start_date') is string
+             and state_attr('sensor.vacances_scolaires', 'end_date') is string
+             and aujourdhui >= state_attr('sensor.vacances_scolaires', 'start_date')
+             and aujourdhui <= state_attr('sensor.vacances_scolaires', 'end_date'))
           }}
       - name: vacances_scolaires_demain
         unique_id: binary_sensor.vacances_scolaires_demain
         state: |-
           {% set demain = (now() + timedelta(days=1)).strftime('%Y-%m-%d') %}
-          {{ demain >= state_attr('sensor.vacances_scolaires', 'start_date') 
-             and demain <= state_attr('sensor.vacances_scolaires', 'end_date')
+          {{ (state_attr('sensor.vacances_scolaires', 'start_date') is string
+             and state_attr('sensor.vacances_scolaires', 'end_date') is string
+             and demain >= state_attr('sensor.vacances_scolaires', 'start_date')
+             and demain <= state_attr('sensor.vacances_scolaires', 'end_date'))
              or is_state('binary_sensor.workday_tomorrow','off') }}
         attributes:
           vacances: |-
             {% set demain = (now() + timedelta(days=1)).strftime('%Y-%m-%d') %}
-            {{ demain >= state_attr('sensor.vacances_scolaires', 'start_date') 
-             and demain <= state_attr('sensor.vacances_scolaires', 'end_date') }}
+            {{ (state_attr('sensor.vacances_scolaires', 'start_date') is string
+             and state_attr('sensor.vacances_scolaires', 'end_date') is string
+             and demain >= state_attr('sensor.vacances_scolaires', 'start_date')
+             and demain <= state_attr('sensor.vacances_scolaires', 'end_date')) }}
           dayoff: >
-            {{- is_state('binary_sensor.workday_sensor','off') -}}
+            {{- is_state('binary_sensor.workday_tomorrow','off') -}}

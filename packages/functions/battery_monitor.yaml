@@ -17,7 +17,7 @@ template:
           {% from 'battery_functions.jinja' import monitored_batteries_entity_ids, monitored_batteries_bellow_level %}
 
           {%- set battery_entites = monitored_batteries_entity_ids()| from_json %}
-          {%- set battery_alert_level = states("input_number.battery_alerte_level") | float | d(20.0) %}
+          {%- set battery_alert_level = states("input_number.battery_alerte_level") | float(20.0) %}
           {{ monitored_batteries_bellow_level(battery_entites,battery_alert_level)
               |from_json
               |count }}
@@ -26,23 +26,23 @@ template:
             {% from 'battery_functions.jinja' import monitored_batteries_entity_ids, monitored_batteries_bellow_level %}
 
             {%- set battery_entites = monitored_batteries_entity_ids()| from_json %}
-            {%- set battery_alert_level = states("input_number.battery_alerte_level") | float | d(20.0) %}
+            {%- set battery_alert_level = states("input_number.battery_alerte_level") | float(20.0) %}
             {{ monitored_batteries_bellow_level(battery_entites,battery_alert_level)
                 |from_json }}
           battery_alert_level: |-
             {% from 'battery_functions.jinja' import monitored_batteries_entity_ids, monitored_batteries_bellow_level %}
-            {%- set battery_alert_level = states("input_number.battery_alerte_level") | float | d(20.0) %}
+            {%- set battery_alert_level = states("input_number.battery_alerte_level") | float(20.0) %}
             {{battery_alert_level}}
           alert: >
             {% from 'battery_functions.jinja' import monitored_batteries_entity_ids, monitored_batteries_bellow_level %}
             {%- set battery_entites = monitored_batteries_entity_ids()| from_json %}
-            {%- set battery_alert_level = states("input_number.battery_alerte_level") | float | d(20.0) %}
+            {%- set battery_alert_level = states("input_number.battery_alerte_level") | float(20.0) %}
             {%- set nb_alert_battery = monitored_batteries_bellow_level(battery_entites,battery_alert_level) |from_json |count | int %}
             {% if nb_alert_battery == 0 %}
               {{"Toutes la batteries ont un niveau normales"}}
             {%else %}
               {{nb_alert_battery}} batterie{{'s' if nb_alert_battery>1 }} faible{{'s' if nb_alert_battery>1 }} :
-              {%- for entity in state_attr('sensor.nombre_batteries_faibles','entities_ids') %}
+              {%- for entity in monitored_batteries_bellow_level(battery_entites,battery_alert_level) | from_json %}
               {{" * "+ state_attr(entity,'friendly_name') + " - ("+ states(entity)+"%)" }}
               {%- endfor %}
             {%endif %}

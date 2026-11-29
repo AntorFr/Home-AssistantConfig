@@ -10,6 +10,7 @@ template:
         device_class: distance
         unit_of_measurement: 'cm'
         unique_id: "idasen_ble_relative_height"
+        availability: "{{ has_value('sensor.desk_6897_hauteur') }}"
         state: >
           {{((states('sensor.desk_6897_hauteur')| float) *100 - 62)|int}}
 

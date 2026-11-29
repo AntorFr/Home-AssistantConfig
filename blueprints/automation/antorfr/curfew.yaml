@@ -61,7 +61,7 @@ action:
           - alias: "if almost over wait time to end curent track"
             if:
               - condition: template
-                value_template: "{{as_timedelta(end_in) <= timedelta(minutes=10)}}"
+                value_template: "{{ almost_over }}"
             then:
               - delay: "{{end_in}}"
           - service: media_player.media_stop
