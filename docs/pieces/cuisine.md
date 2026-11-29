@@ -14,7 +14,6 @@ La cuisine est une pièce de vie principale du rez-de-chaussée. Elle dispose de
 
 La présence est détectée par un **groupe de capteurs** combinant :
 
-- un capteur de présence dans la cuisine,
 - un capteur de mouvement principal,
 - un capteur de mouvement à l'**entrée** de la cuisine.
 

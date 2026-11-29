@@ -10,7 +10,6 @@ binary_sensor:
     unique_id: cuisine_motion_sensors
     all: false
     entities:
-      - binary_sensor.kitchen_presence_sensor_occupancy
       - binary_sensor.blumotion_cuisine_motion
       - binary_sensor.blumotion_cuisine_entree_motion
 
