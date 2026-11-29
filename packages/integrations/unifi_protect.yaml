@@ -28,7 +28,7 @@ automation:
 ###############################################
 - id: 'integration_unifi_protect_face_detection'
   alias: Face detection from Unifi
-  description: Met à jour des device_tracker pour chaque visage détecté
+  description: Relaie chaque visage reconnu (événement visage_reconnu)
   triggers:
   - webhook_id: unifi_face_detection
     allowed_methods:
@@ -62,15 +62,6 @@ automation:
             event_data:
               visage: '{{ face_id }}'
               camera: '{{ device_id }}'
-          - if:
-            - condition: template
-              value_template: "{{ face_id not in ['emilie', 'timothee'] }}"
-            then:
-            - data:
-                dev_id: unifi_face_{{ face_id }}
-                host_name: '{{ face_name }}'
-                location_name: home
-              action: device_tracker.see
   variables:
     device_id: "{% if trigger.json is defined and trigger.json.alarm.sources %}\n
       \ {{ trigger.json.alarm.sources[0].device }}\n{% else %}\n  inconnu\n{% endif

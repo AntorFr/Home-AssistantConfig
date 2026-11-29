@@ -152,7 +152,7 @@ Le mode invité peut être activé manuellement. Il est aussi déclenché automa
 
 Tant qu'il est actif, la maison est considérée comme occupée même si aucune personne n'est localisée à la maison.
 
-<!-- source: automation:integration_unifi_protect_face_detection, automation:Netatmo_event_person, template:device_tracker:presence_emilie, template:device_tracker:presence_timothee -->
+<!-- source: automation:integration_unifi_protect_face_detection, template:device_tracker:presence_emilie, template:device_tracker:presence_timothee -->
 ### Reconnaissance de visage
 
 Deux systèmes de caméras reconnaissent les visages connus (Sébastien, Laurine, Émilie, Timothée) :

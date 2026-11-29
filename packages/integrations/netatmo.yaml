@@ -190,7 +190,7 @@ template:
           event_type: >
             {{ trigger.event.data["type"]}}
 
-#Person id
+#Person id (utilisés par les traceurs de présence des enfants, packages/functions/presence.yaml)
 #Sebastien / 426f58a6-fd7a-4c11-8673-32c64fae246a / person.sebastien
 #Laurine / 5be630f5-6a13-435d-baaf-e20876f35e65 / person.laurine
 #Emilie / 6628af07-4e7f-4447-87ec-63793911782a / person.emilie
@@ -239,47 +239,6 @@ automation:
                 person: "{{state_attr(trigger.entity_id, 'friendly_name')}}"
               target:
                 entity_id: camera.camera_bureau
-      default: []
-  mode: parallel
-################################################################################
-- id: Netatmo_event_person
-  alias: 'Integration - Netatmo - Person update'
-  description: "Set person home when seen by the camera"
-  trigger:
-    - trigger: event
-      event_type: netatmo_event
-      event_data:
-        type: person
-  variables:
-    persons:
-      426f58a6-fd7a-4c11-8673-32c64fae246a: person.sebastien
-      5be630f5-6a13-435d-baaf-e20876f35e65: person.laurine
-      6628af07-4e7f-4447-87ec-63793911782a: person.emilie
-      c5ebc2a4-fc6f-4cba-a933-d4b16f69a61e: person.timothee
-  
-  condition: []
-  action:
-    - choose:
-      - conditions:
-          - condition: template
-            value_template: >
-              {{(trigger.event.data['data']['persons']|selectattr('id','==','426f58a6-fd7a-4c11-8673-32c64fae246a')| list|count) > 0}}
-        sequence:
-          - action: device_tracker.see
-            data:
-              dev_id: 'netatmo_sebastien'
-              location_name: 'home'
-      default: []
-    - choose:
-      - conditions:
-          - condition: template
-            value_template: >
-              {{(trigger.event.data['data']['persons']|selectattr('id','==','5be630f5-6a13-435d-baaf-e20876f35e65')| list|count) > 0}}
-        sequence:
-          - action: device_tracker.see
-            data:
-              dev_id: 'netatmo_laurine'
-              location_name: 'home'
       default: []
   mode: parallel
 ################################################################################

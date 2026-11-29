@@ -22,10 +22,9 @@ Quatre indicateurs **« Visage \<prénom> »** s'allument quand le système Unif
 
 <!-- source: automation:integration_unifi_protect_face_detection, template:device_tracker:presence_emilie, template:device_tracker:presence_timothee -->
 
-À chaque événement de reconnaissance, pour **chaque visage** présent dans l'événement :
+À chaque événement de reconnaissance, si le visage d'**Émilie** ou de **Timothée** en fait partie, l'enfant passe **« à la maison »** (voir [position des enfants](presence.md#position-des-enfants)).
 
-- **Émilie** ou **Timothée** : l'enfant passe **« à la maison »** (voir [position des enfants](presence.md#position-des-enfants)),
-- **Sébastien** ou **Laurine** : un traceur dédié est mis à jour, sans effet sur leur position, qui vient de leurs appareils personnels.
+La reconnaissance de Sébastien ou de Laurine ne change pas leur position, qui vient de leurs appareils personnels.
 
 ## Utilisée par
 
