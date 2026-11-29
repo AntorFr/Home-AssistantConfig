@@ -8,7 +8,7 @@ Faire évoluer la maison en suivant le **rythme de la journée** : réveil, auro
 
 ## Phases de la journée
 
-<!-- source: input_select:day_phase -->
+<!-- source: input_select:day_phase, automation:routine_manual -->
 
 La maison expose une **phase de la journée** courante, qui prend l'une des huit valeurs suivantes :
 

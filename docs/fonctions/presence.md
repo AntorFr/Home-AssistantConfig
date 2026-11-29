@@ -1,4 +1,4 @@
-<!-- source: package:packages/functions/presence.yaml -->
+<!-- source: package:packages/functions/presence.yaml, package:packages/integrations/netatmo.yaml, package:packages/integrations/ifttt.yaml -->
 
 # Présence
 
@@ -133,6 +133,7 @@ Le mode invité peut être activé manuellement. Il est aussi déclenché automa
 
 Tant qu'il est actif, la maison est considérée comme occupée même si aucune personne n'est localisée à la maison.
 
+<!-- source: automation:Netatmo_event_person -->
 ### Reconnaissance de visage
 
 La position des occupants peut aussi être mise à jour par **reconnaissance de visage** sur les caméras. Deux mécanismes coexistent :
@@ -142,12 +143,14 @@ La position des occupants peut aussi être mise à jour par **reconnaissance de 
 
 Ces mécanismes complètent les positions issues des téléphones et des autres traceurs.
 
+<!-- source: automation:Netatmo_set_home-away, automation:Netatmo_event_person, automation:Netatmo_event_count -->
 ### Synchronisation Netatmo
 
 Quand une personne (Sébastien ou Laurine) passe à **« à la maison »** ou **« absente »**, la maison synchronise cette information vers la **caméra Netatmo du bureau** : la personne y est marquée comme présente ou absente. Cette synchronisation est **bidirectionnelle** : la reconnaissance d'un visage par la caméra met à jour la position de la personne côté maison.
 
 Tous les événements émis par les caméras Netatmo sont par ailleurs **comptabilisés** par un compteur dédié (suivi de l'activité de l'API).
 
+<!-- source: automation:IFTT_Invoxia_notification, package:packages/integrations/netatmo.yaml -->
 ### Sources de localisation supplémentaires
 
 La position d'un occupant peut aussi être mise à jour depuis l'extérieur :
