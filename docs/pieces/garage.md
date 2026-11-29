@@ -40,7 +40,7 @@ Les plafonniers du garage 2 et du garage 3 fonctionnent en groupe selon le méca
 | Paramètre | Valeur |
 |---|---|
 | Délai d'extinction sans mouvement | **5 minutes** |
-| Avertissement avant extinction | défaut |
+| Avertissement avant extinction | désactivé |
 | Seuil bas de luminosité (allumage) | **30 lux** |
 | Seuil haut de luminosité (extinction) | **100 lux** |
 | Allumage limité à la nuit | non |

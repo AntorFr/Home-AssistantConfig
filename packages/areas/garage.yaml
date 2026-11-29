@@ -103,6 +103,7 @@ automation:
       motion_sensor: binary_sensor.capteurs_mouvement_garages_2_3
       no_motion_wait: 
         minutes: 5
+      no_motion_warning: 0
       only_during_night: false
       light_sensor: sensor.garage2_presence_sensor_light_sensor
       lux_cutoff: 30
