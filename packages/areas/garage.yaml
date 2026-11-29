@@ -89,6 +89,16 @@ automation:
         id: turn_on
         value_template: >
           {{ is_state('cover.garage_1', 'opening') }}
+      # Pas de détecteur de mouvement : extinction 10 min après l'allumage,
+      # sauf si le mode manuel est actif (le délai repart quand il est coupé).
+      turn_off_trigger:
+        trigger: template
+        id: turn_off
+        value_template: >
+          {{ is_state('light.plafonnier_garage_1', 'on')
+             and is_state('input_boolean.auto_light_kill_switch_garage2', 'off') }}
+        for:
+          minutes: 10
 ################################################################################
 - id: garage2_light_auto
   alias: Area - Garage 2 & 3 - Lumière auto

@@ -27,9 +27,9 @@ Un indicateur dédié indique si la porte du garage 2 est **ouverte** (tout éta
 Le plafonnier du garage 1 utilise une variante du mécanisme commun (voir [éclairage](../fonctions/eclairage.md)) :
 
 - pas de **capteur de mouvement** : l'allumage n'est jamais déclenché par une présence dans la pièce,
-- **délai d'extinction sans mouvement** : 10 minutes,
 - l'**allumage** se produit uniquement quand la **porte du garage 1** est en cours d'ouverture,
-- **commutateur de neutralisation** : « Lumière mode manuel (garage 2) » (partagé avec les garages 2 et 3).
+- l'**extinction** se fait **10 minutes** après l'allumage, que la lumière ait été allumée par la porte ou à la main,
+- **commutateur de neutralisation** : « Lumière mode manuel (garage 2) » (partagé avec les garages 2 et 3). Tant qu'il est actif, la lumière n'est pas éteinte ; le délai de 10 minutes repart quand il est coupé.
 
 ### Éclairage des garages 2 et 3
 
