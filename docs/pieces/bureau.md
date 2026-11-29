@@ -42,11 +42,11 @@ Les **barres LED des écrans** (rétroéclairage) suivent une variante du mécan
 - avertissement à 30 secondes avant extinction,
 - neutralisable par le **« Lumière mode manuel (bureau) »**.
 
-### Extinction de l'enceinte
+### Arrêt de la musique
 
 <!-- source: automation:bureau_turn_off -->
 
-Quand l'absence dans le bureau dure **5 minutes consécutives**, l'enceinte du bureau est éteinte.
+Quand l'absence dans le bureau dure **5 minutes consécutives**, la lecture en cours sur l'enceinte du bureau est **arrêtée**.
 
 ### Chauffage d'appoint automatique
 

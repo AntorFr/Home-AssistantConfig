@@ -203,13 +203,15 @@ automation:
       to: "off"
       for:
         minutes: 5
-  condition: []
+  condition:
+    - condition: state
+      entity_id: media_player.bureau
+      state: playing
   action:
-    - action: homeassistant.turn_off
-      data: {}
+    # Un Sonos ne s'éteint pas : on arrête la lecture.
+    - action: media_player.media_stop
       target:
-        entity_id:
-          - media_player.bureau
+        entity_id: media_player.bureau
 ################################################################################
 - id: bureau_heater-auto
   alias: Area - Bureau - Chauffage auto
