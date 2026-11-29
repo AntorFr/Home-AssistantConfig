@@ -57,53 +57,6 @@ script:
             {%- endif %}
             {{ns.speed_entities}}
 ###############################################
-  room_tts_notify:
-    alias: "Room tts notify"
-    icon: mdi:microphone-message
-    mode: parallel
-    fields:
-      room:
-        name: Room name
-        description: Room name or room id
-        required: true
-      message:
-        name: message
-        description: tts message to be used
-        required: true
-      tts_action:
-        name: tts service
-        description: tts service used
-        required: false
-        default: 'tts.cloud_say'
-    variables:   
-      tts_action: >
-        {%- if (tts_service is not defined ) or  (tts_service is none) or (tts_service == '')-%}
-          tts.cloud_say
-        {%- else -%}
-          {{tts_service}}
-        {%- endif -%}     
-    sequence:
-    - if:
-        - condition: template
-          value_template: >
-            {% from 'room_functions.jinja' import area_entity_id %}
-            {{is_state(area_entity_id(room,"area_occupancy"),'on')
-              and (area_entity_id(room,'area_tts') | string != 'None') }}
-      then: 
-        - variables:
-            media_player: >
-              {% from 'room_functions.jinja' import area_entity_id %}
-              {{area_entity_id(room,'area_tts')}}
-        - action: "{{tts_service}}"
-          data:
-            message: "{{message}}"
-            entity_id: "{{media_player}}"
-      else:
-        - action: notify.mobile_seb
-          data:
-            message: "{{message}}"
- 
-###############################################
   light_notify_stop:
     alias: "Light Notify - Stop"
     icon: mdi:alarm-light-off-outline

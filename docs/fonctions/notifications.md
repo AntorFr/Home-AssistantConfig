@@ -51,17 +51,6 @@ La pièce où se trouve Sébastien est déterminée par un capteur dédié à sa
 
 Cette règle est aussi accessible par commande vocale (« dis à Émilie que… »).
 
-### Annonce dans une pièce
-
-<!-- source: script:room_tts_notify -->
-
-Une annonce ciblant **une pièce** plutôt qu'une personne :
-
-- si la pièce a une **présence active** **et** dispose d'une **enceinte associée**, le message est joué en TTS sur cette enceinte,
-- sinon, le message est envoyé en notification sur le **téléphone de Sébastien**.
-
-L'enceinte associée à une pièce et son capteur de présence sont définis par étiquette interne.
-
 ### Alerte lumineuse
 
 <!-- source: script:light_notify_red_alarm, script:light_notify_stop -->

@@ -142,16 +142,6 @@ Chaque pièce qui possède un **sélecteur de morceaux** (un sélecteur dont le 
 - la sélection courante est ramenée à la valeur vide après rafraîchissement,
 - choisir un titre dans le sélecteur lance ce titre dans la pièce ; la sélection est ensuite ramenée à la valeur vide.
 
-### Annonce de lancement
-
-<!-- source: script:play_mood_music, script:room_tts_notify -->
-
-Quand un titre est lancé, la maison annonce dans la pièce concernée :
-
-> _média \<titre>_ lancé sur _\<noms des enceintes>_
-
-Si la pièce est vide, l'annonce bascule en notification sur le téléphone de Sébastien (voir [notifications](notifications.md)).
-
 ### Adaptation automatique du volume du salon
 
 <!-- source: automation:adapte_volume_salon -->

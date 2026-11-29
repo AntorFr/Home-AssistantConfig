@@ -509,11 +509,6 @@ script:
                   média {{ selected_item.title | default('inconnu') }} lancé sur {{ expand(media_players) | map(attribute='name') | join(', ') }}
                 room: "{{ resolver_room }}"
 
-          - action: script.room_tts_notify
-            data:
-              room: "{{ response.room }}"
-              message: "{{ response.message }}"
-
           - stop: "Media launched"
             response_variable: response
 

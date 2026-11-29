@@ -28,7 +28,7 @@ Récapituler les **phrases en français** que la maison reconnaît et l'**effet*
 | « éteins / arrête / coupe / désactive / stoppe la musique \<dans la pièce> » | arrête la musique dans la pièce indiquée | [musique](musique.md#commandes-vocales) |
 | « éteins la musique » sans pièce, ou « ici / dans la pièce » | arrête la musique dans la **pièce courante** (ou au rez-de-chaussée idem) | [musique](musique.md#commandes-vocales) |
 
-À l'allumage, la maison répond : **« Ok, j'ai lancé la musique \<dans la pièce> »**. À l'extinction, elle confirme aussi.
+À l'allumage, la maison répond en citant ce qu'elle a lancé : **« Ok, j'ai lancé \<titre> \<dans la pièce> »**, ou **« Ok, j'ai lancé la musique \<dans la pièce> »** si le titre n'est pas connu. À l'extinction, elle confirme aussi.
 
 ### Notifications
 
