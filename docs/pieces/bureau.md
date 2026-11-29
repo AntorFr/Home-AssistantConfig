@@ -12,7 +12,7 @@ Le bureau accueille la station de travail principale de Sébastien : ordinateur,
 
 <!-- source: binary_sensor:bureau_motion_sensors, sensor:mouvement_bureau_5min -->
 
-La présence dans le bureau est détectée par un **groupe de capteurs** combinant trois capteurs de présence distincts. Un compteur expose la **durée de mouvement détectée sur les 5 dernières minutes**, utilisé par la fonction [présence](../fonctions/presence.md) — c'est le principal signal d'activité à l'étage.
+La présence dans le bureau est détectée par un **groupe de capteurs** combinant deux sources : un **capteur de présence** (radar et infrarouge) et la **détection de personne de la caméra** du bureau. Un compteur expose la **durée de mouvement détectée sur les 5 dernières minutes**, utilisé par la fonction [présence](../fonctions/presence.md) — c'est le principal signal d'activité à l'étage.
 
 ### Éclairage automatique sur présence
 
