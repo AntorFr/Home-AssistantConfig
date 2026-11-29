@@ -12,7 +12,12 @@ Le salon est une pièce de vie du rez-de-chaussée. Il accueille notamment le t�
 
 <!-- source: binary_sensor:salon_motion_sensors, sensor:mouvement_salon_5min -->
 
-La présence dans le salon est détectée par un **groupe de capteurs** combinant un capteur de présence à la bibliothèque et plusieurs capteurs autour du téléviseur.
+La présence dans le salon est détectée par un **groupe de capteurs**. Il suffit que l'un d'eux détecte quelqu'un :
+
+- la **détection de personne** de la caméra de la bibliothèque,
+- un **capteur de présence** dans le salon,
+- deux capteurs autour du **téléviseur** (présence et mouvement),
+- la **détection de personne** de la caméra du salon.
 
 Un compteur expose la **durée de mouvement détecté sur les 5 dernières minutes**, utilisé par la fonction [présence](../fonctions/presence.md).
 

@@ -9,6 +9,7 @@ binary_sensor:
       - binary_sensor.livingroom_presence_sensor_presence
       - binary_sensor.tv_presence_sensor_presence
       - binary_sensor.tv_presence_sensor_pir_sensor
+      - binary_sensor.salon_person_detected_2
 
 light:
   - platform: group
@@ -178,7 +179,7 @@ automation:
       no_motion_wait:
         minutes: 10
       no_motion_warning: 30
-      light_sensor: sensor.salon_capteur_luminosite_illuminance
+      light_sensor: sensor.tv_presence_sensor_light_sensor
       lux_cutoff: 80
       lux_sun_cutoff: 200
       adaptive_lighting: switch.adaptive_lighting_salon
