@@ -35,14 +35,14 @@ alert_plus:
     done_message: >
       "Fin d'alarme incendie"
     data:
-      entity_id: camera.salon
+      entity_id: camera.g6_instant_high_resolution_channel
       push:
         sound:
           name: "default"
           critical: 1
           volume: 1.0
         #android
-      image: "/api/camera_proxy/camera.salon"
+      image: "/api/camera_proxy/camera.g6_instant_high_resolution_channel"
       ttl: 0
       priority: high
     state: "on"   # Optional, 'on' is the default value
