@@ -30,7 +30,3 @@ Une commande d'extinction déclenche, selon la machine, l'une des deux séquence
 
 - **arrêt complet** (machines up01, up02, up03, odr01, nuc01, nuc02, nuc03),
 - **mise en veille** (machines odr02 et odr03).
-
-## Utilisée par
-
-- la fonction [supervision](supervision.md) — les neuf machines font partie des **appareils requis** dont la déconnexion déclenche une alerte.
