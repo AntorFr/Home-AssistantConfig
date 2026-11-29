@@ -1,4 +1,4 @@
-<!-- source: package:custom_sentences/fr/functions.yaml, package:custom_sentences/fr/music.yaml, package:custom_sentences/fr/notification.yaml, package:custom_sentences/fr/responses.yaml, package:custom_sentences/fr/routine.yaml -->
+<!-- source: package:custom_sentences/fr/functions.yaml, package:custom_sentences/fr/music.yaml, package:custom_sentences/fr/notification.yaml, package:custom_sentences/fr/responses.yaml, package:custom_sentences/fr/routine.yaml, package:custom_sentences/fr/vacuum.yaml -->
 
 # Commandes vocales
 
@@ -36,7 +36,7 @@ Récapituler les **phrases en français** que la maison reconnaît et l'**effet*
 
 | Phrases reconnues | Effet | Voir |
 |---|---|---|
-| « À table », « c'est l'heure d'aller à table » | déclenche l'**annonce « À table »** sur les enceintes des chambres d'enfants et du bureau si occupé | [notifications](notifications.md#annonce-à-table) |
+| « À table », « c'est l'heure d'aller à table » | déclenche l'**annonce « À table »** sur les enceintes des chambres d'enfants et du bureau si occupé | [notifications](notifications.md#annonce--à-table-) |
 | « dis à \<personne> \<message> » | adresse un **message à une personne** précise (annonce vocale dans sa pièce ou notification sur son téléphone selon le cas) | [notifications](notifications.md#message-à-une-personne) |
 
 ### Bureau motorisé

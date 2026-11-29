@@ -90,5 +90,5 @@ L'éclairage ne s'allume **que sur action manuelle** (interrupteur tactile, bout
 - **Routine de la [journée](../routines/journee.md)** : activation du couvre-feu, du mode nuit, désactivation au réveil.
 - **Routine de [départ](../routines/depart.md)** : désactivation du couvre-feu et du mode nuit, fermeture des volets, extinction des éclairages.
 - **Annonces** : les annonces vocales destinées à Émilie sont diffusées sur l'enceinte de sa chambre, sous réserve qu'elle ne soit pas en mode silence (voir [notifications](../fonctions/notifications.md)).
-- **Lecture par scan d'étiquette** : voir [musique](../fonctions/musique.md#lecture-par-scan-detiquette).
+- **Lecture par scan d'étiquette** : voir [musique](../fonctions/musique.md#lecture-par-scan-détiquette).
 - **Suivi d'énergie** : la prise du bureau est l'une des prises mesurées (voir [suivi de l'énergie](../fonctions/suivi-energie.md)).

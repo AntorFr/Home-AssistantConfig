@@ -98,4 +98,4 @@ Le scan d'une étiquette **« mode fête »** dédiée déclenche une séquence 
 - **Routine de la [journée](../routines/journee.md)** : activation du couvre-feu, du mode nuit, désactivation au réveil. Fermeture automatique des volets en semaine d'école.
 - **Routine de [départ](../routines/depart.md)** : désactivation du couvre-feu et du mode nuit, fermeture des volets, extinction des éclairages.
 - **Annonces** : les annonces vocales destinées à Timothée sont diffusées sur l'enceinte de sa chambre, sous réserve qu'elle ne soit pas en mode silence (voir [notifications](../fonctions/notifications.md)).
-- **Lecture par scan d'étiquette** : voir [musique](../fonctions/musique.md#lecture-par-scan-detiquette).
+- **Lecture par scan d'étiquette** : voir [musique](../fonctions/musique.md#lecture-par-scan-détiquette).

@@ -36,7 +36,7 @@ Deux commandes vocales sont reconnues :
 
 ### Indicateurs
 
-<!-- source: template:binary_sensor:idasen_ble_desk_connection, template:sensor:idasen_ble_desk_relative_height -->
+<!-- source: template:binary_sensor:idasen_ble_connected, template:sensor:idasen_ble_relative_height -->
 
 Deux indicateurs sont exposés :
 
