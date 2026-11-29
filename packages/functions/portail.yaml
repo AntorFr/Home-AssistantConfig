@@ -102,13 +102,20 @@ automation:
 
   trigger:
     - trigger: state
-      entity_id: binary_sensor.sonette_entree_sonnette
-      to: 'on'
+      entity_id: event.sonette_entree_doorbell
+      not_from: [unknown, unavailable]
       id: entree
     - trigger: state
-      entity_id: binary_sensor.sonnette_portail_doorbell
-      to: 'on'
+      entity_id: event.sonnette_portail_doorbell
+      not_from: [unknown, unavailable]
       id: portail
+  condition:
+    # Un appui = un nouvel événement « ring » ; au redémarrage l'entité repasse
+    # par « unavailable », d'où la garde pour ne pas sonner à tort.
+    - condition: template
+      value_template: >-
+        {{ trigger.from_state is not none
+           and trigger.to_state.attributes.event_type == 'ring' }}
   action:
   - variables:
       is_entree: "{{ trigger.id == 'entree' }}"

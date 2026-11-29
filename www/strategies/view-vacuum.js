@@ -54,7 +54,7 @@ const DOCK_KEYS = [
   "clean_box_empty",
   "clean_fluid_empty",
   "water_shortage",
-  "mop_drying_status",
+  "mop_drying",
 ];
 // Consommables (durée de vie).
 const CONSUMABLE_KEYS = [
@@ -185,8 +185,15 @@ class VacuumViewStrategy {
 
   static tilesSection(title, icon, ids, name, multi) {
     const cards = [this.heading(multi ? `${name} · ${title}` : title, icon)];
+    // Affichage seul : un appui sur l'icône ouvre le détail, il ne bascule rien
+    // (le séchage de la serpillière est un interrupteur).
     for (const id of ids)
-      cards.push({ type: "tile", entity: id, grid_options: { columns: 6 } });
+      cards.push({
+        type: "tile",
+        entity: id,
+        icon_tap_action: { action: "more-info" },
+        grid_options: { columns: 6 },
+      });
     return { type: "grid", cards };
   }
 

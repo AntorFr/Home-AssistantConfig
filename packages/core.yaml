@@ -19,15 +19,6 @@ notify:
     media_player: media_player.salon
     language: fr
 
-#web
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-  - 192.168.10.0/23
-  - 127.0.0.1
-  - 10.42.0.0/16
-  - 172.16.0.0/16 
-
 recorder:
   purge_keep_days: 10
 #  db_url: !secret k3s_db_url
