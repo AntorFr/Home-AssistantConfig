@@ -31,17 +31,3 @@ Ce réglage agit sur le **thème de tous les interrupteurs tactiles** de la mais
     - en Noël, un sapin dont les guirlandes changent de couleur remplace l'icône d'horloge. Toutes les une à deux minutes, quelque chose passe sur l'heure : le traîneau du Père Noël, une chute de neige, une guirlande qui s'allume au-dessus de l'heure, une étoile filante, ou un bonhomme de neige.
 
   L'heure garde la couleur donnée par la [routine des enfants](../routines/enfants.md). Quand l'horloge est baissée (heure du coucher), elle reste sobre.
-
-### Panneau de contrôle NSPanel
-
-<!-- source: automation:1725884405348, blueprint:Blackymas/nspanel_blueprint.yaml -->
-
-Un **panneau de contrôle physique** (écran tactile NSPanel) est exposé dans la maison. Il affiche en français, avec le format de date `lundi, jj/mm`, et présente :
-
-- la **météo locale** (Petit-Mars),
-- deux **boutons rapides** sur l'écran d'accueil :
-    - **Mode nuit** (bascule l'indicateur de mode nuit de la maison),
-    - **Mode absence** (bascule le mode absence ; nécessite **confirmation** pour éviter une activation accidentelle),
-- les mêmes commutateurs (mode absence et mode nuit) sont également accessibles dans la grille des entités du panneau.
-
-Ce panneau est ainsi le point d'entrée physique principal pour basculer la maison en absence ou en mode nuit sans recourir à un téléphone ou à une commande vocale.
