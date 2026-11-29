@@ -17,7 +17,5 @@ notify:
       - action: mobile_app_intra_mob08
       - action: mobile_app_enx_phone
       - action: mobile_app_macbook_pro_sebastien
-      - action: mobile_app_tablette_bureau
-      - action: mobile_app_ipad_2
-      - action: mobile_app_ipad_de_sebastien_727577
+      - action: mobile_app_ipad_sebastien
       - action: mobile_app_sebastiens_macbook_air
