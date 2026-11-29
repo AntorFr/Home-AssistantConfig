@@ -608,7 +608,10 @@ script:
               entity_id: "{{ curfew_entity }}"
 
       # ── Lancer la musique douce ──
+      # Si le lancement échoue (aucune enceinte disponible), on continue
+      # quand même pour remettre le couvre-feu à la fin.
       - action: script.play_mood_music
+        continue_on_error: true
         data:
           areas: "{{ room }}"
           action: play_media

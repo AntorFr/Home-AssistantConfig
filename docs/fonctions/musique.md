@@ -186,7 +186,7 @@ Une commande dédiée déclenche, dans la chambre d'Émilie ou de Timothée :
 2. le lancement d'un titre étiqueté **owner = enfant correspondant** + **mood = Sommeil**, avec **repli `none`** (rien ne joue si aucun titre adapté n'existe),
 3. le **volume** fixé à la valeur fournie (paramètre optionnel, par défaut **0,3**),
 4. l'**arrêt** de la lecture après une **durée paramétrable** (par défaut **20 minutes**),
-5. la **réactivation** du commutateur de couvre-feu **s'il avait été désactivé** par cette commande.
+5. la **réactivation** du commutateur de couvre-feu **s'il avait été désactivé** par cette commande, même si la musique n'a pas pu démarrer (au terme de la même durée).
 
 ### Lecture par scan d'étiquette
 
