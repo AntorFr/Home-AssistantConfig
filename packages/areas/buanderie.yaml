@@ -21,7 +21,7 @@ automation:
     - trigger: state
       id: seche_linge
       entity_id:
-        - binary_sensor.dryer_plug_end
+        - binary_sensor.buanderie_prise_seche_linge_end
       from: "off"
       to: "on"
   condition: []

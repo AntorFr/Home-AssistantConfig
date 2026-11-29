@@ -68,15 +68,6 @@
       friendly_name: Salon
       supported_features: 40
       state: 'on'
-    select.led_bibliotheque_liste_de_lecture:
-      options: []
-      friendly_name: Led Bibliotheque Liste de lecture
-      state: unavailable
-    select.led_bibliotheque_prereglage:
-      options:
-      - Plasma
-      friendly_name: Led Bibliotheque Préréglage
-      state: unknown
     light.led_bibliotheque:
       effect_list:
       - Solid
