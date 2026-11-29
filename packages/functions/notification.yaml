@@ -160,18 +160,20 @@ script:
   lunchtime:
     alias: "Notification A table"
     sequence: 
-    - alias: List area with presence
-      variables:
+    - variables:
+        areas: ["chambre_emilie", "chambre_timothee"]
+    - alias: "Le bureau aussi s'il est occupé"
+      if:
+        - condition: occupancy.is_detected
+          target:
+            area_id: bureau
+      then:
+        - variables:
+            areas: "{{ areas + ['bureau'] }}"
+    - variables:
         media_player: >
-          {%- set area_list = ["chambre_emilie","chambre_timothee"] -%}
-          
-          {% from 'room_functions.jinja' import is_area_entity_room %}
-          {%- if is_area_entity_room('bureau','occupancy','on') -%}
-            {%- set area_list = area_list + ["bureau"] -%}
-          {%- endif -%}
-
           {%- from 'music_functions.jinja' import sonos_in_areas -%}
-          {{sonos_in_areas(area_list)|from_json}}
+          {{ sonos_in_areas(areas) | from_json }}
     - action: chime_tts.say
       data:
         tts_platform: cloud
