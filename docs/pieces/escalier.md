@@ -41,3 +41,4 @@ L'éclairage est aussi pilotable par les **deux interrupteurs filaires** présen
 
 - **Détection de présence à l'étage** : le mouvement dans l'escalier est l'un des signaux pondérés du capteur probabiliste de présence à l'étage. Voir [présence](../fonctions/presence.md).
 - **Routine de la [journée](../routines/journee.md)** : au passage en mode « Soirée - enfants couché », le **mode sommeil de l'éclairage** est activé.
+- **Routine de [départ](../routines/depart.md)** : les éclairages de l'escalier sont éteints.

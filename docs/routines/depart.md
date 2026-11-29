@@ -41,7 +41,7 @@ La désactivation ne se produit que si le mode absence est actuellement actif.
 
 <!-- source: script:routine_all_light_turn_off -->
 
-Les éclairages des pièces suivantes sont éteints : bureau, chambre des parents, chambre de Timothée, chambre d'Émilie, chambre d'amis, couloir étage, cuisine, entrée, vestibule, salle à manger, salle de bain, salle de douche, toilettes du rez-de-chaussée, toilettes de l'étage, mezzanine, piscine, garage, buanderie, salon, et les éclairages extérieurs (jardin avant, jardin arrière, parking).
+Les éclairages des pièces suivantes sont éteints : bureau, chambre des parents, chambre de Timothée, chambre d'Émilie, chambre d'amis, couloir étage, cuisine, entrée, vestibule, salle à manger, salle de bain, salle de douche, toilettes du rez-de-chaussée, toilettes de l'étage, escalier, mezzanine, piscine, garages 1, 2 et 3, buanderie, salon, et les éclairages extérieurs (jardin avant, jardin arrière, parking).
 
 ### Arrêt de la lecture média
 
