@@ -155,4 +155,3 @@ Le scan d'une étiquette physique dédiée (« Lapin ») dans le bureau lance la
 - **Annonce « À table »** : si une présence est détectée dans le bureau, l'annonce y est diffusée (voir [notifications](../fonctions/notifications.md)).
 - **Suivi d'énergie** : plusieurs prises du bureau (PC, routeur, prise 1) sont suivies en énergie cumulée (voir [suivi de l'énergie](../fonctions/suivi-energie.md)).
 - **Imprimante 3D** : les notifications de l'imprimante 3D installée dans le bureau sont décrites dans [imprimante 3D](../fonctions/imprimante-3d.md).
-- **Cluster informatique** : les neuf machines du cluster maison sont pilotables à distance depuis Home Assistant — voir [PC distants](../fonctions/pcs-distants.md).
