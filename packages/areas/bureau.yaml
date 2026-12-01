@@ -1,13 +1,16 @@
-binary_sensor:
-  - platform: group
-    #binary_sensor.capteurs_mouvement_bureau
-    name: "Capteurs mouvement bureau"
-    device_class: occupancy
-    unique_id: bureau_motion_sensors #binary_sensor.capteurs_mouvement_bureau
-    all: false
-    entities:
-      - binary_sensor.bureau_person_occupancy
-      - binary_sensor.capteur_presence_bureau_occupancy
+template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Capteurs mouvement bureau"
+        unique_id: bureau_motion_sensors
+        default_entity_id: binary_sensor.capteurs_mouvement_bureau
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('bureau') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('bureau') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
 
 light:
   - platform: group

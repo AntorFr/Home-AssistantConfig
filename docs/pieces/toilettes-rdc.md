@@ -6,9 +6,9 @@
 
 ### Détection de présence
 
-<!-- source: binary_sensor:toilettes_rdc_motion_sensors, sensor:mouvement_wc_rdc_5min -->
+<!-- source: template:binary_sensor:toilettes_rdc_motion_sensors, jinja:room_functions.jinja:room_presence_sensors, sensor:mouvement_wc_rdc_5min -->
 
-La présence est détectée par un capteur de mouvement dédié. Un compteur expose la **durée de mouvement détectée sur les 5 dernières minutes**, utilisé en signal de support par le capteur probabiliste de présence au [rez-de-chaussée](../fonctions/presence.md).
+La présence est détectée par le capteur de mouvement de la pièce, marqué **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)). Un compteur expose la **durée de mouvement détectée sur les 5 dernières minutes**, utilisé en signal de support par le capteur probabiliste de présence au [rez-de-chaussée](../fonctions/presence.md).
 
 ### Éclairage automatique sur présence
 

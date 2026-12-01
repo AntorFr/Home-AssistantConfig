@@ -1,11 +1,17 @@
-binary_sensor:
-  - platform: group
-    name: "Capteurs mouvement toilettes RdC"
-    device_class: occupancy
-    unique_id: toilettes_rdc_motion_sensors
-    all: false
-    entities:
-      - binary_sensor.blumotion_toilettes_rdc_motion
+template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Capteurs mouvement toilettes RdC"
+        unique_id: toilettes_rdc_motion_sensors
+        default_entity_id: binary_sensor.capteurs_mouvement_toilettes_rdc
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('toilettes_rdc') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('toilettes_rdc') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
+
 sensor:
   - name: mouvement_wc_rdc_5min
     platform: history_stats

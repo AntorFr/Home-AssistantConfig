@@ -1,13 +1,16 @@
-binary_sensor:
-  - platform: group
-    name: "Salle a manger Capteurs mouvement"
-    device_class: occupancy
-    unique_id: salle_a_manger_motion_sensors
-    all: false
-    entities:
-      - binary_sensor.presence_sensor_dining_occupancy
-
 template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Salle a manger Capteurs mouvement"
+        unique_id: salle_a_manger_motion_sensors
+        default_entity_id: binary_sensor.salle_a_manger_capteurs_mouvement
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('salle_a_manger') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('salle_a_manger') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
   - sensor:
     - unique_id: temperature_salle_a_manger
       name: Salle à manger temperature 

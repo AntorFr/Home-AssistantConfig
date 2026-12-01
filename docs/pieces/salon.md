@@ -10,9 +10,9 @@ Le salon est une pièce de vie du rez-de-chaussée. Il accueille notamment le t�
 
 ### Détection de présence
 
-<!-- source: binary_sensor:salon_motion_sensors, sensor:mouvement_salon_5min -->
+<!-- source: template:binary_sensor:salon_motion_sensors, jinja:room_functions.jinja:room_presence_sensors, sensor:mouvement_salon_5min -->
 
-La présence dans le salon est détectée par un **groupe de capteurs**. Il suffit que l'un d'eux détecte quelqu'un :
+La présence dans le salon est détectée par les capteurs de la pièce marqués **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)). Il suffit que l'un d'eux détecte quelqu'un :
 
 - la **détection de personne** de la caméra de la bibliothèque,
 - deux capteurs autour du **téléviseur** (présence et mouvement),

@@ -10,9 +10,9 @@ La salle à manger est l'une des pièces de vie principales du rez-de-chaussée.
 
 ### Détection de présence
 
-<!-- source: binary_sensor:salle_a_manger_motion_sensors, sensor:mouvement_salle_a_manger_5min -->
+<!-- source: template:binary_sensor:salle_a_manger_motion_sensors, jinja:room_functions.jinja:room_presence_sensors, sensor:mouvement_salle_a_manger_5min -->
 
-La présence est détectée par un capteur de présence dédié. Un compteur expose la **durée de mouvement détectée sur les 5 dernières minutes**, utilisé par la fonction [présence](../fonctions/presence.md).
+La présence est détectée par le capteur de présence de la pièce, marqué **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)). Un compteur expose la **durée de mouvement détectée sur les 5 dernières minutes**, utilisé par la fonction [présence](../fonctions/presence.md).
 
 ### Indicateur de température
 

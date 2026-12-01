@@ -97,3 +97,11 @@
 {%- endmacro -%}
 
 
+
+{#- Capteurs d'une pièce qui comptent dans sa présence : ceux qui portent l'étiquette
+    « Présence de la pièce » (renvoie une liste JSON d'entités) -#}
+{%- macro room_presence_sensors(area) -%}
+    {{ area_entities(area)
+    | select('in', label_entities('presence_de_la_piece'))
+    | list | to_json }}
+{%- endmacro -%}

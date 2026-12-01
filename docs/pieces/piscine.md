@@ -12,9 +12,9 @@ La qualité de l'eau (pH, température, oxydoréduction, salinité) est mesurée
 
 ### Détection de présence
 
-<!-- source: binary_sensor:piscine_occupancy_sensors, sensor:mouvement_piscine_10min -->
+<!-- source: template:binary_sensor:piscine_occupancy_sensors, jinja:room_functions.jinja:room_presence_sensors, sensor:mouvement_piscine_10min -->
 
-La présence dans la piscine est détectée par un capteur de personne. Un compteur expose la **durée de mouvement détectée sur les 10 dernières minutes**, utilisé en signal pondéré du capteur probabiliste de présence à l'[extérieur](../fonctions/presence.md).
+La présence dans la piscine est détectée par le capteur de personne de la pièce, marqué **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)). Un compteur expose la **durée de mouvement détectée sur les 10 dernières minutes**, utilisé en signal pondéré du capteur probabiliste de présence à l'[extérieur](../fonctions/presence.md).
 
 ### Comptage du temps de présence et de filtration depuis 22h
 

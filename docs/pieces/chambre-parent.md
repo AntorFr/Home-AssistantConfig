@@ -10,12 +10,12 @@ La chambre des parents est équipée d'un **plafonnier**, d'une **lampe de cheve
 
 ### Détection de présence et présence au lit
 
-<!-- source: binary_sensor:chambre_parents_bed_sensors, binary_sensor:chambre_parents_motion_sensors, template:binary_sensor:withing_bed_presence_1 -->
+<!-- source: binary_sensor:chambre_parents_bed_sensors, template:binary_sensor:chambre_parents_motion_sensors, jinja:room_functions.jinja:room_presence_sensors, template:binary_sensor:withing_bed_presence_1 -->
 
 La chambre dispose de deux indicateurs distincts :
 
 - **« Présence lit chambre parents »** : combine la présence des deux côtés du lit connecté et un indicateur de présence supplémentaire,
-- **« Capteurs mouvement chambre parents »** : combine les détections de mouvement et de présence des deux côtés du lit ainsi qu'un capteur de cible mobile.
+- **« Capteurs mouvement chambre parents »** : réunit les capteurs de la chambre marqués **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)), c'est-à-dire les détections de mouvement et de présence des deux côtés du lit ainsi qu'un capteur de cible mobile.
 
 ### Éclairage automatique du plafonnier
 

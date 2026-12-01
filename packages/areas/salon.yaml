@@ -1,14 +1,16 @@
-binary_sensor:
-  - platform: group
-    name: "Capteurs mouvement salon"
-    device_class: occupancy
-    unique_id: salon_motion_sensors
-    all: false
-    entities:
-      - binary_sensor.bibliotheque_person_occupancy
-      - binary_sensor.tv_presence_sensor_presence
-      - binary_sensor.tv_presence_sensor_pir_sensor
-      - binary_sensor.salon_person_detected_2
+template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Capteurs mouvement salon"
+        unique_id: salon_motion_sensors
+        default_entity_id: binary_sensor.capteurs_mouvement_salon
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('salon') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('salon') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
 
 light:
   - platform: group

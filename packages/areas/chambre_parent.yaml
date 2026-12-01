@@ -10,18 +10,6 @@ binary_sensor:
       - binary_sensor.smart_bed_parent_presence_gauche
       - binary_sensor.presence_lit
 
-  - platform: group
-    name: "Capteurs mouvement chambre parents"
-    device_class: occupancy
-    unique_id: chambre_parents_motion_sensors
-    all: false
-    entities:
-      - binary_sensor.smart_bed_parent_mouvement_droite
-      - binary_sensor.smart_bed_parent_mouvement_gauche
-      - binary_sensor.smart_bed_parent_presence_droite
-      - binary_sensor.smart_bed_parent_presence_gauche
-      - binary_sensor.smart_bed_parent_moving_target
-      
 light:
   - platform: group
     name: Chambre parents lumieres
@@ -32,6 +20,18 @@ light:
       - light.smart_bed_parent_lumi_re_gauche
 
 template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Capteurs mouvement chambre parents"
+        unique_id: chambre_parents_motion_sensors
+        default_entity_id: binary_sensor.capteurs_mouvement_chambre_parents
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('chambre_parent') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('chambre_parent') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
   - binary_sensor:
     - unique_id: withing_bed_presence_1
       name: Presence lit

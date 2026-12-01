@@ -3,16 +3,6 @@ homeassistant:
    binary_sensor.capteurs_mouvement_cuisine:
       room_main: occupancy
 
-binary_sensor:
-  - platform: group
-    name: "Capteurs mouvement cuisine"
-    device_class: occupancy
-    unique_id: cuisine_motion_sensors
-    all: false
-    entities:
-      - binary_sensor.blumotion_cuisine_motion
-      - binary_sensor.blumotion_cuisine_entree_motion
-
 light:
   - platform: group
     name: Cusine plafonier
@@ -32,6 +22,18 @@ light:
       - light.hue_ambiance_spot_6
 
 template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Capteurs mouvement cuisine"
+        unique_id: cuisine_motion_sensors
+        default_entity_id: binary_sensor.capteurs_mouvement_cuisine
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('cuisine') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('cuisine') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
   - sensor:
     - unique_id: temperature_cuisine
       name: Cuisine temperature 

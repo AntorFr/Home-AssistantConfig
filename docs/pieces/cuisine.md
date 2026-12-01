@@ -10,9 +10,9 @@ La cuisine est une pièce de vie principale du rez-de-chaussée. Elle dispose de
 
 ### Détection de présence
 
-<!-- source: binary_sensor:cuisine_motion_sensors, sensor:mouvement_cuisine_5min -->
+<!-- source: template:binary_sensor:cuisine_motion_sensors, jinja:room_functions.jinja:room_presence_sensors, sensor:mouvement_cuisine_5min -->
 
-La présence est détectée par un **groupe de capteurs** combinant :
+La présence est détectée par les capteurs de la pièce marqués **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)) :
 
 - un capteur de mouvement principal,
 - un capteur de mouvement à l'**entrée** de la cuisine.

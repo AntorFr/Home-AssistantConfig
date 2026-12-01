@@ -55,17 +55,19 @@ sensor:
 
 
 
-binary_sensor:
-  - platform: group
-    name: "Piscine capteurs presence"
-    device_class: occupancy
-    unique_id: piscine_occupancy_sensors
-    all: false
-    entities:
-      - binary_sensor.indoor_pool_person_occupancy
-
-
 template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Piscine capteurs presence"
+        unique_id: piscine_occupancy_sensors
+        default_entity_id: binary_sensor.piscine_capteurs_presence
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('piscine') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('piscine') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
   - binary_sensor:
       - device_class: safety
         default_entity_id: binary_sensor.swiming_pool_door_problem

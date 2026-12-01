@@ -3,15 +3,19 @@ homeassistant:
    binary_sensor.capteurs_mouvement_salle_de_douche:
       room_main: occupancy
 
-binary_sensor:
-  - platform: group
-    name: "Capteurs mouvement salle de douche"
-    device_class: occupancy
-    unique_id: salle_de_douche_motion_sensors
-    all: false
-    entities:
-      - binary_sensor.presence_sensor_shower_occupancy
-      - binary_sensor.blumotion_dressing_motion
+template:
+  # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
+  - binary_sensor:
+      - name: "Capteurs mouvement salle de douche"
+        unique_id: salle_de_douche_motion_sensors
+        default_entity_id: binary_sensor.capteurs_mouvement_salle_de_douche
+        device_class: occupancy
+        state: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('salle_de_douche') | from_json | select('is_state', 'on') | list | count > 0 }}
+        availability: >
+          {% from 'room_functions.jinja' import room_presence_sensors %}
+          {{ room_presence_sensors('salle_de_douche') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
 
 light:
   - platform: group

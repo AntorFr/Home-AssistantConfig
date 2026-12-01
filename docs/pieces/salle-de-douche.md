@@ -10,9 +10,9 @@ La salle de douche regroupe le **dressing** et la **douche**, considérés comme
 
 ### Détection de présence
 
-<!-- source: binary_sensor:salle_de_douche_motion_sensors -->
+<!-- source: template:binary_sensor:salle_de_douche_motion_sensors, jinja:room_functions.jinja:room_presence_sensors -->
 
-La présence est détectée par un **groupe de capteurs** combinant un capteur de présence dans la zone douche et un capteur de mouvement dans le dressing.
+La présence est détectée par les capteurs de la pièce marqués **« Présence de la pièce »** (voir [présence](../fonctions/presence.md)) : un capteur de présence dans la zone douche et un capteur de mouvement dans le dressing.
 
 ### Éclairage automatique sur présence
 

@@ -54,6 +54,14 @@ Un groupe dédié rassemble les positions de Sébastien et Laurine. Il permet de
 
 Un enfant « à la maison » compte pour l'indication [Quelqu'un à la maison](#quelquun-à-la-maison).
 
+### Présence dans une pièce
+
+<!-- source: jinja:room_functions.jinja:room_presence_sensors -->
+
+Dans le bureau, la chambre des parents, la cuisine, la salle à manger, la salle de douche, le salon, la piscine et les toilettes du rez-de-chaussée, la pièce est considérée comme **occupée** dès qu'un de ses capteurs portant l'étiquette **« Présence de la pièce »** détecte quelqu'un. Pour faire compter un nouveau capteur, il suffit de le ranger dans la pièce et de lui poser cette étiquette. Un capteur retiré de la maison sort du calcul de lui-même. L'indicateur de la pièce n'est indisponible que si tous ses capteurs le sont.
+
+Ailleurs (entrée, escalier, garages, jardin, lit des parents), la présence reste définie par une liste fixe de capteurs.
+
 ### Activité globale
 
 <!-- source: template:binary_sensor:maison_activite_globale, binary_sensor:maison_rdc_presence, binary_sensor:maison_floor1_presence -->
