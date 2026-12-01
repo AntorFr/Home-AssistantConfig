@@ -29,21 +29,24 @@ recorder:
 wake_on_lan:
 
 #logs
+# TEMPORAIRE (01/12 → 08/12/2026) : tout en « warning » pour une semaine de relevé
+# des avertissements. Ensuite, annuler ce commit pour revenir aux niveaux précédents
+# (default: error ; recorder, apple_tv, template, mqtt, flipr : critical ; le reste : error).
 logger:
-  default: error
+  default: warning
   logs:
-    homeassistant.components.recorder: critical
-    homeassistant.components.apple_tv: critical
-    homeassistant.components.template: critical
-    homeassistant.components.mqtt: critical
-    homeassistant.components.flipr: critical
-    homeassistant.components.netatmo: error
-    homeassistant.components.mfi: error
+    homeassistant.components.recorder: warning
+    homeassistant.components.apple_tv: warning
+    homeassistant.components.template: warning
+    homeassistant.components.mqtt: warning
+    homeassistant.components.flipr: warning
+    homeassistant.components.netatmo: warning
+    homeassistant.components.mfi: warning
 
-    homeassistant.components.sonos: error
-    homeassistant.components.media_player: error
-    custom_components.husqvarna_automower: error
-    custom_components.chime_tts: error
+    homeassistant.components.sonos: warning
+    homeassistant.components.media_player: warning
+    custom_components.husqvarna_automower: warning
+    custom_components.chime_tts: warning
     #custom_components.deepstack_face: error
 
 sensor:
