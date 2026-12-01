@@ -4,7 +4,7 @@
 
 ## Présentation
 
-La chambre de Timothée regroupe un **plafonnier**, une **veilleuse** (cadre lumineux), une **lampe de lit**, un **cadre lumineux jour/nuit**, une **horloge LED matrix** programmable, des **enceintes** (lecteur multimédia) et des **volets motorisés**. Plusieurs interrupteurs tactiles et un bouton sans fil dans le lit permettent à l'enfant de piloter sa chambre.
+La chambre de Timothée regroupe un **plafonnier**, une **veilleuse** (ourson lumineux), une **lampe de lit**, un **cadre lumineux jour/nuit**, une **horloge LED matrix** programmable, des **enceintes** (lecteur multimédia) et des **volets motorisés**. Plusieurs interrupteurs tactiles et un bouton sans fil dans le lit permettent à l'enfant de piloter sa chambre.
 
 ## Comportements automatiques
 
@@ -94,7 +94,7 @@ Le scan d'une étiquette **« mode fête »** dédiée déclenche une séquence 
 
 ## Rôle dans les scénarios maison
 
-- **[Routine des enfants](../routines/enfants.md)** : la veilleuse cadre suit la phase de la journée (allumée à 100 % en début de soirée, 50 % au retour au calme, 10 % au coucher, 8 % en rouge fixe la nuit).
+- **[Routine des enfants](../routines/enfants.md)** : la veilleuse (ourson) suit la phase de la journée (allumée à 100 % en début de soirée, 50 % au retour au calme, 10 % au coucher, 8 % en rouge fixe la nuit).
 - **Routine de la [journée](../routines/journee.md)** : activation du couvre-feu, du mode nuit, désactivation au réveil. Fermeture automatique des volets en semaine d'école.
 - **Routine de [départ](../routines/depart.md)** : désactivation du couvre-feu et du mode nuit, fermeture des volets, extinction des éclairages.
 - **Annonces** : les annonces vocales destinées à Timothée sont diffusées sur l'enceinte de sa chambre, sous réserve qu'elle ne soit pas en mode silence (voir [notifications](../fonctions/notifications.md)).

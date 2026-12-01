@@ -12,7 +12,7 @@ Ces routines réagissent aux **phases de la journée** (voir [routine de la jour
 
 Trois comportements indépendants :
 
-- la **veilleuse de Timothée** (cadre lumineux),
+- la **veilleuse de Timothée** (ourson lumineux),
 - l'**horloge d'Émilie** (matrice LED),
 - les **rappels vocaux** du départ matinal pour l'école.
 
@@ -24,7 +24,7 @@ La veilleuse de la chambre de Timothée évolue selon la phase de la journée :
 
 | Phase déclencheuse | Effet sur la veilleuse |
 |---|---|
-| Soirée (début de soirée) | allumée à **100 %**, en mode dynamique automatique |
+| Soirée (début de soirée) | allumée à **100 %**, en mode dynamique automatique : un effet lumineux tiré au hasard, remplacé par un autre toutes les **45 secondes** |
 | Soirée - retour au calme | passe à **50 %**, mode dynamique automatique. Si le **plafonnier de la chambre** est allumé, son intensité est ramenée à **30 %** |
 | Soirée - enfants couché | passe à **10 %** |
 | Nuit (parents couchés) | passe à **8 %** en **rouge fixe** (pour ne pas perturber le sommeil mais permettre un repérage en cas de réveil) |
