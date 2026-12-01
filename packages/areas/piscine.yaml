@@ -199,7 +199,7 @@ alert_plus:
     icon: mdi:air-filter
     message: >
       Attention, le filtre de la piscine semble encrassé.
-      Puissance pompe : {{ states('sensor.piscine_filtration_power_filtration') }} W (seuil : 120 W).
+      Puissance pompe : {{ states('sensor.piscine_filtration_power_filtration') | float(0) | round(0) }} W (seuil : {{ states('number.piscine_filtration_seuil_encrassement_filtre') | float(0) | round(0) }} W).
     done_message: >
       Filtre piscine OK. Puissance pompe : {{ states('sensor.piscine_filtration_power_filtration') }} W.
     entity_id: binary_sensor.piscine_filtration_filtre_encrasse

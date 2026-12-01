@@ -43,12 +43,6 @@ L'indicateur de sécurité de la piscine est **vrai** quand :
 - la **porte de la piscine** n'est pas dans un état différent de « fermée »,
 - aucune **présence** n'est détectée à proximité immédiate.
 
-### Filtre encrassé
-
-<!-- source: template:binary_sensor:pool_filter_clogged_problem -->
-
-Un indicateur **« Filtre piscine encrassé »** s'allume si, alors que la filtration est en marche, la **puissance électrique de la pompe** descend **sous 120 W** (signe d'un filtre obstrué). L'indicateur n'est valide que si la filtration tourne et que la mesure est disponible. Anti-rebond : **10 minutes** d'allumage, **2 minutes** d'extinction.
-
 ### Calcul du besoin de filtration
 
 <!-- source: template:sensor:piscine_filtration_need, template:sensor:piscine_hp_debut -->
@@ -140,7 +134,15 @@ Si l'oxydoréduction sort de sa plage cible (trop bas ou trop haut), une notific
 
 <!-- source: alert:pool_filter_clogged -->
 
-Si l'indicateur de filtre encrassé est actif, une notification est envoyée à **tous les téléphones** chaque **30 minutes**, en détaillant la puissance courante de la pompe et le seuil de référence. Acquittement possible.
+C'est le **boîtier de filtration** qui détecte lui-même un filtre encrassé, en surveillant la **puissance électrique de la pompe** pendant que la filtration tourne (une pompe qui force moins signale un filtre obstrué) :
+
+- il signale un filtre encrassé quand la puissance est restée **sous le seuil de déclenchement** pendant **10 minutes** au total (une mesure isolée au-dessus du seuil ne remet pas le compte à zéro) ;
+- il lève le signal quand la puissance repasse **au-dessus du seuil de réarmement** pendant **2 minutes**, ou au-dessus du seuil de déclenchement pendant **10 minutes** ;
+- quand la **pompe est arrêtée**, le signal garde son dernier état.
+
+Les deux seuils se règlent sur la fiche du boîtier : **120 W** pour le déclenchement, **125 W** pour le réarmement.
+
+Tant que le signal est actif, une notification est envoyée à **tous les téléphones** chaque **30 minutes**, en indiquant la puissance courante de la pompe et le seuil de déclenchement. Acquittement possible.
 
 ## Rôle dans les scénarios maison
 
