@@ -281,5 +281,5 @@
       friendly_name: Led Bibliotheque
       supported_features: 36
       state: 'on'
-  icon: fab:wpexplorer
+  icon: mdi:weather-night
   metadata: {}
