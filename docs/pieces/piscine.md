@@ -142,7 +142,7 @@ C'est le **boîtier de filtration** qui détecte lui-même un filtre encrassé, 
 
 Les deux seuils se règlent sur la fiche du boîtier : **120 W** pour le déclenchement, **125 W** pour le réarmement.
 
-Tant que le signal est actif, une notification est envoyée à **tous les téléphones** chaque **30 minutes**, en indiquant la puissance courante de la pompe et le seuil de déclenchement. Acquittement possible.
+Tant que le signal est actif, une notification est envoyée à **tous les téléphones** chaque **24 heures**, en indiquant la puissance courante de la pompe et le seuil de déclenchement. Acquittement possible.
 
 ## Rôle dans les scénarios maison
 

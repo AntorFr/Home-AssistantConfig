@@ -204,7 +204,7 @@ alert_plus:
       Filtre piscine OK. Puissance pompe : {{ states('sensor.piscine_filtration_power_filtration') }} W.
     entity_id: binary_sensor.piscine_filtration_filtre_encrasse
     state: "on"
-    repeat: 30
+    repeat: 1440
     can_acknowledge: true
     skip_first: false
     notifiers:
