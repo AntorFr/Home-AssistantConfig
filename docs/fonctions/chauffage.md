@@ -26,9 +26,9 @@ Le thermostat central bascule entre trois modes prédéfinis, à la demande de l
 
 | Mode appliqué | Quand | Effet |
 |---|---|---|
-| `schedule` (planification) | retour à la maison ; préparation du retour | Le thermostat reprend son mode de planification interne. |
-| `away` (absence) | activation du mode absence | Le thermostat passe en mode absence, plus économique. Le chauffage d'appoint mobile est **éteint**. |
-| `frost_guard` (hors gel) | activation du mode absence longue | Le thermostat passe en mode hors gel, qui ne maintient qu'une température minimale. |
+| Planification | retour à la maison ; préparation du retour | Le thermostat reprend son mode de planification interne. |
+| Absence | activation du mode absence | Le thermostat passe en mode absence, plus économique. Le chauffage d'appoint mobile est **éteint**. |
+| Hors gel | activation du mode absence longue | Le thermostat passe en mode hors gel, qui ne maintient qu'une température minimale. |
 
 Chaque changement de mode est **réessayé automatiquement** tant que le thermostat ne l'a pas pris en compte (par exemple si le service en ligne du thermostat est momentanément indisponible ou saturé) : une nouvelle tentative toutes les **5 minutes**, **12 tentatives** au maximum. Une nouvelle demande de mode (un départ juste après un retour, par exemple) annule les réessais de la demande précédente. Voir [reprise après échec](reprise-apres-echec.md).
 
@@ -53,7 +53,7 @@ Une commande déclenchable à la demande exécute la séquence suivante sur la p
 
 <!-- source: automation:routine_long_absence -->
 
-Le thermostat passe en `frost_guard` (hors gel) lors de l'activation du mode absence longue. Cette activation est elle-même soit :
+Le thermostat passe en mode **hors gel** lors de l'activation du mode absence longue. Cette activation est elle-même soit :
 
 - **automatique**, lorsque le mode absence reste actif pendant **24 heures consécutives**,
 - **manuelle**, en activant explicitement le mode absence longue.
@@ -62,7 +62,7 @@ Le thermostat passe en `frost_guard` (hors gel) lors de l'activation du mode abs
 
 <!-- source: automation:routine_prepare_home -->
 
-Si une **date de retour** est renseignée pendant une absence longue, le thermostat repasse en mode `schedule` à cette date, sans attendre que les occupants soient effectivement à la maison.
+Si une **date de retour** est renseignée pendant une absence longue, le thermostat repasse en mode **planification** à cette date, sans attendre que les occupants soient effectivement à la maison.
 
 ## Utilisée par
 

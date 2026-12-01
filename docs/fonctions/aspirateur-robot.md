@@ -20,7 +20,7 @@ Chaque robot connaît les pièces de son plan. Le robot principal sait nettoyer 
 - la **salle de douche**,
 - la **chambre des parents**.
 
-Le pilotage complet (démarrage, pause, retour à la base, réglages) reste assuré par l'application du fabricant et l'intégration native ; cette fonction décrit ce que la maison ajoute par-dessus : le **lancement ciblé par pièce** et la **sélection multiple**.
+Le pilotage complet (démarrage, pause, retour à la base, réglages) reste assuré directement par l'aspirateur et l'application du fabricant ; cette fonction décrit ce que la maison ajoute par-dessus : le **lancement ciblé par pièce** et la **sélection multiple**.
 
 ## Règles de fonctionnement
 

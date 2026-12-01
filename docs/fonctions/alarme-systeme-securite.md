@@ -31,7 +31,7 @@ Les temporisations utilisées :
 | Armée présence | 0 s (immédiat) | 0 s | 240 s |
 | Armée nuit | 0 s (immédiat) | 0 s | 240 s |
 
-Aucun code de désarmement n'est requis (`code_arm_required: false`).
+Aucun code n'est demandé, ni pour armer ni pour désarmer.
 
 ### Armement automatique
 

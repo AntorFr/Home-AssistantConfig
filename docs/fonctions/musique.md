@@ -35,10 +35,10 @@ Quand aucun titre ne correspond exactement, un mode de repli détermine si la re
 
 | Repli | Effet |
 |---|---|
-| `none` | Aucun élargissement. Si rien n'est trouvé, rien n'est joué. |
-| `soft` (par défaut) | Élargissement progressif des critères. |
-| `aggressive` | Élargissement fort des critères. |
-| `force` | Joue un titre du catalogue même sans aucune correspondance. |
+| Aucun | Aucun élargissement. Si rien n'est trouvé, rien n'est joué. |
+| Progressif (par défaut) | Élargissement progressif des critères. |
+| Fort | Élargissement fort des critères. |
+| Forcé | Joue un titre du catalogue même sans aucune correspondance. |
 
 #### Étiquettes manipulées
 
@@ -63,7 +63,7 @@ Quand aucune étiquette explicite n'est fournie, la pièce détermine elle-même
 
 #### Propriétaire détecté
 
-L'étiquette `owner` est calculée selon les présences :
+L'étiquette **propriétaire** est calculée selon les présences :
 
 | Personnes à la maison | Propriétaire utilisé |
 |---|---|
@@ -81,11 +81,11 @@ Pour le **bureau** :
 
 | Condition | Étiquettes appliquées |
 |---|---|
-| Jour ouvré **et** heure ≤ 19 h | mood = Concentration, context = Travail |
-| Heure ≤ 9 h | mood = Calme |
-| Heure ≤ 10 h | mood = chill |
-| Avant la fin de soirée | mood = Énergie |
-| Après la fin de soirée | mood = Calme |
+| Jour ouvré **et** heure ≤ 19 h | ambiance = Concentration, contexte = Travail |
+| Heure ≤ 9 h | ambiance = Calme |
+| Heure ≤ 10 h | ambiance = chill |
+| Avant la fin de soirée | ambiance = Énergie |
+| Après la fin de soirée | ambiance = Calme |
 
 L'étiquette « not_genre = Récit » est toujours ajoutée pour le bureau (les contenus de type récit sont exclus).
 
@@ -95,8 +95,8 @@ L'« heure de fin de soirée » est définie par un horaire dédié, distinct se
 
 | Pièce | Avant l'heure de coucher | Après l'heure de coucher |
 |---|---|---|
-| Chambre de Timothée | owner = Timothée, age_group = Enfants | owner = Timothée, age_group = Enfants, mood = Sommeil |
-| Chambre d'Émilie | owner = Émilie, age_group = Enfants | owner = Émilie, age_group = Enfants, mood = Sommeil |
+| Chambre de Timothée | propriétaire = Timothée, tranche d'âge = Enfants | propriétaire = Timothée, tranche d'âge = Enfants, ambiance = Sommeil |
+| Chambre d'Émilie | propriétaire = Émilie, tranche d'âge = Enfants | propriétaire = Émilie, tranche d'âge = Enfants, ambiance = Sommeil |
 
 L'**heure de coucher** est définie par un horaire dédié à chaque enfant, distinct selon que **demain est un jour travaillé ou non**.
 
@@ -104,11 +104,11 @@ L'**heure de coucher** est définie par un horaire dédié à chaque enfant, dis
 
 | Condition | Étiquettes appliquées |
 |---|---|
-| **Mode nuit maison** actif | mood = Sommeil |
-| Heure ≤ 9 h | mood = Calme |
-| Heure ≤ 10 h | mood = chill |
-| Avant la fin de soirée | mood = Énergie |
-| Après la fin de soirée | mood = Calme |
+| **Mode nuit maison** actif | ambiance = Sommeil |
+| Heure ≤ 9 h | ambiance = Calme |
+| Heure ≤ 10 h | ambiance = chill |
+| Avant la fin de soirée | ambiance = Énergie |
+| Après la fin de soirée | ambiance = Calme |
 
 L'étiquette « not_genre = Récit » est toujours ajoutée pour ces pièces.
 
@@ -122,7 +122,7 @@ Quand une zone est demandée :
 2. s'il n'y en a pas, elle prend les enceintes **Sonos** de la zone, en **excluant celles qui jouent la source TV**,
 3. s'il y a **plus d'une enceinte**, elle les **groupe** automatiquement avant la lecture,
 4. la lecture est ensuite envoyée :
-    - via le service **Music Assistant** si l'enceinte principale est gérée par cette intégration,
+    - via le service **Music Assistant** si l'enceinte principale est gérée par Music Assistant,
     - sinon via le service de lecture média générique.
 
 ### Alias de zone « RdC »
@@ -137,7 +137,7 @@ L'alias **« RdC »** (insensible à la casse) est étendu à la liste : **salon
 
 Chaque pièce qui possède un **sélecteur de morceaux** (un sélecteur dont le nom commence par « Music Browser ») est rafraîchie automatiquement :
 
-- la maison construit, pour la pièce, une **liste de 10 titres** correspondant à son ambiance par défaut courante, avec le mode de repli `force` (le sélecteur n'est jamais vide tant que la bibliothèque contient des titres),
+- la maison construit, pour la pièce, une **liste de 10 titres** correspondant à son ambiance par défaut courante, avec le mode de repli **forcé** (le sélecteur n'est jamais vide tant que la bibliothèque contient des titres),
 - le rafraîchissement est déclenché à chaque mise à jour des ambiances de pièces,
 - la sélection courante est ramenée à la valeur vide après rafraîchissement,
 - choisir un titre dans le sélecteur lance ce titre dans la pièce ; la sélection est ensuite ramenée à la valeur vide.
@@ -157,7 +157,7 @@ Le basculement est automatique à chaque changement de source.
 
 <!-- source: script:play_mood_music -->
 
-Un paramètre optionnel `volume` (valeur entre `0` et `1`) permet de fixer le volume de toutes les enceintes de la zone immédiatement **après le lancement de la lecture**. Si le paramètre est absent, le volume n'est pas modifié.
+Un **volume** optionnel (de 0 à 100 %) permet de fixer le volume de toutes les enceintes de la zone immédiatement **après le lancement de la lecture**. Si le paramètre est absent, le volume n'est pas modifié.
 
 ### Modes d'action
 
@@ -167,12 +167,12 @@ Outre la lecture, le système accepte les actions suivantes :
 
 | Action | Effet |
 |---|---|
-| `play_media` (par défaut) | Joue un titre selon les règles de choix décrites plus haut. |
-| `media_play` | Reprend la lecture sur les enceintes principales de la zone. |
-| `media_pause` | Met en pause les enceintes principales de la zone. |
-| `media_stop` | Arrête les enceintes principales de la zone. |
-| `play_stop` | Joue si rien ne joue, arrête sinon. |
-| `play_pause` | Joue si rien ne joue, met en pause sinon. |
+| Jouer (par défaut) | Joue un titre selon les règles de choix décrites plus haut. |
+| Reprendre | Reprend la lecture sur les enceintes principales de la zone. |
+| Pause | Met en pause les enceintes principales de la zone. |
+| Arrêter | Arrête les enceintes principales de la zone. |
+| Jouer ou arrêter | Joue si rien ne joue, arrête sinon. |
+| Jouer ou mettre en pause | Joue si rien ne joue, met en pause sinon. |
 
 ## Cas particuliers
 
@@ -183,7 +183,7 @@ Outre la lecture, le système accepte les actions suivantes :
 Une commande dédiée déclenche, dans la chambre d'Émilie ou de Timothée :
 
 1. la **désactivation** du commutateur de couvre-feu de la chambre **s'il était actif**,
-2. le lancement d'un titre étiqueté **owner = enfant correspondant** + **mood = Sommeil**, avec **repli `none`** (rien ne joue si aucun titre adapté n'existe),
+2. le lancement d'un titre étiqueté **propriétaire = enfant correspondant** + **ambiance = Sommeil**, avec **repli « aucun »** (rien ne joue si aucun titre adapté n'existe),
 3. le **volume** fixé à la valeur fournie (paramètre optionnel, par défaut **0,3**),
 4. l'**arrêt** de la lecture après une **durée paramétrable** (par défaut **20 minutes**),
 5. la **réactivation** du commutateur de couvre-feu **s'il avait été désactivé** par cette commande, même si la musique n'a pas pu démarrer (au terme de la même durée).

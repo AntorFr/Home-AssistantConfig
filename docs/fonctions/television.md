@@ -4,7 +4,7 @@
 
 ## But
 
-Piloter le **téléviseur principal du salon** depuis Home Assistant : allumage à distance via le réseau.
+Piloter le **téléviseur principal du salon** depuis la maison : allumage à distance via le réseau.
 
 ## Périmètre
 
@@ -16,4 +16,4 @@ Le téléviseur principal (salon).
 
 <!-- source: automation:function_tv_turn_on -->
 
-Lorsqu'une commande d'allumage est envoyée au téléviseur depuis Home Assistant, la maison **émet un paquet Wake-on-LAN** sur l'adresse réseau du téléviseur, ce qui le réveille même quand il est en veille profonde.
+Lorsqu'une commande d'allumage est envoyée au téléviseur depuis la maison, la maison **émet un paquet Wake-on-LAN** sur l'adresse réseau du téléviseur, ce qui le réveille même quand il est en veille profonde.

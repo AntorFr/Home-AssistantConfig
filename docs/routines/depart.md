@@ -159,7 +159,7 @@ La maison réalimente les prises portant l'étiquette interne **« à allumer pa
 
 Voir [tarif Tempo](../fonctions/tarif-tempo.md).
 
-Trois scripts d'attente (imprimante 3D, machine à laver, sèche-linge) sont arrêtés (au cas où une procédure d'extinction différée serait encore en cours).
+Trois extinctions différées (imprimante 3D, machine à laver, sèche-linge) sont annulées, au cas où l'une d'elles serait encore en attente.
 
 ### Serrures
 

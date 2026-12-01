@@ -16,7 +16,7 @@ Les vacances scolaires utilisées sont celles de la **zone correspondant à Nant
 
 <!-- source: sensor:vacances_scolaires -->
 
-La maison récupère, depuis l'API publique de l'Éducation nationale, l'épisode de vacances **suivant ou en cours** pour la zone de Nantes. Elle expose en lecture :
+La maison récupère, depuis le calendrier officiel publié en ligne par l'Éducation nationale, l'épisode de vacances **suivant ou en cours** pour la zone de Nantes. Elle expose en lecture :
 
 - la **date de début** et la **date de fin** de cet épisode,
 - une **description courte** de l'épisode (par exemple « Vacances de la Toussaint »).

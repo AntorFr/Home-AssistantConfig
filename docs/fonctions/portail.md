@@ -8,7 +8,7 @@ Piloter automatiquement le **portail d'entrée** de la propriété : ouverture s
 
 ## Périmètre
 
-La fonction couvre uniquement le portail de la propriété (`cover.portail_2`). Elle ne couvre pas les portes de garage, traitées séparément par la [routine de départ](../routines/depart.md).
+La fonction couvre uniquement le **portail d'entrée** de la propriété. Elle ne couvre pas les portes de garage, traitées séparément par la [routine de départ](../routines/depart.md).
 
 ## Règles de fonctionnement
 

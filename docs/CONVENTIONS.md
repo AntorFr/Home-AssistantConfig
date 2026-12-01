@@ -57,13 +57,15 @@ Pour permettre la mise à jour, **chaque bloc fonctionnel documenté doit être 
 <!-- source: <type>:<id> [, <type>:<id> …] -->
 ```
 
-`type` est l'un de : `automation`, `script`, `template`, `binary_sensor`, `sensor`, `input_boolean`, `input_select`, `input_datetime`, `group`, `intent`, `blueprint`, `jinja`, `scene`, `customize`, `rest_command`, `sql`, `notify`, `light`, `cover`, `adaptive_lighting`, `package` (pour pointer un fichier complet quand un bloc résume un package entier).
+`type` est l'un de : `automation`, `script`, `template`, `binary_sensor`, `sensor`, `input_boolean`, `input_select`, `input_datetime`, `input_number`, `group`, `intent`, `blueprint`, `jinja`, `scene`, `customize`, `rest_command`, `sql`, `notify`, `light`, `cover`, `adaptive_lighting`, `alert`, `schedule`, `alarm_control_panel`, `package` (pour pointer un fichier complet quand un bloc résume un package entier).
 
 `id` est l'identifiant exact tel qu'il apparaît dans la configuration :
 
 - pour une `automation` : la valeur du champ `id`,
 - pour un `script` : la clé du script (sous `script:`),
 - pour un `binary_sensor` / `template` / `sensor` / `intent` : son `unique_id` ou sa clé,
+- pour une `alert`, un `input_*` ou un `schedule` : sa clé dans la configuration (`pool_filter_clogged` sous `alert:`),
+- pour un `alarm_control_panel` (déclaré sans clé ni `unique_id`) : l'identifiant de l'entité sans son préfixe, tiré de son nom (`alarme_maison`),
 - pour un `blueprint` : le chemin relatif (`antorfr/motion_light.yaml`),
 - pour une macro `jinja` : `<fichier>.jinja:<nom_macro>`,
 - pour un `package` : le chemin relatif (`packages/functions/lights.yaml`).

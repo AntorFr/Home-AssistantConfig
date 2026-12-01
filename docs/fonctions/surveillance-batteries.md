@@ -31,9 +31,9 @@ Un **seuil d'alerte** est paramétré en pourcentage (par défaut **20 %**, ajus
 
 <!-- source: template:sensor:number_battery_under_level, jinja:battery_functions.jinja:monitored_batteries_bellow_level -->
 
-La maison expose un **compteur de batteries faibles**, et fournit en attribut :
+La maison tient à jour un **compteur de batteries faibles**, accompagné de :
 
-- la **liste des entités** correspondantes,
+- la **liste des appareils** concernés,
 - le **seuil d'alerte** courant,
 - un **message synthétique** :
     - « Toutes la batteries ont un niveau normales » s'il n'y en a aucune,
@@ -53,7 +53,7 @@ Pour éviter les fausses alertes liées à des micro-coupures de communication, 
 - l'indicateur passe à **actif** seulement après **10 minutes** consécutives de problème,
 - il revient à **inactif** après **1 minute** consécutive sans problème.
 
-L'indicateur expose en attribut la liste des batteries **faibles** (avec leur niveau) et la liste des batteries **indisponibles** (avec leur nom).
+L'indicateur tient aussi à jour la liste des batteries **faibles** (avec leur niveau) et la liste des batteries **indisponibles** (avec leur nom).
 
 ### Alerte sur batterie faible
 

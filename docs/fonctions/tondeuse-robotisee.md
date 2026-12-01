@@ -8,7 +8,7 @@ Surveiller le bon fonctionnement de la **tondeuse robotisée** Husqvarna et aler
 
 ## Périmètre
 
-La fonction couvre uniquement la **détection d'erreur** et l'**alerte associée**. Le pilotage de la tondeuse (programmation, démarrage, retour à la base) est géré directement par son intégration native.
+La fonction couvre uniquement la **détection d'erreur** et l'**alerte associée**. Le pilotage de la tondeuse (programmation, démarrage, retour à la base) est géré directement par la tondeuse.
 
 ## Règles de fonctionnement
 

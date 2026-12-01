@@ -167,14 +167,14 @@ Seule la position des **enfants** en dépend : un enfant reconnu passe « à la 
 
 Quand une personne (Sébastien ou Laurine) passe à **« à la maison »** ou **« absente »**, la maison synchronise cette information vers la **caméra Netatmo du bureau** : la personne y est marquée comme présente ou absente.
 
-Tous les événements émis par les caméras Netatmo sont par ailleurs **comptabilisés** par un compteur dédié (suivi de l'activité de l'API).
+Tous les événements émis par les caméras Netatmo sont par ailleurs **comptabilisés** par un compteur dédié (suivi de l'activité des caméras).
 
 <!-- source: automation:IFTT_Invoxia_notification, package:packages/integrations/netatmo.yaml -->
 ### Sources de localisation supplémentaires
 
 La position d'un occupant peut aussi être mise à jour depuis l'extérieur :
 
-- via un **webhook IFTTT** (utilisé pour le traceur Invoxia, qui transmet sa position GPS),
+- via le **service IFTTT** (utilisé pour le traceur Invoxia, qui transmet sa position GPS),
 - via les **caméras Netatmo de surveillance** (entrée, parking, salon, couloir) : chaque détection de personne, mouvement, véhicule, fumée ou silence (« hush ») produit un événement qui peut alimenter d'autres comportements.
 
 ## Utilisée par

@@ -8,7 +8,7 @@ Exposer les **informations tarifaires** issues du compteur Linky et permettre à
 
 ## Périmètre
 
-- la **couleur du jour Tempo** (bleu, blanc, rouge), exposée par l'intégration Linky,
+- la **couleur du jour Tempo** (bleu, blanc, rouge), fournie par le compteur Linky,
 - la **période tarifaire** courante (heures pleines / heures creuses), avec un planning de secours en cas d'indisponibilité de la donnée Linky,
 - l'**utilisation** de ces informations dans la routine de retour pour gating des prises.
 
@@ -20,14 +20,14 @@ Exposer les **informations tarifaires** issues du compteur Linky et permettre à
 
 La maison expose un indicateur **« Période tarifaire »** qui prend la valeur **HP** (heure pleine) ou **HC** (heure creuse).
 
-- Si l'intégration Linky fournit une valeur valide (HP ou HC), c'est cette valeur qui est utilisée.
+- Si le compteur Linky fournit une valeur valide (HP ou HC), c'est cette valeur qui est utilisée.
 - **Sinon**, la maison utilise un **planning de secours** : tous les jours de la semaine, l'indicateur est **HP entre 6h et 22h** et **HC le reste du temps**.
 
-L'origine de la valeur est exposée via un attribut indiquant `linky` ou `backup_hc_schedule`, ce qui permet de savoir à tout moment si la donnée est issue du compteur ou du planning de secours.
+La maison indique en permanence si la valeur vient du compteur ou du planning de secours.
 
 ### Couleur du jour Tempo
 
-La couleur du jour Tempo (bleu, blanc, rouge) est exposée directement par l'intégration Linky. Elle n'est pas calculée par la maison.
+La couleur du jour Tempo (bleu, blanc, rouge) est fournie directement par le compteur Linky. Elle n'est pas calculée par la maison.
 
 ### Gating des prises au retour
 

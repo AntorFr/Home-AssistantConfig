@@ -8,7 +8,7 @@ Notifier le propriétaire des **événements importants** des deux imprimantes 3
 
 ## Périmètre
 
-Deux imprimantes 3D suivies. Le détail de chacune (modèle, état, paramètres) est exposé directement par leur intégration ; cette page ne couvre que les notifications associées.
+Deux imprimantes 3D suivies. Le détail de chacune (modèle, état, paramètres) est fourni directement par les imprimantes ; cette page ne couvre que les notifications associées.
 
 ## Règles de fonctionnement
 

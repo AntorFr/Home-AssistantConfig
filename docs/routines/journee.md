@@ -207,7 +207,7 @@ Plusieurs entrées manuelles permettent de basculer le mode nuit :
 
 - commande vocale **« bonne nuit »** ou équivalente : active le mode nuit (réponse parlée : « très bien, passez une Bonne nuit »),
 - commande vocale **« bonjour »** ou équivalente : désactive le mode nuit (réponse parlée : « Bonjour ! c'est partie pour une nouvelle journée »),
-- scène **« Bonne nuit »** : active le mode nuit (équivalent script).
+- scène **« Bonne nuit »** : active le mode nuit.
 
 Les phrases vocales exactes reconnues sont récapitulées dans [commandes vocales](../fonctions/commandes-vocales.md#routines-de-la-journée).
 
