@@ -172,12 +172,13 @@ script:
         data:
           option: input 
       - parallel:
-        - action: select.select_option
-          continue_on_error: true
-          data:
-            option: "Tempo rouge"
+        - action: script.turn_on
           target:
-            entity_id: select.petit_mars  
+            entity_id: script.climate_schedule_retry
+          data:
+            variables:
+              schedule_select: select.petit_mars
+              schedule: "Tempo rouge"
         - sequence:
           - repeat:
               while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_chauffage_zone_1','heat') and repeat.index < 10}}"
@@ -239,12 +240,13 @@ script:
           entity_id: 
             - climate.mobile_heater_plug_thermostat
       - parallel:
-        - action: select.select_option
-          continue_on_error: true
-          data:
-            option: "Tempo rouge"
+        - action: script.turn_on
           target:
-            entity_id: select.petit_mars
+            entity_id: script.climate_schedule_retry
+          data:
+            variables:
+              schedule_select: select.petit_mars
+              schedule: "Tempo rouge"
         - sequence:
           - repeat:
               while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_chauffage_zone_1','off') and repeat.index < 10}}"
@@ -318,12 +320,13 @@ script:
         data:
           option: input  
       - parallel:
-        - action: select.select_option
-          continue_on_error: true
-          data:
-            option: Normal
+        - action: script.turn_on
           target:
-            entity_id: select.petit_mars
+            entity_id: script.climate_schedule_retry
+          data:
+            variables:
+              schedule_select: select.petit_mars
+              schedule: Normal
         - sequence:
           - repeat:
               while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_chauffage_zone_1','heat') and repeat.index < 10}}"

@@ -30,7 +30,7 @@ L'orchestration automatique se déclenche sur les **changements de période tari
 
 #### Préparation de la veille (passage en heures creuses la veille d'un jour rouge)
 
-<!-- source: script:energy_tempo_red_before -->
+<!-- source: script:energy_tempo_red_before, script:climate_schedule_retry -->
 
 Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **lendemain** est **rouge**, la maison se prépare :
 
@@ -43,15 +43,17 @@ Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **len
     - capacité maximale à **100 %**,
     - **limite d'entrée** à **600 W**,
     - **mode de fonctionnement AC** : entrée (charge depuis le réseau),
-- bascule du **convecteur prise « petit Mars »** en mode « Tempo rouge »,
+- bascule du **thermostat central** sur son planning « Tempo rouge »,
 - **allumage** du chauffage de la pompe à chaleur,
 - réglage de la **consigne d'eau chaude** à **65 °C** en mode performance.
 
 Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle, pour absorber les éventuelles indisponibilités temporaires.
 
+La bascule de planning du thermostat est **réessayée** tant qu'elle n'est pas prise en compte : toutes les **5 minutes**, **12 tentatives** au maximum (voir [reprise après échec](reprise-apres-echec.md)).
+
 #### Pendant le jour rouge (passage en heures pleines)
 
-<!-- source: script:energy_tempo_red_hp -->
+<!-- source: script:energy_tempo_red_hp, script:climate_schedule_retry -->
 
 Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jour en cours** est **rouge**, la maison réduit fortement sa consommation :
 
@@ -64,15 +66,15 @@ Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jou
     - **limite de sortie** à **200 W**,
     - **mode de fonctionnement AC** : sortie (décharge sur le réseau),
 - **extinction** du chauffage d'appoint mobile,
-- bascule du **convecteur prise « petit Mars »** en mode « Tempo rouge »,
+- bascule du **thermostat central** sur son planning « Tempo rouge »,
 - **extinction** du chauffage de la pompe à chaleur,
 - **abaissement** de la consigne d'eau chaude à **40 °C** en mode performance.
 
-Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle.
+Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle. La bascule de planning du thermostat est réessayée comme la veille.
 
 #### Fin du jour rouge (passage en heures creuses, lendemain non rouge)
 
-<!-- source: script:energy_tempo_red_end -->
+<!-- source: script:energy_tempo_red_end, script:climate_schedule_retry -->
 
 Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** **et** que le **lendemain n'est pas rouge**, la maison revient à un fonctionnement normal :
 
@@ -85,9 +87,11 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
     - capacité maximale à **80 %**,
     - **limite de sortie** à **200 W**,
     - **mode de fonctionnement AC** : entrée,
-- bascule du **convecteur prise « petit Mars »** en mode « Normal »,
+- bascule du **thermostat central** sur son planning « Normal »,
 - **allumage** du chauffage de la pompe à chaleur,
 - réglage de la **consigne d'eau chaude** à **55 °C** en mode performance (la maison vérifie que la consigne lue est revenue à 53 °C, à 2 °C près).
+
+La bascule de planning du thermostat est réessayée comme la veille.
 
 ### Retour à 80 % de la batterie photovoltaïque
 

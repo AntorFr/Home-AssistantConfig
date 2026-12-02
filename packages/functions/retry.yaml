@@ -261,3 +261,82 @@ script:
                 seconds: "{{delay.seconds|default(0)}}"
                 minutes: "{{delay.minutes|default(0)}}"
                 hours: "{{delay.hours|default(0)}}"
+################################################################################
+  climate_schedule_set:
+    alias: Function - Set climate schedule (single attempt)
+    description: >
+      Une seule tentative, appelée via script.turn_on par climate_schedule_retry
+      pour qu'une erreur de l'API (503, 429…) n'interrompe pas la boucle de réessai.
+    mode: parallel
+    fields:
+      schedule_select:
+        selector:
+          entity:
+            multiple: false
+            filter:
+              - domain: select
+      schedule:
+        selector:
+          text:
+    sequence:
+      - action: select.select_option
+        target:
+          entity_id: "{{schedule_select}}"
+        data:
+          option: "{{schedule}}"
+################################################################################
+  climate_schedule_retry:
+    alias: Function - Set climate schedule with retry
+    # restart : une nouvelle demande (veille, début, fin de jour rouge) annule
+    # la précédente pour éviter que deux boucles se disputent le planning.
+    mode: restart
+    fields:
+      schedule_select:
+        name: Sélecteur de planning
+        selector:
+          entity:
+            multiple: false
+            filter:
+              - domain: select
+      schedule:
+        name: Planning
+        selector:
+          text:
+      delay:
+        name: delais
+        description: temps entre 2 essais
+        selector:
+          duration:
+            enable_day: false
+        default:
+          minutes: 5
+      max_retry:
+        name: Nombre d'essais maximum
+        default: 12
+        selector:
+          number:
+            min: 1
+            max: 100
+            mode: box
+    variables:
+      delay: >
+        {{delay if delay is defined
+          else {'seconds':0,'minutes':5,'hours':0}
+        }}
+      max_retry: "{{max_retry if max_retry is defined else 12}}"
+    sequence:
+      - repeat:
+          while: "{{ not is_state(schedule_select, schedule) and repeat.index <= max_retry|int }}"
+          sequence:
+            - action: script.turn_on
+              target:
+                entity_id: script.climate_schedule_set
+              data:
+                variables:
+                  schedule_select: "{{schedule_select}}"
+                  schedule: "{{schedule}}"
+            - wait_template: "{{ is_state(schedule_select, schedule) }}"
+              timeout:
+                seconds: "{{delay.seconds|default(0)}}"
+                minutes: "{{delay.minutes|default(0)}}"
+                hours: "{{delay.hours|default(0)}}"
