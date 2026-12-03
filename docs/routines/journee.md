@@ -152,7 +152,7 @@ Quand le mode nuit s'active, la maison :
 - passe en phase **« Nuit »**,
 - envoie un message **« Bonne nuit »** sur le téléphone de Sébastien,
 - exécute en parallèle :
-    - extinction des éclairages : les mêmes pièces qu'au [départ](depart.md#extinction-des-éclairages), sauf les éclairages extérieurs ; la chambre d'amis n'est éteinte que si le mode invité est inactif, et le sapin est éteint aussi en mode Noël,
+    - extinction des éclairages : les mêmes pièces qu'au [départ](depart.md#extinction-des-éclairages), sauf les éclairages extérieurs ; la chambre d'amis n'est éteinte que si le mode invité est inactif, et le sapin est éteint aussi quand l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
     - arrêt de la lecture sur l'ensemble des enceintes,
     - mise hors tension des prises portant l'étiquette « à couper la nuit » (avec attente fin d'impression 3D si nécessaire),
     - extinction de la couverture chauffante des deux occupants si elle est étiquetée à couper la nuit,
@@ -173,7 +173,7 @@ Quand le mode nuit se désactive, la maison :
 - envoie un message **« Bonjour »** sur le téléphone de Sébastien,
 - exécute en parallèle :
     - **désactivation du mode sommeil de l'éclairage** (mêmes pièces que la mise en sommeil),
-    - allumage du sapin de Noël si le mode Noël est actif,
+    - allumage du sapin de Noël si l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
     - réalimentation des prises **« à allumer par défaut »** (avec gating Tempo Rouge HP, voir [tarif Tempo](../fonctions/tarif-tempo.md)),
     - **réglages du jour** : activation de la lumière d'écoute du panneau d'assistant vocal de la chambre des parents,
 - si le **soleil est levé** (entre lever de soleil moins 30 minutes et coucher de soleil), les **volets** sont ouverts (variante matin, qui n'ouvre pas la chambre d'amis si le mode invité est actif).

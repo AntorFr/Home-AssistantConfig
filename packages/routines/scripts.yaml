@@ -86,10 +86,12 @@ script:
           target:
             area_id: chambre_d_amis
     - if:
-        - alias: "Christmas mode on" 
+        - alias: "Christmas or New Year's Eve ambiance"
           condition: state
-          entity_id: input_boolean.mode_noel
-          state: 'on'
+          entity_id: input_select.maison_ambiance
+          state:
+            - 'Noël'
+            - 'Reveillon'
       then:
         - action: light.turn_off
           target:
@@ -99,10 +101,12 @@ script:
     alias: Routine - All light on morning
     sequence:
     - if:
-        - alias: "Christmas mode on" 
+        - alias: "Christmas or New Year's Eve ambiance"
           condition: state
-          entity_id: input_boolean.mode_noel
-          state: 'on'
+          entity_id: input_select.maison_ambiance
+          state:
+            - 'Noël'
+            - 'Reveillon'
       then:
         - action: light.turn_on
           target:

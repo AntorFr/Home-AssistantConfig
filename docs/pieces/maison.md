@@ -17,8 +17,8 @@ Un sélecteur **« Ambiance maison »** permet de choisir l'ambiance globale, pa
 | Ambiance | Effet |
 |---|---|
 | **Normal** | Thème des interrupteurs tactiles : **Default** |
-| **Noël** | Thème des interrupteurs tactiles : **Christmas** ; décor de Noël sur l'écran de veille des tablettes et sur les horloges à LED |
-| **Réveillon** | Thème des interrupteurs tactiles : **Explore the Stars** |
+| **Noël** | Thème des interrupteurs tactiles : **Christmas** ; décor de Noël sur l'écran de veille des tablettes et sur les horloges à LED ; guirlandes du jardin et sapin pilotés automatiquement |
+| **Réveillon** | Thème des interrupteurs tactiles : **Explore the Stars** ; guirlandes du jardin et sapin pilotés automatiquement |
 | **Halloween** | Thème des interrupteurs tactiles : **Halloween** ; décor Halloween sur l'écran de veille des tablettes et sur les horloges à LED |
 
 Ce réglage agit sur le **thème de tous les interrupteurs tactiles** de la maison (couleurs, effets, sons) et sur le sélecteur **« Ambiance »** de chaque tablette murale et de chaque horloge à LED (chambre d'Émilie, bibliothèque de Timothée) :
@@ -31,3 +31,10 @@ Ce réglage agit sur le **thème de tous les interrupteurs tactiles** de la mais
     - en Noël, un sapin dont les guirlandes changent de couleur remplace l'icône d'horloge. Toutes les une à deux minutes, quelque chose passe sur l'heure : le traîneau du Père Noël, une chute de neige, une guirlande qui s'allume au-dessus de l'heure, une étoile filante, ou un bonhomme de neige.
 
   L'heure garde la couleur donnée par la [routine des enfants](../routines/enfants.md). Quand l'horloge est baissée (heure du coucher), elle reste sobre.
+
+<!-- source: automation:jardin_xmas-light_auto, script:routine_morning_all_light_turn_on, script:routine_night_all_light_turn_off -->
+
+Les ambiances **Noël** et **Réveillon** commandent aussi les décorations lumineuses :
+
+- les **guirlandes du jardin** s'allument dès que l'ambiance passe à Noël ou à Réveillon s'il fait nuit et que la maison n'est pas en absence, puis chaque soir ; elles s'éteignent dès que l'ambiance passe à une autre (détail dans la page du [jardin](jardin.md#guirlandes-de-noël)) ;
+- le **sapin** s'allume avec la [routine du matin](../routines/journee.md#déroulé-du-matin) et s'éteint au [coucher](../routines/journee.md#déroulé-du-coucher).

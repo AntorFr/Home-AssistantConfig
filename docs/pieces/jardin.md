@@ -82,16 +82,18 @@ La lumière **arrière du jardin** s'allume sur détection sur la **terrasse**, 
 
 <!-- source: automation:jardin_xmas-light_auto -->
 
-Quand le **mode Noël** est actif, les **guirlandes du jardin** sont pilotées automatiquement :
+Quand l'[ambiance de la maison](maison.md#ambiance-de-la-maison) est sur **Noël** ou **Réveillon**, les **guirlandes du jardin** sont pilotées automatiquement :
 
 | Événement | Condition supplémentaire | Effet |
 |---|---|---|
-| Coucher du soleil | mode absence inactif, mode Noël actif | **allumage** |
-| Réveil de la maison (matin) | maison hors absence, soleil sous l'horizon, mode Noël actif | **allumage** |
-| Retour à la maison | maison hors absence, soleil sous l'horizon, mode Noël actif | **allumage** |
+| Coucher du soleil | mode absence inactif, ambiance Noël ou Réveillon | **allumage** |
+| Réveil de la maison (matin) | maison hors absence, soleil sous l'horizon, ambiance Noël ou Réveillon | **allumage** |
+| Retour à la maison | maison hors absence, soleil sous l'horizon, ambiance Noël ou Réveillon | **allumage** |
+| Passage de l'ambiance à Noël ou à Réveillon | maison hors absence, soleil sous l'horizon | **allumage** |
 | Lever du soleil | — | **extinction** |
 | Coucher (mode nuit) | — | **extinction** |
 | Départ de la maison | — | **extinction** |
+| Passage de l'ambiance à une autre que Noël ou Réveillon | — | **extinction** |
 
 ## Rôle dans les scénarios maison
 

@@ -149,10 +149,15 @@ automation:
       event_data:
         type: away
       id: 'leaving'
+    # Like the switches and tablets, the garlands follow the house ambiance at once
+    # (on for Noël and Reveillon).
+    - trigger: state
+      entity_id: input_select.maison_ambiance
+      id: 'ambiance'
 
   action:
   - choose:
-    - alias: "sunrise and wake up and at home > turn on"
+    - alias: "sunset, wake up, come back or festive ambiance, at home and dark > turn on"
       conditions:
       - condition: and
         conditions:
@@ -161,6 +166,7 @@ automation:
               - 'sunset'
               - 'wake-up'
               - 'come-back'
+              - 'ambiance'
           - condition: or
             conditions:
               - condition: state
@@ -172,20 +178,35 @@ automation:
             entity_id: input_boolean.away_mode
             state: 'off'
           - condition: state
-            entity_id: input_boolean.mode_noel
-            state: 'on'
+            entity_id: input_select.maison_ambiance
+            state:
+              - 'Noël'
+              - 'Reveillon'
       sequence:
         - action: switch.turn_on
           entity_id: switch.guirlandes_noel_switch
         - action: light.turn_on
           entity_id: light.guirlandes_noel
-    - alias: "sunrise or at sleep or away  > turn off"
+    - alias: "sunrise, sleep, away or ambiance leaving the festive ones > turn off"
       conditions:
-        - condition: trigger
-          id: 
-            - 'sunrise'
-            - 'sleep'
-            - 'leaving'
+        - condition: or
+          conditions:
+            - condition: trigger
+              id: 
+                - 'sunrise'
+                - 'sleep'
+                - 'leaving'
+            - condition: and
+              conditions:
+                - condition: trigger
+                  id: 'ambiance'
+                - condition: not
+                  conditions:
+                    - condition: state
+                      entity_id: input_select.maison_ambiance
+                      state:
+                        - 'Noël'
+                        - 'Reveillon'
       sequence:
         - action: switch.turn_off
           entity_id:
