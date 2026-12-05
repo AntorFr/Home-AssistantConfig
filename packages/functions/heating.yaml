@@ -40,3 +40,183 @@ script:
           temperature: 55
         target:
           entity_id: water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire
+################################################################################
+# Thermostat de la maison : le thermostat de pièce du HeishaMon (pompe à chaleur)
+# régule sur la température de référence ci-dessous ; Home Assistant ne fait que
+# choisir son réglage selon la situation (présence, nuit, absence, jour rouge).
+# Les vannes Netatmo restent pilotées par leurs propres modes (routine_climate_*).
+################################################################################
+  heating_house_thermostat_preset:
+    alias: Heating - Thermostat maison - préréglage
+    description: >
+      Applique un préréglage au thermostat de la maison, en réessayant tant qu'il
+      n'est pas pris en compte (pompe à chaleur redémarrée, réseau coupé…).
+    # restart : une nouvelle demande annule la précédente
+    mode: restart
+    fields:
+      preset:
+        name: Préréglage
+        selector:
+          select:
+            options:
+              - comfort
+              - eco
+              - away
+              - Hors-gel
+    variables:
+      thermostat: climate.garage_1_pompe_a_chaleur_garage_thermostat_maison
+    sequence:
+      - repeat:
+          while: "{{ not is_state_attr(thermostat, 'preset_mode', preset) and repeat.index <= 10 }}"
+          sequence:
+            - action: climate.set_preset_mode
+              continue_on_error: true
+              target:
+                entity_id: "{{ thermostat }}"
+              data:
+                preset_mode: "{{ preset }}"
+            - wait_template: "{{ is_state_attr(thermostat, 'preset_mode', preset) }}"
+              timeout:
+                minutes: 1
+################################################################################
+  heating_house_thermostat_home:
+    alias: Heating - Thermostat maison - présence
+    description: >
+      Réglage du thermostat de la maison quand quelqu'un est là : préchauffage la
+      nuit qui précède un jour rouge, éco en mode nuit, confort sinon.
+    mode: restart
+    variables:
+      thermostat: climate.garage_1_pompe_a_chaleur_garage_thermostat_maison
+    sequence:
+      - choose:
+          # 22 °C : la consigne du planning « Tempo rouge » de l'ancien thermostat
+          # Netatmo pendant les heures creuses qui précèdent un jour rouge
+          - alias: "Veille de jour rouge, heures creuses : préchauffage"
+            conditions:
+              - condition: state
+                entity_id: sensor.template_teleinfo_periode_tarifaire
+                state: HC
+              - condition: state
+                entity_id: sensor.rte_tempo_prochaine_couleur
+                state: Rouge
+            sequence:
+              - action: script.turn_off
+                target:
+                  entity_id: script.heating_house_thermostat_preset
+              - action: climate.set_temperature
+                continue_on_error: true
+                target:
+                  entity_id: "{{ thermostat }}"
+                data:
+                  temperature: 22
+          - alias: "Mode nuit : éco"
+            conditions:
+              - condition: state
+                entity_id: input_boolean.night_mode
+                state: "on"
+            sequence:
+              - action: script.turn_on
+                target:
+                  entity_id: script.heating_house_thermostat_preset
+                data:
+                  variables:
+                    preset: eco
+        default:
+          - action: script.turn_on
+            target:
+              entity_id: script.heating_house_thermostat_preset
+            data:
+              variables:
+                preset: comfort
+
+automation:
+################################################################################
+- id: heating_house_thermostat_day_night
+  alias: Heating - Thermostat maison - jour / nuit
+  description: Éco en mode nuit, confort le jour, quand la maison n'est pas en absence.
+  trigger:
+    - trigger: state
+      entity_id: input_boolean.night_mode
+      from:
+        - "on"
+        - "off"
+      to:
+        - "on"
+        - "off"
+  condition:
+    - condition: state
+      entity_id: input_boolean.away_mode
+      state: "off"
+  action:
+    - action: script.turn_on
+      target:
+        entity_id: script.heating_house_thermostat_home
+  mode: single
+
+template:
+################################################################################
+  # Température de la maison suivie par le thermostat de la pompe à chaleur :
+  # moyenne des sondes portant l'étiquette « reference_chauffage » qui émettent
+  # (détail dans custom_templates/heating_functions.jinja). Indisponible quand
+  # aucune ne reste : le HeishaMon fait alors chauffer sur la loi d'eau seule.
+  - sensor:
+      - unique_id: heating_reference_temperature
+        name: Température de référence chauffage
+        icon: mdi:home-thermometer
+        unit_of_measurement: "°C"
+        device_class: temperature
+        state_class: measurement
+        availability: >
+          {% from 'heating_functions.jinja' import heating_reference %}
+          {{ (heating_reference() | from_json).temperature is not none }}
+        state: >
+          {% from 'heating_functions.jinja' import heating_reference %}
+          {{ (heating_reference() | from_json).temperature }}
+        attributes:
+          sondes: >
+            {% from 'heating_functions.jinja' import heating_reference, friendly_names %}
+            {{ friendly_names((heating_reference() | from_json).sources) | from_json }}
+          sondes_ecartees: >
+            {% from 'heating_functions.jinja' import heating_reference, friendly_names %}
+            {{ friendly_names((heating_reference() | from_json).outliers) | from_json }}
+
+  - binary_sensor:
+      - unique_id: heating_reference_sensor_silent
+        name: Sonde de référence chauffage muette
+        icon: mdi:thermometer-off
+        device_class: problem
+        # ON si une sonde de référence se tait, ou s'il n'en reste aucune
+        state: >
+          {% from 'heating_functions.jinja' import heating_reference %}
+          {% set r = heating_reference() | from_json %}
+          {{ r.silent | count > 0 or r.temperature is none }}
+        delay_on: "00:10:00"
+        delay_off: "00:01:00"
+        attributes:
+          sondes_muettes: >
+            {% from 'heating_functions.jinja' import heating_reference, friendly_names %}
+            {{ friendly_names((heating_reference() | from_json).silent) | from_json }}
+
+alert_plus:
+  heating_reference_alert:
+    name: "Alerte sonde de référence du chauffage"
+    icon: mdi:thermometer-off
+    message: >
+      {%- set muettes = state_attr('binary_sensor.sonde_de_reference_chauffage_muette', 'sondes_muettes') or [] %}
+      {%- if muettes | count > 0 %}
+      Chauffage : {{ muettes | count }} sonde{{ 's' if muettes | count > 1 }} de référence muette{{ 's' if muettes | count > 1 }} :
+      {%- for nom in muettes %}
+       * {{ nom }}
+      {%- endfor %}
+      {%- endif %}
+      {%- if not has_value('sensor.temperature_de_reference_chauffage') %}
+      Plus aucune température de référence : la pompe à chaleur chauffe sur sa seule loi d'eau.
+      {%- endif %}
+    done_message: "Les sondes de référence du chauffage émettent de nouveau"
+    entity_id: binary_sensor.sonde_de_reference_chauffage_muette
+    state: "on"
+    repeat: 720
+    can_acknowledge: true
+    skip_first: false
+    notifiers:
+      - notify

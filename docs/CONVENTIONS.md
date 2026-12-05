@@ -57,7 +57,7 @@ Pour permettre la mise à jour, **chaque bloc fonctionnel documenté doit être 
 <!-- source: <type>:<id> [, <type>:<id> …] -->
 ```
 
-`type` est l'un de : `automation`, `script`, `template`, `binary_sensor`, `sensor`, `input_boolean`, `input_select`, `input_datetime`, `input_number`, `group`, `intent`, `blueprint`, `jinja`, `scene`, `customize`, `rest_command`, `sql`, `notify`, `light`, `cover`, `adaptive_lighting`, `alert`, `schedule`, `alarm_control_panel`, `package` (pour pointer un fichier complet quand un bloc résume un package entier).
+`type` est l'un de : `automation`, `script`, `template`, `binary_sensor`, `sensor`, `input_boolean`, `input_select`, `input_datetime`, `input_number`, `group`, `intent`, `blueprint`, `jinja`, `scene`, `customize`, `rest_command`, `sql`, `notify`, `light`, `cover`, `adaptive_lighting`, `alert`, `schedule`, `alarm_control_panel`, `package` (pour pointer un fichier complet quand un bloc résume un package entier), `esphome` (pour un réglage fait dans la configuration d'un appareil ESPHome, hors de ce dépôt).
 
 `id` est l'identifiant exact tel qu'il apparaît dans la configuration :
 
@@ -68,7 +68,8 @@ Pour permettre la mise à jour, **chaque bloc fonctionnel documenté doit être 
 - pour un `alarm_control_panel` (déclaré sans clé ni `unique_id`) : l'identifiant de l'entité sans son préfixe, tiré de son nom (`alarme_maison`),
 - pour un `blueprint` : le chemin relatif (`antorfr/motion_light.yaml`),
 - pour une macro `jinja` : `<fichier>.jinja:<nom_macro>`,
-- pour un `package` : le chemin relatif (`packages/functions/lights.yaml`).
+- pour un `package` : le chemin relatif (`packages/functions/lights.yaml`),
+- pour `esphome` : `<fichier de l'appareil>:<section>` dans le dépôt des appareils ESPHome (`esp-heishamon.yaml:climate`).
 
 ### Où placer les balises
 

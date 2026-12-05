@@ -79,7 +79,7 @@ Les serrures connectées de l'**entrée** et de la **cuisine** sont verrouillée
 
 <!-- source: script:routine_climate_away -->
 
-Le thermostat central passe en mode **absence**, et le chauffage d'appoint mobile est éteint. Détails dans la fonction [chauffage](../fonctions/chauffage.md).
+Le thermostat de la maison passe en réglage **absence**, les vannes Netatmo en mode **absence**, et le chauffage d'appoint mobile est éteint. Détails dans la fonction [chauffage](../fonctions/chauffage.md).
 
 ### Réglages d'absence
 
@@ -121,7 +121,7 @@ Le mode **absence longue** s'active dans deux cas :
 À l'activation, la maison :
 
 - envoie une notification **« Mode absence longue actif »** sur le téléphone de Sébastien,
-- bascule le thermostat central en mode **hors gel** (voir [chauffage](../fonctions/chauffage.md)).
+- passe le thermostat de la maison en réglage **hors-gel** et les vannes Netatmo en mode **hors gel** (voir [chauffage](../fonctions/chauffage.md)).
 
 ## Préparation du retour
 
@@ -138,7 +138,7 @@ Cette préparation n'a lieu que si le mode absence est encore actif et que l'abs
 
 - désactive le mode absence longue,
 - envoie une notification **« Je prépare la maison »** sur le téléphone de Sébastien,
-- bascule le thermostat central en mode **planification** (consigne maison habituelle).
+- remet le thermostat de la maison sur son réglage de présence et les vannes Netatmo en mode **planification** (voir [chauffage](../fonctions/chauffage.md)).
 
 Le mode absence reste actif. Il faudra que le retour soit détecté ou déclenché manuellement pour le désactiver.
 
@@ -171,7 +171,7 @@ Les serrures **ne sont pas déverrouillées** automatiquement au retour.
 
 <!-- source: script:routine_climate_home -->
 
-Le thermostat central repasse en mode **planification** (consigne maison habituelle). Le chauffage d'appoint mobile **n'est pas rallumé** automatiquement.
+Le thermostat de la maison reprend son réglage de présence (confort, éco en mode nuit, ou préchauffage la nuit qui précède un jour rouge) et les vannes Netatmo repassent en mode **planification**. Le chauffage d'appoint mobile **n'est pas rallumé** automatiquement.
 
 ### Ouverture des volets si le soleil est levé
 
@@ -184,7 +184,7 @@ Si le soleil est sous l'horizon, **aucun volet n'est ouvert** au retour.
 ## Pièces et fonctions impliquées
 
 - [Présence](../fonctions/presence.md) — détection du départ, du retour, du mode invité.
-- [Chauffage](../fonctions/chauffage.md) — bascules de mode du thermostat central et du chauffage d'appoint.
+- [Chauffage](../fonctions/chauffage.md) — réglages du thermostat de la maison, modes des vannes Netatmo et chauffage d'appoint.
 - [Éclairage](../fonctions/eclairage.md) — extinction et réinitialisation des réglages.
 - [Notifications](../fonctions/notifications.md) — messages de départ, retour, absence longue, préparation.
 - [Tarif Tempo](../fonctions/tarif-tempo.md) — gating des prises au retour.

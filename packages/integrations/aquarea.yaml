@@ -8,7 +8,8 @@ template:
         device_class: "temperature"
       - name: "Pap - Temperature chauffage"
         unit_of_measurement: "°C"
-        state: "{{ '%+.1f'|format(state_attr('climate.garage_1_pompe_a_chaleur_garage_chauffage_zone_1','current_temperature')) }}"
+        state: "{{ '%+.1f'|format(states('sensor.garage_1_pompe_a_chaleur_garage_temperature_zone_1') | float) }}"
+        availability: "{{ has_value('sensor.garage_1_pompe_a_chaleur_garage_temperature_zone_1') }}"
         state_class: "measurement"
         device_class: "temperature"
 

@@ -1,0 +1,65 @@
+{#- Température de référence du chauffage, calculée sur les entités portant
+    l'étiquette « reference_chauffage » : une sonde de température, ou un
+    thermostat dont on lit la température mesurée.
+
+    Une source est écartée :
+    - si son appareil n'a rien envoyé depuis trop longtemps : une sonde Bluetooth
+      morte garde sa dernière valeur sans jamais devenir indisponible. Le signe de
+      vie est la dernière réception de n'importe quelle mesure de l'appareil.
+      Les sondes Bluetooth (BTHome) ne sont mises à jour que quand une valeur
+      change : vivantes, elles sont restées jusqu'à 3 h 19 sans rien remonter
+      (relevé du 2 au 5 décembre 2026), d'où un délai propre (max_silence_ble) ;
+    - à partir de trois sources vivantes, si elle s'écarte de plus de max_gap °C
+      de la médiane (à deux, on ne sait pas laquelle croire : on garde la moyenne).
+
+    Rend un JSON : temperature (moyenne des sources gardées, null s'il n'en reste
+    aucune), sources (gardées), silent (muettes ou illisibles), outliers (écartées). -#}
+{%- macro heating_reference(max_silence=1800, max_silence_ble=14400, max_gap=1.5) -%}
+  {%- set ble = integration_entities('bthome') -%}
+  {%- set ns = namespace(live=[], silent=[], outliers=[]) -%}
+  {%- for e in label_entities('reference_chauffage') | sort -%}
+    {%- set s = states[e] -%}
+    {%- if s is none -%}
+      {%- set ns.silent = ns.silent + [e] -%}
+    {%- else -%}
+      {%- set v = (s.attributes.current_temperature if s.domain == 'climate' else s.state) | float(none) -%}
+      {%- set seen = namespace(last=s.last_reported) -%}
+      {%- set dev = device_id(e) -%}
+      {%- for p in (device_entities(dev) if dev else []) -%}
+        {%- if states[p] is not none and states[p].last_reported > seen.last -%}
+          {%- set seen.last = states[p].last_reported -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- set limit = max_silence_ble if e in ble else max_silence -%}
+      {%- if v is none or (now() - seen.last).total_seconds() > limit -%}
+        {%- set ns.silent = ns.silent + [e] -%}
+      {%- else -%}
+        {%- set ns.live = ns.live + [[e, v]] -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- set kept = ns.live -%}
+  {%- set values = ns.live | map(attribute=1) | sort | list -%}
+  {%- if values | count >= 3 -%}
+    {%- set n = values | count -%}
+    {%- set median = (values[(n - 1) // 2] + values[n // 2]) / 2 -%}
+    {%- set kept = ns.live | selectattr(1, '<=', median + max_gap) | selectattr(1, '>=', median - max_gap) | list -%}
+    {%- set ns.outliers = ns.live | reject('in', kept) | map(attribute=0) | list -%}
+  {%- endif -%}
+  {%- set kept_values = kept | map(attribute=1) | list -%}
+  {{- {
+        'temperature': ((kept_values | sum) / (kept_values | count)) | round(1) if kept_values else none,
+        'sources': kept | map(attribute=0) | list,
+        'silent': ns.silent,
+        'outliers': ns.outliers,
+      } | to_json -}}
+{%- endmacro -%}
+
+{#- Noms lisibles d'une liste d'entités (l'identifiant quand l'entité n'existe pas). -#}
+{%- macro friendly_names(entities) -%}
+  {%- set ns = namespace(names=[]) -%}
+  {%- for e in entities -%}
+    {%- set ns.names = ns.names + [state_attr(e, 'friendly_name') or e] -%}
+  {%- endfor -%}
+  {{- ns.names | to_json -}}
+{%- endmacro -%}

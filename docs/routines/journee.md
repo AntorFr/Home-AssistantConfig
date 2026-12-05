@@ -163,6 +163,12 @@ Quand le mode nuit s'active, la maison :
     - réinitialisation des réglages d'éclairage (kill switches désactivés, adaptation automatique réactivée),
     - **mise en mode sommeil de l'éclairage** : activation du mode sommeil de l'adaptation automatique pour cuisine, salle à manger, salon, entrée, ensemble par défaut, couloir étage, salle de douche, chambre des parents.
 
+### Chauffage la nuit
+
+<!-- source: automation:heating_house_thermostat_day_night, script:heating_house_thermostat_home -->
+
+Quand le mode nuit s'active, le thermostat de la maison passe en réglage **éco** ; quand il se désactive, il repasse en **confort**. Cela ne se fait que si la maison n'est pas en mode absence. La nuit qui précède un jour rouge Tempo, le préchauffage l'emporte sur l'éco. Détails dans la fonction [chauffage](../fonctions/chauffage.md#réglages-du-thermostat-de-la-maison).
+
 ## Déroulé du matin
 
 <!-- source: automation:routine_morning, script:routine_matin -->
