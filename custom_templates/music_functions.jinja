@@ -48,6 +48,26 @@
     ) | to_json}}
 {%- endmacro -%}
 
+{#- Sonos vus par Home Assistant, rapprochés de leur lecteur Music Assistant
+    par l'identifiant RINCON de l'appareil. « lost » : le Sonos répond dans
+    Home Assistant mais Music Assistant le marque indisponible. « playing » :
+    lecteurs Music Assistant de ces Sonos en cours de lecture. -#}
+{%- macro ma_sonos_status() -%}
+  {%- set ns = namespace(lost=[], playing=[]) -%}
+  {%- set ma_players = integration_entities('music_assistant') | select('match', 'media_player\.') | list -%}
+  {%- for s in integration_entities('sonos') | select('match', 'media_player\.') | reject('is_state', 'unavailable') -%}
+    {%- set rincon = device_attr(device_id(s), 'identifiers') | default([], true) | list
+                     | selectattr(0, 'eq', 'sonos') | map(attribute=1) | first | default('') -%}
+    {%- for m in ma_players -%}
+      {%- if rincon and rincon in (device_attr(device_id(m), 'identifiers') | default([], true) | list | map(attribute=1) | list) -%}
+        {%- if is_state(m, 'unavailable') -%}{%- set ns.lost = ns.lost + [m] -%}{%- endif -%}
+        {%- if is_state(m, 'playing') -%}{%- set ns.playing = ns.playing + [m] -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {{ {'lost': ns.lost, 'playing': ns.playing} | to_json }}
+{%- endmacro -%}
+
 {%- macro media_player_get_masters(entity_ids) -%}
   {% set ns = namespace(players = []) %}
   {% for player in expand(entity_ids)

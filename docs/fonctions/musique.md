@@ -16,6 +16,7 @@ La fonction couvre :
 - la **lecture par scan d'étiquette physique** dans les chambres d'enfants,
 - le **rafraîchissement** automatique des sélecteurs de morceaux par pièce,
 - l'**adaptation automatique du volume** de l'enceinte du salon selon la source en cours.
+- la **reconnexion des enceintes Sonos** que Music Assistant ne voit plus.
 
 ## Règles de fonctionnement
 
@@ -221,6 +222,17 @@ Les commandes vocales **« lance la musique »** et **« arrête la musique »**
 - sinon, la commande s'applique à la pièce demandée.
 
 La maison répond en confirmant le titre lancé et la zone concernée. Les phrases reconnues sont récapitulées dans [commandes vocales](commandes-vocales.md#musique).
+
+### Reconnexion des enceintes Sonos
+
+<!-- source: automation:music_assistant_reconnect_sonos, binary_sensor:music_assistant_sonos_perdu, jinja:music_functions.jinja:ma_sonos_status, rest_command:music_assistant_reload_sonos -->
+
+La maison vérifie que Music Assistant voit bien chaque enceinte Sonos :
+
+- une enceinte est considérée **perdue** quand elle répond normalement à la maison mais reste indisponible pour Music Assistant,
+- après **10 minutes** dans cet état, la maison demande à Music Assistant de **reconnecter toutes les enceintes Sonos**,
+- la demande attend tant que Music Assistant **joue de la musique sur une enceinte Sonos**, car la reconnexion couperait la lecture,
+- la vérification est refaite toutes les **15 minutes** tant qu'une enceinte reste perdue, avec au plus **une reconnexion par heure**.
 
 ## Utilisée par
 

@@ -14,6 +14,22 @@ template:
         rooms_count: >
           {% from 'music_functions.jinja' import music_mood_rooms %}
           {{ (music_mood_rooms() | from_json | count) }}
+ - binary_sensor:
+    - name: "Music Assistant a perdu un Sonos"
+      unique_id: music_assistant_sonos_perdu
+      default_entity_id: binary_sensor.music_assistant_sonos_perdu
+      device_class: problem
+      icon: mdi:speaker-off
+      state: >
+        {% from 'music_functions.jinja' import ma_sonos_status %}
+        {{ (ma_sonos_status() | from_json).lost | count > 0 }}
+      attributes:
+        enceintes: >
+          {% from 'music_functions.jinja' import ma_sonos_status %}
+          {{ (ma_sonos_status() | from_json).lost }}
+        en_lecture: >
+          {% from 'music_functions.jinja' import ma_sonos_status %}
+          {{ (ma_sonos_status() | from_json).playing }}
 
 rest_command:
   music_library_select:
@@ -25,6 +41,22 @@ rest_command:
     headers:
       Authorization: !secret music_library_api_token
     timeout: 20
+
+  # Recharge le module Sonos de Music Assistant : il retire puis recrée toutes
+  # les enceintes Sonos, qui redeviennent disponibles. L'identifiant est celui
+  # de l'instance du module chez Music Assistant (settings.json, clé
+  # « providers ») : s'il change, Music Assistant ignore l'ordre sans erreur.
+  # Le secret contient « Bearer <jeton longue durée Music Assistant> ».
+  music_assistant_reload_sonos:
+    url: "http://music-assistant-server:8095/api"
+    method: POST
+    content_type: "application/json"
+    headers:
+      Authorization: !secret music_assistant_api_token
+    payload: >-
+      {"command": "config/providers/reload", "message_id": "ha-reload-sonos",
+       "args": {"instance_id": "sonos--LHypy2TL"}}
+    timeout: 60
 
 intent_script:
 ###############################################################################
@@ -902,6 +934,49 @@ automation:
               target:
                 entity_id: media_player.salon
       default: []
+
+################################################################################
+# Music Assistant reprend mal les Sonos dont la prise est coupée la nuit :
+# - il peut se reconnecter sans remettre l'enceinte « disponible » tant qu'elle
+#   n'envoie aucun changement d'état (corrigé dans Music Assistant 2.11) ;
+# - une tentative bloquée finit sur une erreur qu'il ne rattrape pas, et il
+#   cesse alors de réessayer.
+# Filet : quand un Sonos répond dans Home Assistant mais reste perdu pour
+# Music Assistant, on recharge son module Sonos. Pas plus d'une fois par heure,
+# et jamais pendant qu'il joue sur un Sonos (le rechargement couperait la musique).
+- id: music_assistant_reconnect_sonos
+  alias: "Function - Music manager - Reconnecter les Sonos perdus par Music Assistant"
+  mode: single
+  trigger:
+    - trigger: state
+      entity_id: binary_sensor.music_assistant_sonos_perdu
+      to: "on"
+      for: "00:10:00"
+    # Réessaie tant que la panne dure (rechargement raté, musique en cours…)
+    - trigger: time_pattern
+      minutes: "/15"
+  condition:
+    - condition: state
+      entity_id: binary_sensor.music_assistant_sonos_perdu
+      state: "on"
+      for: "00:10:00"
+    - condition: template
+      value_template: >-
+        {{ state_attr('binary_sensor.music_assistant_sonos_perdu', 'en_lecture') | default([], true) | count == 0 }}
+    - condition: template
+      value_template: >-
+        {{ this.attributes.last_triggered is none
+           or now() - this.attributes.last_triggered > timedelta(hours=1) }}
+  action:
+    - action: rest_command.music_assistant_reload_sonos
+      response_variable: reload
+    - action: system_log.write
+      data:
+        level: "{{ 'info' if reload.status == 200 else 'warning' }}"
+        message: >-
+          music_assistant_reconnect_sonos : rechargement du module Sonos pour
+          {{ state_attr('binary_sensor.music_assistant_sonos_perdu', 'enceintes') }},
+          réponse {{ reload.status }} {{ reload.content | string | truncate(200) }}
 
 ################################################################################
 input_select:
