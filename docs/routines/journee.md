@@ -100,10 +100,7 @@ Ce commutateur peut être levé temporairement par la fonction de [musique douce
 
 <!-- source: automation:routine_night_time -->
 
-À l'heure de nuit correspondant au statut du lendemain (semaine si demain est travaillé, week-end sinon), si la maison n'est pas en mode absence, la maison **prépare le couchage** :
-
-- **préchauffage des couvertures chauffantes** (voir [chauffe-lit](../fonctions/chauffe-lit.md)),
-- **pré-refroidissement de la chambre d'amis** si un invité est présent (voir [climatisation des chambres](../fonctions/climatisation.md)).
+À l'heure de nuit correspondant au statut du lendemain (semaine si demain est travaillé, week-end sinon), si la maison n'est pas en mode absence, la maison **prépare le couchage** : **pré-refroidissement de la chambre d'amis** si un invité est présent (voir [climatisation des chambres](../fonctions/climatisation.md)).
 
 Cette heure de nuit est **distincte du mode nuit** décrit ci-dessous : elle marque l'heure prévue du coucher des parents, tandis que le mode nuit correspond au sommeil réellement détecté ou déclenché.
 
