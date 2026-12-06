@@ -307,6 +307,14 @@ script:
           - condition: template
             value_template: "{{ effective_action == 'play_media' }}"
         then:
+          # ── A.0 : Aucune enceinte joignable dans la zone ──
+          - if:
+              - condition: template
+                value_template: "{{ media_players | count == 0 }}"
+            then:
+              - stop: "Aucune enceinte disponible dans la zone"
+                error: true
+
           # ── A.1 : Déterminer quoi jouer ──
           - variables:
               browser_select_entity: >-
@@ -429,7 +437,8 @@ script:
                 {% if selected_item is mapping and selected_item.source_uri is string %}
                   {% set uri = selected_item.source_uri | regex_replace('^([a-z0-9]+)--[A-Za-z0-9]+://', '\\1://') %}
                   {% if uri.startswith('spotify://') %}
-                    {{ uri | replace('spotify://', 'spotify:') | replace('/', ':') }}
+                    {# Lien de partage Spotify pour le Sonos : un podcast s'y appelle « show » #}
+                    {{ uri | replace('spotify://podcast/', 'spotify://show/') | replace('spotify://', 'spotify:') | replace('/', ':') }}
                   {% else %}
                     {{ uri }}
                   {% endif %}
@@ -446,6 +455,21 @@ script:
                 {%- else -%}
                   {{ selected_item.source_uri }}
                 {%- endif -%}
+
+          # ── A.4a : Repli sans Music Assistant ──
+          # Quand Music Assistant ne voit pas l'enceinte, le Sonos joue lui-même.
+          # Il ne sait lire qu'une adresse Spotify (lien de partage) : une adresse
+          # Music Assistant (library://…, livres Audible) ou une page web finirait
+          # en « Impossible de trouver la liste de lecture Sonos », message qui
+          # fait chercher au mauvais endroit. On refuse clairement à la place.
+          - if:
+              - condition: template
+                value_template: >-
+                  {{ not use_mass_service
+                     and not (play_media_id | default('', true) | string | trim).startswith('spotify:') }}
+            then:
+              - stop: "Enceinte indisponible dans Music Assistant : ce titre ne peut pas être joué directement par le Sonos"
+                error: true
 
           - alias: "Grouper si > 1 player"
             if:

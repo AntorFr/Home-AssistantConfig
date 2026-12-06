@@ -123,7 +123,9 @@ Quand une zone est demandée :
 3. s'il y a **plus d'une enceinte**, elle les **groupe** automatiquement avant la lecture,
 4. la lecture est ensuite envoyée :
     - via le service **Music Assistant** si l'enceinte principale est gérée par Music Assistant,
-    - sinon via le service de lecture média générique.
+    - sinon directement à l'enceinte **Sonos**, qui joue elle-même le titre depuis Spotify. Seuls les titres **rattachés à un compte Spotify** dans la bibliothèque musicale (playlists, podcasts) se jouent ainsi. Pour tout autre titre (livre audio, podcast hors Spotify), la lecture est refusée avec le message « Enceinte indisponible dans Music Assistant ».
+
+Si aucune enceinte de la zone n'est disponible, la lecture est refusée avec le message « Aucune enceinte disponible dans la zone ».
 
 ### Alias de zone « RdC »
 
