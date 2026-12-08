@@ -16,7 +16,7 @@ Deux couvertures chauffantes : celle de **Sébastien** et celle de **Laurine**.
 
 <!-- source: automation:function_bedheater_evening_turnon -->
 
-Chaque soir à **22 h**, au début des heures creuses, la maison vérifie deux conditions :
+Chaque soir à **22 h 05**, juste après le début des heures creuses, la maison vérifie deux conditions :
 
 - le mode absence est **inactif**,
 - la **température extérieure** est **inférieure à 17 °C**.

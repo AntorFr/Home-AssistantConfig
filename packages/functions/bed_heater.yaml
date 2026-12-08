@@ -4,11 +4,14 @@ automation:
 - id: function_bedheater_evening_turnon
   alias: Function - Couverture chauffante - Turn on Soirée
   description: >-
-    Préchauffage à 22 h tous les soirs, début des heures creuses. Pas à l'heure
-    de nuit : les parents se couchent souvent avant, et le lit était froid.
+    Préchauffage à 22 h 05 tous les soirs, juste après le début des heures
+    creuses. Pas à l'heure de nuit : les parents se couchent souvent avant, et
+    le lit était froid. Pas à 22 h pile : un jour rouge Tempo, la multiprise du
+    lit est coupée la journée et rallumée vers 22 h 00 min 20 s ; le boîtier des
+    couvertures revient une dizaine de secondes plus tard.
   trigger:
   - trigger: time
-    at: '22:00:00'
+    at: '22:05:00'
   condition:
   - condition: and
     conditions:
