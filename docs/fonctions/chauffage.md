@@ -11,6 +11,7 @@ Maintenir la maison à la bonne température selon le **moment de la journée** 
 Le système couvre :
 
 - le **thermostat de la maison**, intégré au boîtier qui pilote la pompe à chaleur Aquarea : il règle le chauffage de toute la zone d'après une **température de référence** de la maison,
+- la **résistance électrique d'appoint** de la pompe à chaleur, autorisée seulement pendant les nuits qui précèdent un jour rouge Tempo,
 - les **vannes Netatmo** des radiateurs, qui limitent la température pièce par pièce selon leurs propres modes,
 - un **chauffage d'appoint mobile** branché sur une prise pilotée et exposé comme un thermostat,
 - l'**eau chaude sanitaire** produite par la pompe à chaleur, et la **commande de chauffe forcée** associée.
@@ -63,6 +64,25 @@ Quand la température de référence manque (plus aucune sonde exploitable, ou b
 
 Chaque changement de réglage est **réessayé** tant que le thermostat ne l'a pas pris en compte : la maison attend jusqu'à **1 minute** entre deux tentatives, **10 tentatives** au maximum. Une nouvelle demande annule les réessais de la précédente.
 
+### Résistance d'appoint les nuits avant un jour rouge
+
+<!-- source: script:heating_backup_heater_set, script:energy_tempo_red_before, script:energy_tempo_red_hp, script:energy_tempo_red_end, esphome:esp-heishamon.yaml:select, esphome:esp-heishamon.yaml:number -->
+
+La pompe à chaleur dispose d'une **résistance électrique d'appoint**, intégrée à son unité intérieure. Elle chauffe l'eau des radiateurs en plus de la pompe, mais consomme autant d'électricité qu'elle donne de chaleur.
+
+| Moment | Résistance d'appoint |
+|---|---|
+| en temps normal | **bloquée** |
+| heures creuses qui précèdent un jour rouge, maison hors absence | **autorisée**, en même temps que le préchauffage à 22 °C |
+| passage en heures pleines du jour rouge | **bloquée** |
+| fin du jour rouge | **bloquée** |
+
+La maison stocke ainsi plus de chaleur avant les heures pleines d'un jour rouge, pendant lesquelles le chauffage est coupé.
+
+Autorisée, la résistance ne s'allume que lorsque la pompe à chaleur la juge nécessaire, selon ses propres réglages : quand elle chauffe depuis **30 minutes** et que l'eau reste à plus de **4 °C** sous sa cible. Elle l'éteint quand l'eau arrive à **2 °C** de sa cible.
+
+En l'autorisant, la maison règle aussi à **+20 °C** la température extérieure en dessous de laquelle la pompe peut s'en servir ; en la bloquant, elle remet ce seuil à **−9 °C**. Chaque changement est **réessayé** tant que la pompe à chaleur ne l'a pas pris en compte : la maison attend jusqu'à **1 minute** entre deux tentatives, **10 tentatives** au maximum.
+
 ### Modes des vannes Netatmo
 
 <!-- source: script:routine_climate_home, script:routine_climate_away, script:routine_climate_long_absence, script:climate_preset_retry -->
@@ -108,6 +128,18 @@ Tant que l'indicateur est allumé, la maison envoie une **alerte** :
 - canal de notification : la voie « notify » par défaut de la maison.
 
 Quand tout rentre dans l'ordre, un message **« Les sondes de référence du chauffage émettent de nouveau »** est envoyé.
+
+### Quand la maison approche de la limite de l'abonnement électrique
+
+<!-- source: automation:heating_backup_heater_guard -->
+
+La résistance d'appoint est **bloquée** :
+
+- dès que la maison consomme plus de **11 000 VA** pendant **20 secondes**,
+- quand le compteur électrique ne donne plus de mesure pendant **5 minutes**,
+- à chaque passage en **heures pleines**.
+
+Pendant les heures creuses qui précèdent un jour rouge, si la maison n'est pas en absence, elle est de nouveau **autorisée** dès que la consommation reste sous **4 500 VA** pendant **10 minutes**.
 
 ### Quand le mode absence longue s'active
 

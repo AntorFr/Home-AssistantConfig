@@ -30,7 +30,7 @@ L'orchestration automatique se déclenche sur les **changements de période tari
 
 #### Préparation de la veille (passage en heures creuses la veille d'un jour rouge)
 
-<!-- source: script:energy_tempo_red_before, script:climate_schedule_retry, script:heating_house_thermostat_home -->
+<!-- source: script:energy_tempo_red_before, script:climate_schedule_retry, script:heating_house_thermostat_home, script:heating_backup_heater_set -->
 
 Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **lendemain** est **rouge**, la maison se prépare :
 
@@ -44,7 +44,7 @@ Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **len
     - **limite d'entrée** à **600 W**,
     - **mode de fonctionnement AC** : entrée (charge depuis le réseau),
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
-- **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, puis, si la maison n'est pas en absence, **préchauffage à 22 °C** pendant les heures creuses (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)),
+- **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, puis, si la maison n'est pas en absence, **préchauffage à 22 °C** pendant les heures creuses (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)) et **autorisation** de la résistance d'appoint de la pompe à chaleur (voir [chauffage](chauffage.md#résistance-dappoint-les-nuits-avant-un-jour-rouge)),
 - réglage de la **consigne d'eau chaude** à **65 °C** en mode performance.
 
 Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle, pour absorber les éventuelles indisponibilités temporaires.
@@ -53,7 +53,7 @@ La bascule de planning des vannes Netatmo est **réessayée** tant qu'elle n'est
 
 #### Pendant le jour rouge (passage en heures pleines)
 
-<!-- source: script:energy_tempo_red_hp, script:climate_schedule_retry -->
+<!-- source: script:energy_tempo_red_hp, script:climate_schedule_retry, script:heating_backup_heater_set -->
 
 Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jour en cours** est **rouge**, la maison réduit fortement sa consommation :
 
@@ -67,14 +67,14 @@ Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jou
     - **mode de fonctionnement AC** : sortie (décharge sur le réseau),
 - **extinction** du chauffage d'appoint mobile,
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
-- **extinction** du chauffage de la pompe à chaleur par le thermostat de la maison,
+- **blocage** de la résistance d'appoint de la pompe à chaleur, puis **extinction** du chauffage de la pompe à chaleur par le thermostat de la maison,
 - **abaissement** de la consigne d'eau chaude à **40 °C** en mode performance.
 
 Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle. La bascule de planning des vannes Netatmo est réessayée comme la veille.
 
 #### Fin du jour rouge (passage en heures creuses, lendemain non rouge)
 
-<!-- source: script:energy_tempo_red_end, script:climate_schedule_retry, script:heating_house_thermostat_home -->
+<!-- source: script:energy_tempo_red_end, script:climate_schedule_retry, script:heating_house_thermostat_home, script:heating_backup_heater_set -->
 
 Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** **et** que le **lendemain n'est pas rouge**, la maison revient à un fonctionnement normal :
 
@@ -89,6 +89,7 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
     - **mode de fonctionnement AC** : entrée,
 - bascule des **vannes Netatmo** sur leur planning « Normal »,
 - **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, qui reprend, si la maison n'est pas en absence, son réglage habituel : éco en mode nuit, confort sinon (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)),
+- **blocage** de la résistance d'appoint de la pompe à chaleur,
 - réglage de la **consigne d'eau chaude** à **55 °C** en mode performance (la maison vérifie que la consigne lue est revenue à 53 °C, à 2 °C près).
 
 La bascule de planning des vannes Netatmo est réessayée comme la veille.

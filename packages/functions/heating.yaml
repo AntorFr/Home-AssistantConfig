@@ -128,6 +128,56 @@ script:
             data:
               variables:
                 preset: comfort
+################################################################################
+# Résistance d'appoint de la pompe à chaleur (6 kW, intégrée à l'unité
+# intérieure). Bloquée en temps normal ; autorisée pendant les heures creuses qui
+# précèdent un jour rouge, pour stocker plus de chaleur que les ~9 kW de la
+# pompe seule. Autorisée, la pompe ne l'allume que si elle chauffe depuis 30 min
+# et que l'eau reste à plus de 4 °C sous sa cible, et l'éteint à 2 °C de la
+# cible (manuel de service Panasonic, « Indoor Back-Up Heater Control ») ; il
+# faut aussi que la température extérieure soit sous « Seuil ext. marche
+# appoint » : +20 °C (le maximum) quand elle est autorisée, -9 °C (réglage
+# d'origine) sinon.
+################################################################################
+  heating_backup_heater_set:
+    alias: Heating - Appoint PAC - autoriser / bloquer
+    description: >
+      Autorise ou bloque la résistance d'appoint de la pompe à chaleur, en
+      réessayant tant que le boîtier ne l'a pas pris en compte.
+    # restart : une nouvelle demande annule la précédente
+    mode: restart
+    fields:
+      allow:
+        name: Autoriser
+        selector:
+          boolean:
+    variables:
+      heater: select.garage_1_pompe_a_chaleur_garage_appoint_chauffage
+      threshold: number.garage_1_pompe_a_chaleur_garage_seuil_ext_marche_appoint
+      option: "{{ 'Free' if allow else 'Blocked' }}"
+      outdoor: "{{ 20 if allow else -9 }}"
+    sequence:
+      - repeat:
+          while: >
+            {{ (not is_state(heater, option) or states(threshold) | float(-99) != outdoor)
+               and repeat.index <= 10 }}
+          sequence:
+            - action: number.set_value
+              continue_on_error: true
+              target:
+                entity_id: "{{ threshold }}"
+              data:
+                value: "{{ outdoor }}"
+            - action: select.select_option
+              continue_on_error: true
+              target:
+                entity_id: "{{ heater }}"
+              data:
+                option: "{{ option }}"
+            - wait_template: >
+                {{ is_state(heater, option) and states(threshold) | float(-99) == outdoor }}
+              timeout:
+                minutes: 1
 
 automation:
 ################################################################################
@@ -152,6 +202,77 @@ automation:
       target:
         entity_id: script.heating_house_thermostat_home
   mode: single
+
+################################################################################
+# Garde-fou de la résistance d'appoint : 6 kW de plus que la pompe, avec un
+# abonnement de 12 kVA. Bloquée dès que la maison dépasse 11 kVA, ou que le
+# compteur ne répond plus ; réautorisée pendant le préchauffage d'un jour rouge
+# une fois la maison redescendue sous 4,5 kVA (4,5 + 6 reste sous 11).
+- id: heating_backup_heater_guard
+  alias: Heating - Appoint PAC - garde-fou
+  description: >
+    Bloque la résistance d'appoint quand la maison approche de la limite de
+    l'abonnement, quand le compteur ne répond plus et à chaque passage en heures
+    pleines ; la réautorise pendant le préchauffage d'un jour rouge quand la
+    marge est revenue.
+  trigger:
+    - trigger: numeric_state
+      entity_id: sensor.linky_puissance_apparente
+      above: 11000
+      for: "00:00:20"
+      id: block
+    - trigger: state
+      entity_id: sensor.linky_puissance_apparente
+      to:
+        - unavailable
+        - unknown
+      for: "00:05:00"
+      id: block
+    - trigger: state
+      entity_id: sensor.template_teleinfo_periode_tarifaire
+      to: HP
+      id: block
+    - trigger: numeric_state
+      entity_id: sensor.linky_puissance_apparente
+      below: 4500
+      for: "00:10:00"
+      id: allow
+  action:
+    - choose:
+        - conditions:
+            - condition: trigger
+              id: block
+          sequence:
+            - action: script.turn_on
+              target:
+                entity_id: script.heating_backup_heater_set
+              data:
+                variables:
+                  allow: false
+        - conditions:
+            - condition: trigger
+              id: allow
+            # Préchauffage d'un jour rouge en cours, maison occupée
+            - condition: state
+              entity_id: sensor.template_teleinfo_periode_tarifaire
+              state: HC
+            - condition: state
+              entity_id: sensor.rte_tempo_prochaine_couleur
+              state: Rouge
+            - condition: state
+              entity_id: input_boolean.away_mode
+              state: "off"
+            - condition: state
+              entity_id: select.garage_1_pompe_a_chaleur_garage_appoint_chauffage
+              state: Blocked
+          sequence:
+            - action: script.turn_on
+              target:
+                entity_id: script.heating_backup_heater_set
+              data:
+                variables:
+                  allow: true
+  mode: queued
 
 template:
 ################################################################################
