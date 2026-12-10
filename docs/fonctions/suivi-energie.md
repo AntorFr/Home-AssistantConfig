@@ -90,7 +90,7 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 - bascule des **vannes Netatmo** sur leur planning « Normal »,
 - **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, qui reprend, si la maison n'est pas en absence, son réglage habituel : éco en mode nuit, confort sinon (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)),
 - **blocage** de la résistance d'appoint de la pompe à chaleur,
-- réglage de la **consigne d'eau chaude** à **55 °C** en mode performance (la maison vérifie que la consigne lue est revenue à 53 °C, à 2 °C près).
+- réglage de la **consigne d'eau chaude** à **55 °C** en mode performance.
 
 La bascule de planning des vannes Netatmo est réessayée comme la veille.
 

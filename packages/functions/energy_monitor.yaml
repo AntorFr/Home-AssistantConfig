@@ -374,7 +374,7 @@ script:
               variables:
                 allow: false
           - repeat:
-              while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 53) and repeat.index < 10}}"
+              while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 55) and repeat.index < 10}}"
               sequence:
                 - action: water_heater.set_temperature
                   target:
