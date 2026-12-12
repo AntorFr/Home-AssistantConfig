@@ -82,6 +82,19 @@ Le **bureau assis-debout** est piloté par un mécanisme dédié (presets de hau
 
 Quand une présence est détectée dans le bureau, **si le bureau motorisé est déconnecté en Bluetooth**, la maison déclenche une **reconnexion** automatique pour le rendre joignable.
 
+### Relance automatique de la passerelle des stores
+
+<!-- source: automation:bureau_velux_gateway_self_heal -->
+
+La passerelle des **stores motorisés** peut se figer : elle refuse alors toute nouvelle connexion et les stores deviennent injoignables. Cela arrive quand la maison s'est arrêtée brutalement, sans fermer proprement sa connexion avec la passerelle.
+
+Au démarrage de la maison, puis **toutes les 15 minutes**, si la connexion à la passerelle est en échec :
+
+- la maison attend **3 minutes** et vérifie de nouveau ;
+- si l'échec persiste, elle **coupe puis rétablit l'alimentation** de la passerelle (alimentée par son câble réseau), attend **2 minutes** son redémarrage, puis se reconnecte ;
+- l'intervention est notée dans le journal de la maison ;
+- elle ne recommence pas avant **une heure**.
+
 ### Mode réunion
 
 <!-- source: input_boolean:meeting_mode, automation:office_meeting_mode -->

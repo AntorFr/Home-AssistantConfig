@@ -432,6 +432,47 @@ automation:
           target:
             entity_id: button.desk_6897_connect
 ################################################################################
+# La passerelle Velux KLF 200 refuse toute nouvelle connexion (blocage dès la
+# poignée de main TLS) quand la précédente s'est terminée sans « au revoir »,
+# typiquement après un arrêt brutal de HA (pyvlx ne la redémarre qu'à l'arrêt
+# propre). Remède : couper son PoE (port 21 du switch de la baie) puis recharger
+# l'intégration. Le bouton PoE exige un compte UniFi administrateur pour HA.
+- id: bureau_velux_gateway_self_heal
+  alias: Area - Bureau - Relance de la passerelle des stores
+  description: "Coupe le PoE de la passerelle Velux figée puis recharge l'intégration (1×/h au plus)"
+  mode: single
+  max_exceeded: silent
+  variables:
+    velux_entry: "{{ config_entry_id('cover.store_bureau_gauche') }}"
+  triggers:
+    - trigger: homeassistant
+      event: start
+    - trigger: time_pattern
+      minutes: "/15"
+  conditions:
+    - condition: template
+      value_template: "{{ config_entry_attr(velux_entry, 'state') in ['setup_retry', 'setup_error'] }}"
+  actions:
+    - alias: "Laisser sa chance à une connexion simplement lente"
+      delay: "00:03:00"
+    - condition: template
+      value_template: "{{ config_entry_attr(velux_entry, 'state') in ['setup_retry', 'setup_error'] }}"
+    - action: button.press
+      target:
+        entity_id: button.switch_baie_port_21_power_cycle
+    - alias: "Redémarrage de la passerelle"
+      delay: "00:02:00"
+    - action: homeassistant.reload_config_entry
+      data:
+        entry_id: "{{ velux_entry }}"
+    - action: logbook.log
+      data:
+        name: Passerelle des stores du bureau
+        message: "relancée par coupure de son alimentation réseau : la connexion était en échec"
+        entity_id: cover.store_bureau_gauche
+    - alias: "Pas plus d'une relance par heure"
+      delay: "01:00:00"
+################################################################################
 - id: office_meeting_mode
   alias: Area - Bureau - mode réunion
   description: "Manage le mode réunion"
