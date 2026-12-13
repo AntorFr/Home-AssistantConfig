@@ -1,0 +1,181 @@
+###############################################
+# Batterie photovoltaïque (SolarFlow 800 Pro, 5,76 kWh) : pilotage selon le
+# soleil et la couleur Tempo
+#
+# Buts : peu de cycles de la batterie hors jours rouges, le soleil d'abord vers
+# la maison, une batterie qui ne reste pas basse (secours en cas de coupure),
+# et une recharge de nuit étalée pour laisser de la marche à la résistance
+# d'appoint de la pompe à chaleur.
+#
+# Règle sans mémoire : à chaque évaluation, la situation (période tarifaire,
+# couleur du jour et du lendemain, niveau de la batterie, soleil) donne les
+# réglages attendus, et seuls ceux qui diffèrent sont envoyés.
+#
+# - Jour bleu ou blanc, heures pleines : mode sortie, sortie 800 W, charge
+#   minimale 70 %, maximale 100 %. Le soleil part vers la maison ; au-delà de
+#   800 W il charge la batterie, qui le rend dès que le soleil repasse sous
+#   800 W, jusqu'à 70 %.
+# - Jour rouge, heures pleines : mode sortie, charge minimale 10 %, maximale
+#   100 %. Sortie = (niveau - 10 %) de la batterie réparti jusqu'à 22 h + soleil
+#   du moment, plafonnée à 700 W ; le soleil au-delà charge la batterie.
+# - Heures creuses : jamais de décharge. Recharge au réseau jusqu'à 100 % si le
+#   lendemain est rouge ; sinon jusqu'à 60 %, seulement si elle est en dessous
+#   (au-dessus de 70 %, l'excédent attend les heures pleines). Puissance
+#   répartie pour finir à 5 h 30, entre 100 et 1 000 W, recalculée toutes les
+#   10 minutes (le rendement réel se corrige tout seul).
+# - Auto-calibration mensuelle (l'appareil se recharge seul à 100 %) : rien.
+#
+# Vérifié sur l'appareil le 2026-12-13 : il accepte une charge minimale de 70 %
+# et une charge maximale de 60 %.
+# Rendement de charge ~85 % (mesuré sur le cycle des 7-8/12/2026).
+# La batterie du garage (Ace 1500) reste dans l'orchestration Tempo
+# (energy_monitor.yaml).
+###############################################
+automation:
+###############################################
+- id: energie_solarflow_pilotage
+  alias: Function - Energie - Pilotage SolarFlow
+  description: >-
+    Pilote la batterie photovoltaïque selon la période tarifaire, la couleur
+    Tempo du jour et du lendemain, son niveau et le soleil. Laisse faire
+    l'auto-calibration.
+  mode: single
+  max_exceeded: silent
+  triggers:
+    # Démarrage de HA et rechargement des automatisations : évaluer l'état
+    # initial, qu'aucun changement ne signalera.
+    - trigger: homeassistant
+      event: start
+    - trigger: event
+      event_type: automation_reloaded
+    # Même confirmation de 10 s que l'orchestration des jours rouges.
+    - trigger: state
+      entity_id: sensor.template_teleinfo_periode_tarifaire
+      to: ~
+      for:
+        seconds: 10
+    - trigger: state
+      entity_id:
+        - sensor.linky_couleur_actuelle
+        - sensor.rte_tempo_prochaine_couleur
+      to: ~
+      for:
+        minutes: 1
+    # Fin d'auto-calibration : reprendre la main aussitôt.
+    - trigger: state
+      entity_id: sensor.solarflow_800_pro_soc_status
+      to: "0"
+    # Recalcul régulier : recharge répartie sur la nuit, décharge répartie du
+    # jour rouge, soleil du moment.
+    - trigger: time_pattern
+      minutes: /10
+  conditions:
+    # Auto-calibration en cours : on la laisse faire.
+    - "{{ not is_state('sensor.solarflow_800_pro_soc_status', '1') }}"
+  actions:
+    - variables:
+        capacite_wh: 5760
+        rendement_charge: 0.85
+        sortie_max: 800
+        sortie_max_rouge: 700
+        min_normal: 70
+        min_rouge: 10
+        max_nuit_normale: 60
+        entree_min: 100
+        entree_max: 1000
+        # Écart sous lequel une limite de puissance n'est pas renvoyée.
+        tolerance_w: 20
+        periode: "{{ states('sensor.template_teleinfo_periode_tarifaire') }}"
+        couleur: "{{ states('sensor.linky_couleur_actuelle') }}"
+        demain_rouge: "{{ is_state('sensor.rte_tempo_prochaine_couleur', 'Rouge') }}"
+        niveau: "{{ states('sensor.solarflow_800_pro_electric_level') | int(-1) }}"
+        soleil: "{{ states('sensor.solarflow_800_pro_solar_input_power') | int(0) }}"
+        mode_actuel: "{{ states('select.solarflow_800_pro_ac_mode') }}"
+        entree_actuelle: "{{ states('number.solarflow_800_pro_input_limit') | int(-1) }}"
+        sortie_actuelle: "{{ states('number.solarflow_800_pro_output_limit') | int(-1) }}"
+        situation: >-
+          {%- if niveau < 0 -%} inconnue
+          {%- elif periode == 'HC' -%} nuit
+          {%- elif periode == 'HP' and couleur == 'rouge' -%} rouge
+          {%- elif periode == 'HP' and couleur in ['bleu', 'blanc'] -%} normal
+          {%- else -%} inconnue
+          {%- endif -%}
+        heures_restantes: >-
+          {%- if situation == 'nuit' -%}
+            {%- set fin = today_at('05:30') + timedelta(days=1 if now().hour >= 12 else 0) -%}
+          {%- else -%}
+            {%- set fin = today_at('22:00') -%}
+          {%- endif -%}
+          {{ [(fin - now()).total_seconds() / 3600, 0.25] | max }}
+        # Nuit : niveau visé, et recharge en cours ou à lancer. Une recharge ne
+        # démarre que 2 points sous le niveau visé (pas de relance pour 1 %).
+        cible_nuit: "{{ 100 if demain_rouge else max_nuit_normale }}"
+        charger: >-
+          {{ niveau < cible_nuit
+             and (niveau <= cible_nuit - 2
+                  or (mode_actuel == 'input' and entree_actuelle > 0)) }}
+        puissance_charge: >-
+          {%- set p = (cible_nuit - niveau) * capacite_wh / 100 / rendement_charge / heures_restantes -%}
+          {%- set p = [[p, entree_min] | max, entree_max] | min -%}
+          {{ ((p / 10) | round(0) * 10) | int }}
+        # Jour rouge : part de la batterie répartie jusqu'à 22 h, plus le soleil.
+        sortie_rouge: >-
+          {%- set part = ([niveau - min_rouge, 0] | max) * capacite_wh / 100 / heures_restantes -%}
+          {%- set s = [part + soleil, sortie_max_rouge] | min -%}
+          {{ ((s / 10) | round(0) * 10) | int }}
+        # Réglages attendus (-1 / vide : ne pas toucher).
+        cible_mode: "{{ {'nuit': 'input', 'rouge': 'output', 'normal': 'output'}.get(situation, '') }}"
+        cible_min: "{{ {'rouge': min_rouge, 'normal': min_normal}.get(situation, -1) }}"
+        cible_max: "{{ {'nuit': cible_nuit, 'rouge': 100, 'normal': 100}.get(situation, -1) }}"
+        cible_entree: "{{ (puissance_charge if charger else 0) if situation == 'nuit' else -1 }}"
+        cible_sortie: "{{ {'nuit': 0, 'rouge': sortie_rouge, 'normal': sortie_max}.get(situation, -1) }}"
+    - condition: template
+      value_template: "{{ situation in ['nuit', 'rouge', 'normal'] }}"
+    # Charges minimale et maximale, puis limites de puissance, et le mode en
+    # dernier, pour qu'il démarre avec les bonnes limites.
+    - if:
+        - "{{ cible_min >= 0 and states('number.solarflow_800_pro_min_soc') | int(-1) != cible_min }}"
+      then:
+        - action: number.set_value
+          target:
+            entity_id: number.solarflow_800_pro_min_soc
+          data:
+            value: "{{ cible_min }}"
+    - if:
+        - "{{ cible_max >= 0 and states('number.solarflow_800_pro_soc_set') | int(-1) != cible_max }}"
+      then:
+        - action: number.set_value
+          target:
+            entity_id: number.solarflow_800_pro_soc_set
+          data:
+            value: "{{ cible_max }}"
+    - if:
+        - >-
+          {{ cible_entree >= 0
+             and ((entree_actuelle - cible_entree) | abs >= tolerance_w
+                  or (cible_entree == 0 and entree_actuelle != 0)) }}
+      then:
+        - action: number.set_value
+          target:
+            entity_id: number.solarflow_800_pro_input_limit
+          data:
+            value: "{{ cible_entree }}"
+    - if:
+        - >-
+          {{ cible_sortie >= 0
+             and ((sortie_actuelle - cible_sortie) | abs >= tolerance_w
+                  or (cible_sortie == 0 and sortie_actuelle != 0)) }}
+      then:
+        - action: number.set_value
+          target:
+            entity_id: number.solarflow_800_pro_output_limit
+          data:
+            value: "{{ cible_sortie }}"
+    - if:
+        - "{{ cible_mode != '' and mode_actuel != cible_mode }}"
+      then:
+        - action: select.select_option
+          target:
+            entity_id: select.solarflow_800_pro_ac_mode
+          data:
+            option: "{{ cible_mode }}"

@@ -1,16 +1,16 @@
-<!-- source: package:packages/functions/energy_monitor.yaml, package:packages/functions/solarflow_back_to_80.yaml -->
+<!-- source: package:packages/functions/energy_monitor.yaml, package:packages/functions/solarflow.yaml -->
 
 # Suivi de l'énergie
 
 ## But
 
-Mesurer la **consommation cumulée d'énergie** d'un certain nombre de **prises pilotées** de la maison, et **adapter le fonctionnement** de la maison aux **jours rouges Tempo** (basculement de mode du chauffage, de l'eau chaude, des batteries de stockage, et coupure des appareils non essentiels en heure pleine). En dehors des jours rouges, la **batterie photovoltaïque** est ramenée à **80 %** quand elle dépasse ce niveau.
+Mesurer la **consommation cumulée d'énergie** d'un certain nombre de **prises pilotées** de la maison, et **adapter le fonctionnement** de la maison aux **jours rouges Tempo** (basculement de mode du chauffage, de l'eau chaude, des batteries de stockage, et coupure des appareils non essentiels en heure pleine). La **batterie photovoltaïque**, reliée aux panneaux solaires, est pilotée selon le soleil, la période tarifaire et la couleur Tempo.
 
 ## Périmètre
 
 - mesure d'énergie pour un ensemble de prises individuelles (ordinateurs du bureau, télévision du salon, mezzanine, prises diverses du bureau, prise du bureau dans la chambre d'Émilie, etc.),
 - orchestration automatique des équipements lors des transitions liées au tarif **Tempo Rouge**,
-- retour à 80 % de la batterie photovoltaïque en dehors des jours rouges.
+- pilotage de la batterie photovoltaïque.
 
 ## Règles de fonctionnement
 
@@ -26,7 +26,7 @@ Les prises actuellement suivies couvrent : trois prises d'ordinateurs et une pri
 
 <!-- source: automation:energie_change_tarif -->
 
-L'orchestration automatique se déclenche sur les **changements de période tarifaire** (HP / HC), confirmés pendant 10 secondes pour ignorer les bascules brèves. Trois cas distincts sont traités :
+L'orchestration automatique se déclenche sur les **changements de période tarifaire** (HP / HC), confirmés pendant 10 secondes pour ignorer les bascules brèves. La batterie photovoltaïque n'en fait pas partie : elle suit ses propres règles, décrites [plus bas](#pilotage-de-la-batterie-photovoltaïque). Trois cas distincts sont traités :
 
 #### Préparation de la veille (passage en heures creuses la veille d'un jour rouge)
 
@@ -39,10 +39,6 @@ Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **len
 - réglage des **batteries de stockage** :
     - capacité **maximale** ramenée à **100 %**, **minimale** à **10 %**,
     - **limite d'entrée** réglée à **900 W**,
-- réglage de la **batterie photovoltaïque** :
-    - capacité maximale à **100 %**,
-    - **limite d'entrée** à **600 W**,
-    - **mode de fonctionnement AC** : entrée (charge depuis le réseau),
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
 - **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, puis, si la maison n'est pas en absence, **préchauffage à 22 °C** pendant les heures creuses (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)) et **autorisation** de la résistance d'appoint de la pompe à chaleur (voir [chauffage](chauffage.md#résistance-dappoint-les-nuits-avant-un-jour-rouge)),
 - réglage de la **consigne d'eau chaude** à **65 °C** en mode performance.
@@ -62,9 +58,6 @@ Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jou
 - **mise hors tension** des prises portant l'étiquette « à couper en jour rouge »,
 - réglage des **batteries de stockage** :
     - **limite d'entrée** ramenée à **0 W** (plus de charge depuis le réseau),
-- réglage de la **batterie photovoltaïque** :
-    - **limite de sortie** à **200 W**,
-    - **mode de fonctionnement AC** : sortie (décharge sur le réseau),
 - **extinction** du chauffage d'appoint mobile,
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
 - **blocage** de la résistance d'appoint de la pompe à chaleur, puis **extinction** du chauffage de la pompe à chaleur par le thermostat de la maison,
@@ -83,10 +76,6 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 - réglage des **batteries de stockage** :
     - capacité maximale ramenée à **80 %**, minimale à **10 %**,
     - **limite d'entrée** revenue à **900 W**,
-- réglage de la **batterie photovoltaïque** :
-    - capacité maximale à **80 %**,
-    - **limite de sortie** à **200 W**,
-    - **mode de fonctionnement AC** : entrée,
 - bascule des **vannes Netatmo** sur leur planning « Normal »,
 - **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, qui reprend, si la maison n'est pas en absence, son réglage habituel : éco en mode nuit, confort sinon (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)),
 - **blocage** de la résistance d'appoint de la pompe à chaleur,
@@ -94,36 +83,42 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 
 La bascule de planning des vannes Netatmo est réessayée comme la veille.
 
-### Retour à 80 % de la batterie photovoltaïque
+### Pilotage de la batterie photovoltaïque
 
-<!-- source: automation:energie_solarflow_retour_80 -->
+<!-- source: automation:energie_solarflow_pilotage -->
 
-En dehors des jours rouges, la batterie photovoltaïque ne reste pas chargée au-dessus de **80 %**. Quand elle dépasse ce niveau, la maison la fait **débiter 200 W vers la maison** jusqu'à ce qu'elle revienne à **80 %**. Cela arrive surtout après son **auto-calibration** mensuelle, qui la recharge à 100 %.
+La batterie photovoltaïque (Zendure SolarFlow 800 Pro, **5,76 kWh**) reçoit l'électricité des panneaux solaires et alimente la maison. Ses réglages dépendent de la période tarifaire, de la couleur Tempo du jour et du lendemain, de son niveau de charge et de la production solaire du moment.
 
-La batterie débite 200 W (mode de fonctionnement AC : sortie) quand **toutes** ces conditions sont réunies :
+| Situation | Comportement |
+|---|---|
+| Heures pleines, jour bleu ou blanc | Le soleil alimente la maison, jusqu'à **800 W**. Au-delà, il recharge la batterie, jusqu'à **100 %**. Quand le soleil fournit moins de 800 W, la batterie complète jusqu'à 800 W, sans descendre sous **70 %**. |
+| Heures pleines, jour rouge | La batterie se vide régulièrement pour atteindre **10 %** à **22 h**, et la production solaire du moment s'y ajoute. Le total est plafonné à **700 W** ; le soleil au-delà recharge la batterie, jusqu'à **100 %**. |
+| Heures creuses, lendemain rouge | La batterie se recharge sur le réseau jusqu'à **100 %**. |
+| Heures creuses, lendemain bleu ou blanc | La batterie se recharge sur le réseau jusqu'à **60 %** si elle est en dessous. Sinon, elle ne fait rien : au-dessus de 70 %, le surplus attend les heures pleines. |
 
-- la maison est en **heures pleines**,
-- le **jour en cours** est **bleu ou blanc**,
-- le **lendemain** est annoncé **bleu ou blanc**,
-- la batterie n'est **pas en cours d'auto-calibration**,
-- son niveau est **au-dessus de 80 %**.
+En heures creuses, la batterie ne se décharge jamais.
 
-Sa sortie revient à **0 W** dans l'un de ces cas :
+**Recharge de nuit.** Une recharge démarre quand la batterie est au moins **2 points** sous le niveau visé. Sa puissance est répartie pour atteindre ce niveau vers **5 h 30**, entre **100 W** et **1 000 W**. Elle est recalculée toutes les **10 minutes**, ce qui corrige les écarts. La recharge reste ainsi étalée sur la nuit, ce qui laisse de la marge à la [résistance d'appoint de la pompe à chaleur](chauffage.md#résistance-dappoint-les-nuits-avant-un-jour-rouge).
 
-- la batterie est revenue à **80 %** ou moins, sauf un jour rouge, où c'est l'orchestration ci-dessus qui pilote la sortie,
-- la batterie **commence une auto-calibration**, pour la laisser se faire.
+**Jour rouge.** La part fournie par la batterie est recalculée toutes les **10 minutes** : ce qui reste au-dessus de 10 % est réparti sur le temps restant jusqu'à 22 h.
 
-Une décharge commencée continue en heures creuses jusqu'à 80 %. La règle ne mémorise rien : à chaque évaluation, elle regarde l'état de la batterie et de la maison, et renvoie la consigne attendue si elle n'est pas appliquée. Un réglage fait à la main est donc remplacé dès que l'une des deux situations ci-dessus se présente.
+#### Cas particuliers
 
-La situation est réévaluée **à chaque changement** qui peut faire démarrer ou arrêter la décharge, une fois ce changement confirmé :
+- Pendant son **auto-calibration** mensuelle, où elle se recharge d'elle-même à 100 %, la maison ne change aucun réglage.
+- Si la couleur Tempo du jour ou le niveau de la batterie sont inconnus, aucun réglage n'est changé.
+- Si la couleur du lendemain est inconnue, la nuit suit le cas « lendemain bleu ou blanc ».
 
-- changement de période tarifaire, confirmé pendant **10 secondes**,
-- changement de couleur Tempo du jour ou du lendemain, confirmé pendant **1 minute**,
-- batterie **au-dessus de 80 %** depuis **1 heure**, ou auto-calibration **terminée depuis 1 heure**,
-- **début** d'une auto-calibration, immédiatement,
-- retour de la batterie à **80 % ou moins**, confirmé pendant **2 minutes**.
+#### Réévaluation
 
-Elle l'est aussi au redémarrage du système domotique et au rechargement de ses automatisations.
+La règle ne mémorise rien : à chaque évaluation, elle regarde l'état de la batterie et de la maison, et renvoie les réglages attendus s'ils ne sont pas appliqués. Un réglage fait à la main est donc remplacé à l'évaluation suivante.
+
+La situation est réévaluée :
+
+- toutes les **10 minutes**,
+- à chaque changement de période tarifaire, confirmé pendant **10 secondes**,
+- à chaque changement de couleur Tempo du jour ou du lendemain, confirmé pendant **1 minute**,
+- à la **fin** d'une auto-calibration, immédiatement,
+- au redémarrage du système domotique et au rechargement de ses automatisations.
 
 ## Utilisée par
 
