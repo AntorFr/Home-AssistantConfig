@@ -94,9 +94,9 @@ La batterie photovoltaïque (Zendure SolarFlow 800 Pro, **5,76 kWh**) reçoit l'
 | Heures pleines, jour bleu ou blanc | Le soleil alimente la maison, jusqu'à **800 W**. Au-delà, il recharge la batterie, jusqu'à **100 %**. Quand le soleil fournit moins de 800 W, la batterie complète jusqu'à 800 W, sans descendre sous **70 %**. |
 | Heures pleines, jour rouge | La batterie se vide régulièrement pour atteindre **10 %** à **22 h**, et la production solaire du moment s'y ajoute. Le total est plafonné à **700 W** ; le soleil au-delà recharge la batterie, jusqu'à **100 %**. |
 | Heures creuses, lendemain rouge | La batterie se recharge sur le réseau jusqu'à **100 %**. |
-| Heures creuses, lendemain bleu ou blanc | La batterie se recharge sur le réseau jusqu'à **60 %** si elle est en dessous. Sinon, elle ne fait rien : au-dessus de 70 %, le surplus attend les heures pleines. |
+| Heures creuses, lendemain bleu ou blanc | La batterie se recharge sur le réseau jusqu'à **60 %** si elle est en dessous. Sinon, elle ne prend rien sur le réseau : au-dessus de 70 %, le surplus attend les heures pleines. |
 
-En heures creuses, la batterie ne se décharge jamais.
+En heures creuses, la batterie ne se décharge jamais. Le soleil du soir ou du petit matin peut toujours la recharger jusqu'à **100 %**, sauf pendant une recharge sur le réseau vers 60 %, où elle s'arrête à 60 %.
 
 **Recharge de nuit.** Une recharge démarre quand la batterie est au moins **2 points** sous le niveau visé. Sa puissance est répartie pour atteindre ce niveau vers **5 h 30**, entre **100 W** et **1 000 W**. Elle est recalculée toutes les **10 minutes**, ce qui corrige les écarts. La recharge reste ainsi étalée sur la nuit, ce qui laisse de la marge à la [résistance d'appoint de la pompe à chaleur](chauffage.md#résistance-dappoint-les-nuits-avant-un-jour-rouge).
 
