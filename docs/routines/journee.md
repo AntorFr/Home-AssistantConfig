@@ -168,7 +168,7 @@ Quand le mode nuit s'active, le thermostat de la maison passe en réglage **éco
 
 ## Déroulé du matin
 
-<!-- source: automation:routine_morning, script:routine_matin -->
+<!-- source: automation:routine_morning, script:routine_matin, script:routine_morning_all_light_turn_on -->
 
 Quand le mode nuit se désactive, la maison :
 
@@ -176,7 +176,7 @@ Quand le mode nuit se désactive, la maison :
 - envoie un message **« Bonjour »** sur le téléphone de Sébastien,
 - exécute en parallèle :
     - **désactivation du mode sommeil de l'éclairage** (mêmes pièces que la mise en sommeil),
-    - allumage du sapin de Noël si l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
+    - allumage du sapin de Noël et de la guirlande de la salle à manger si l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
     - réalimentation des prises **« à allumer par défaut »** (avec gating Tempo Rouge HP, voir [tarif Tempo](../fonctions/tarif-tempo.md)),
     - **réglages du jour** : activation de la lumière d'écoute du panneau d'assistant vocal de la chambre des parents,
 - si le **soleil est levé** (entre lever de soleil moins 30 minutes et coucher de soleil), les **volets** sont ouverts (variante matin, qui n'ouvre pas la chambre d'amis si le mode invité est actif).

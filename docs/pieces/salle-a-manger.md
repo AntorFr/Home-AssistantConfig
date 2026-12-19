@@ -53,8 +53,14 @@ Deux ambiances activables à la demande :
 | Lego | Scène Hue « lumineuse », intensité maximale, l'**adaptation automatique** est désactivée |
 | Standard | Réactive l'adaptation automatique et allume l'éclairage |
 
+### Guirlande de Noël
+
+<!-- source: script:routine_morning_all_light_turn_on, script:routine_night_all_light_turn_off, script:routine_all_light_turn_off -->
+
+Quand l'[ambiance de la maison](maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon, la guirlande lumineuse de la pièce s'allume avec la [routine du matin](../routines/journee.md#déroulé-du-matin), comme le sapin du salon. Elle s'éteint avec les autres éclairages de la pièce au [coucher](../routines/journee.md#déroulé-du-coucher) et au [départ](../routines/depart.md#extinction-des-éclairages).
+
 ## Rôle dans les scénarios maison
 
 - **Détection de présence rez-de-chaussée** : le mouvement dans la salle à manger pèse fortement dans le capteur probabiliste de présence au rez-de-chaussée.
-- **Routine de la [journée](../routines/journee.md)** : adaptation désactivée à l'entrée en soirée, réactivée au coucher des enfants.
+- **Routine de la [journée](../routines/journee.md)** : adaptation désactivée à l'entrée en soirée, réactivée au coucher des enfants ; guirlande allumée le matin en ambiance Noël ou Réveillon.
 - **Routine de [départ](../routines/depart.md)** : extinction des éclairages, arrêt de la lecture sur les enceintes, fermeture des volets, désactivation du commutateur de neutralisation.

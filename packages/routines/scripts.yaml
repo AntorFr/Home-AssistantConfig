@@ -108,9 +108,13 @@ script:
             - 'Noël'
             - 'Reveillon'
       then:
+        # The dining-room garland is turned off at night and on departure with the rest of its
+        # room (area lists above); only coming back on in the morning needs naming it here.
         - action: light.turn_on
           target:
-            entity_id: light.sapin
+            entity_id:
+              - light.sapin
+              - light.guirlande_salle_a_manger
 ################################################################################
   routine_all_light_mode_night_on:
     alias: Routine - Lumières mode nuit
