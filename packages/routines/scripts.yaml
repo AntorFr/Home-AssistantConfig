@@ -183,7 +183,9 @@ script:
   routine_night_all_power_device_off:
     alias: Routine - All power saving device off (nuit)
     sequence:
-    - action: switch.turn_off
+    # homeassistant.turn_off and not switch.turn_off: the labels apply to every type of entity
+    # (the Christmas tree is a light), a switch action would silently skip the others.
+    - action: homeassistant.turn_off
       target:
         entity_id:
           - switch.couverture_laurine
@@ -202,7 +204,9 @@ script:
   routine_away_all_power_device_off:
     alias: Routine - All power saving device off (absence)
     sequence:
-    - action: switch.turn_off
+    # homeassistant.turn_off and not switch.turn_off: the labels apply to every type of entity
+    # (the Christmas tree is a light), a switch action would silently skip the others.
+    - action: homeassistant.turn_off
       target:
         label_id: 
           - night_power_off
@@ -230,15 +234,14 @@ script:
           entity_id: sensor.template_teleinfo_periode_tarifaire
           state: 'HP'
         sequence:
-        - action: switch.turn_on
+        - action: homeassistant.turn_on
           target:
             entity_id: >
               {{ label_entities('default_on')
                  | reject('in', label_entities('red_power_off'))
-                 | select('match', 'switch.')
                  | list }}
       default:
-      - action: switch.turn_on
+      - action: homeassistant.turn_on
         target:
           label_id: 
             - default_on

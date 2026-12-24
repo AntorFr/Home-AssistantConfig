@@ -40,12 +40,12 @@ La couleur Tempo du **lendemain** est fournie par **RTE**, et non par le compteu
 
 <!-- source: script:routine_all_power_device_on -->
 
-Lors de la routine de retour et de la [routine du matin](../routines/journee.md#déroulé-du-matin), la maison réalimente les prises portant l'étiquette interne **« à allumer par défaut »**. Si la **journée Tempo en cours est rouge** **et** que la maison est en **heure pleine** à ce moment :
+Lors de la routine de retour et de la [routine du matin](../routines/journee.md#déroulé-du-matin), la maison rallume les appareils portant l'étiquette interne **« à allumer par défaut »**. Si la **journée Tempo en cours est rouge** **et** que la maison est en **heure pleine** à ce moment :
 
-- la maison **n'allume pas** les prises portant en plus l'étiquette **« à couper en jour rouge »**,
-- toutes les autres prises « à allumer par défaut » sont rallumées normalement.
+- la maison **n'allume pas** ceux qui portent en plus l'étiquette **« à couper en jour rouge »**,
+- tous les autres appareils « à allumer par défaut » sont rallumés normalement.
 
-Dans tous les autres cas (jour bleu, jour blanc, ou jour rouge en heure creuse), toutes les prises « à allumer par défaut » sont rallumées sans exception.
+Dans tous les autres cas (jour bleu, jour blanc, ou jour rouge en heure creuse), tous les appareils « à allumer par défaut » sont rallumés sans exception.
 
 ### Orchestration automatique aux transitions Tempo Rouge
 

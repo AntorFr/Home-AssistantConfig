@@ -35,7 +35,7 @@ L'orchestration automatique se déclenche sur les **changements de période tari
 Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **lendemain** est **rouge**, la maison se prépare :
 
 - notification **« Tempo rouge Preparation »** sur le téléphone de Sébastien,
-- **réalimentation** de toutes les prises portant l'étiquette « à allumer par défaut »,
+- **allumage** de tous les appareils portant l'étiquette « à allumer par défaut »,
 - réglage de la **batterie de stockage** du garage :
     - capacité **maximale** ramenée à **100 %**, **minimale** à **10 %**,
     - **limite d'entrée** réglée à **900 W**,
@@ -54,8 +54,8 @@ La bascule de planning des vannes Netatmo est **réessayée** tant qu'elle n'est
 Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jour en cours** est **rouge**, la maison réduit fortement sa consommation :
 
 - notification **« Tempo rouge HP »** sur le téléphone de Sébastien,
-- **mise hors tension** des prises non essentielles, comme au [départ](../routines/depart.md#mise-hors-tension-des-appareils-électriques) : mêmes étiquettes, et coupure différée de l'imprimante 3D, de la machine à laver et du sèche-linge,
-- **mise hors tension** des prises portant l'étiquette « à couper en jour rouge »,
+- **mise hors tension** des appareils non essentiels, comme au [départ](../routines/depart.md#mise-hors-tension-des-appareils-électriques) : mêmes étiquettes, et coupure différée de l'imprimante 3D, de la machine à laver et du sèche-linge,
+- **extinction** des appareils (prises, lumières…) portant l'étiquette « à couper en jour rouge »,
 - réglage de la **batterie de stockage** du garage :
     - **limite d'entrée** ramenée à **0 W** (plus de charge depuis le réseau),
 - **extinction** du chauffage d'appoint mobile,
@@ -72,7 +72,7 @@ Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1
 Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** **et** que le **lendemain n'est pas rouge**, la maison revient à un fonctionnement normal :
 
 - notification **« Fin Tempo rouge »** sur le téléphone de Sébastien,
-- **réalimentation** des prises « à allumer par défaut »,
+- **allumage** des appareils « à allumer par défaut »,
 - réglage de la **batterie de stockage** du garage :
     - capacité maximale ramenée à **80 %**, minimale à **10 %**,
     - **limite d'entrée** revenue à **900 W**,

@@ -53,7 +53,7 @@ La lecture est arrêtée sur les enceintes du salon, et sur celles présentes da
 
 <!-- source: script:routine_away_all_power_device_off -->
 
-La maison coupe les prises pilotées portant les étiquettes internes **« coupable la nuit »** et **« coupable en absence »**.
+La maison éteint tous les appareils portant les étiquettes internes **« coupable la nuit »** et **« coupable en absence »**, quel que soit leur type : prises pilotées, mais aussi lumières comme le **sapin de Noël**.
 
 Pour trois équipements à risque (imprimante 3D, machine à laver, sèche-linge), la maison **n'éteint pas brutalement** mais déclenche une procédure d'attente : la coupure se fait quand la consommation est passée sous **75 W** pendant une durée propre à chaque équipement :
 
@@ -158,14 +158,20 @@ Le mode absence reste actif. Il faudra que le retour soit détecté ou déclench
 
 <!-- source: script:routine_all_power_device_on -->
 
-La maison réalimente les prises portant l'étiquette interne **« à allumer par défaut »**. Une nuance liée à l'**électricité Tempo** :
+La maison rallume les appareils portant l'étiquette interne **« à allumer par défaut »**. Une nuance liée à l'**électricité Tempo** :
 
-- si la **journée Tempo en cours est rouge** **et** que l'on est en **heure pleine**, la maison **n'allume pas** les prises portant en plus l'étiquette **« à couper en jour rouge »**,
-- dans tous les autres cas, toutes les prises « à allumer par défaut » sont rallumées.
+- si la **journée Tempo en cours est rouge** **et** que l'on est en **heure pleine**, la maison **n'allume pas** ceux qui portent en plus l'étiquette **« à couper en jour rouge »**,
+- dans tous les autres cas, tous les appareils « à allumer par défaut » sont rallumés.
 
 Voir [tarif Tempo](../fonctions/tarif-tempo.md).
 
 Trois extinctions différées (imprimante 3D, machine à laver, sèche-linge) sont annulées, au cas où l'une d'elles serait encore en attente.
+
+### Lumières de Noël
+
+<!-- source: script:routine_back_home, script:routine_morning_all_light_turn_on -->
+
+Quand l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon et que le mode nuit est inactif, le **sapin de Noël** et la **guirlande de la salle à manger** se rallument.
 
 ### Serrures
 

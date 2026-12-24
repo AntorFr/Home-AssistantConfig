@@ -57,7 +57,7 @@ Deux ambiances activables à la demande :
 
 <!-- source: script:routine_morning_all_light_turn_on, script:routine_night_all_light_turn_off, script:routine_all_light_turn_off -->
 
-Quand l'[ambiance de la maison](maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon, la guirlande lumineuse de la pièce s'allume avec la [routine du matin](../routines/journee.md#déroulé-du-matin), comme le sapin du salon. Elle s'éteint avec les autres éclairages de la pièce au [coucher](../routines/journee.md#déroulé-du-coucher) et au [départ](../routines/depart.md#extinction-des-éclairages).
+Quand l'[ambiance de la maison](maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon, la guirlande lumineuse de la pièce s'allume avec la [routine du matin](../routines/journee.md#déroulé-du-matin) et au [retour](../routines/depart.md#lumières-de-noël), comme le sapin du salon. Elle s'éteint avec les autres éclairages de la pièce au [coucher](../routines/journee.md#déroulé-du-coucher) et au [départ](../routines/depart.md#extinction-des-éclairages).
 
 ## Rôle dans les scénarios maison
 

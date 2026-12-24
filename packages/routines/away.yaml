@@ -239,6 +239,18 @@ script:
         target:
           entity_id: 
             - script.routine_climate_home
+      # The Christmas tree and the dining-room garland went off on departure: back on now,
+      # unless the house is asleep (the morning routine turns them on then).
+      - if:
+          - condition: state
+            entity_id: input_boolean.night_mode
+            state: 'off'
+        then:
+          - action: script.turn_on
+            continue_on_error: true
+            target:
+              entity_id:
+                - script.routine_morning_all_light_turn_on
     - alias: "If sun is up"
       choose:
       - conditions:
