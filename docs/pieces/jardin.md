@@ -12,7 +12,7 @@ Le jardin est l'espace extérieur de la propriété : **devant** (entrée, parki
 
 <!-- source: template:sensor:Temperature Exterieur -->
 
-La maison expose la **température extérieure** courante, recopiée depuis la station météo locale. Cet indicateur est utilisé par d'autres comportements (par exemple le [chauffe-lit](../fonctions/chauffe-lit.md) ou la fermeture des volets au coucher du soleil dans la routine de la [journée](../routines/journee.md)).
+La maison expose la **température extérieure** courante, recopiée depuis un service météo en ligne. Cet indicateur est utilisé par le [chauffe-lit](../fonctions/chauffe-lit.md).
 
 ### Détection de présence par zone
 
@@ -30,7 +30,7 @@ Une présence dans le jardin (toutes zones confondues) est détectée si l'une a
 
 <!-- source: sensor:mouvement_patio_10min, sensor:mouvement_air_de_jeux_10min, sensor:mouvement_camera_entree_10min, sensor:mouvement_camera_parking_10min, sensor:mouvement_terasse_10min -->
 
-Cinq compteurs exposent la **durée de mouvement détectée sur les 10 dernières minutes** dans : le **patio**, l'**aire de jeux**, devant la **caméra de l'entrée**, devant la **caméra du parking**, sur la **terrasse**. Ces compteurs alimentent le capteur probabiliste de présence à l'[extérieur](../fonctions/presence.md).
+Cinq compteurs exposent la **durée de mouvement détectée sur les 10 dernières minutes** dans : le **patio**, l'**aire de jeux**, dans la zone **« Jardin devant »** (caméra de l'entrée, portail et allée compris), devant la **caméra du parking**, sur la **terrasse**. Ces compteurs alimentent le capteur probabiliste de présence à l'[extérieur](../fonctions/presence.md).
 
 ### Signal « Portail vient de s'ouvrir »
 
@@ -99,4 +99,4 @@ Quand l'[ambiance de la maison](maison.md#ambiance-de-la-maison) est sur **Noël
 
 - **Détection de présence à l'extérieur** : les compteurs de mouvement du jardin alimentent le capteur probabiliste de présence à l'[extérieur](../fonctions/presence.md).
 - **Routine de [départ](../routines/depart.md)** : extinction des éclairages du jardin (façade, parking, arrière), désactivation du commutateur de neutralisation propre au jardin.
-- **Volets liés au soleil** : la **température extérieure** mesurée ici détermine si les volets se ferment au coucher du soleil (voir [routine de la journée](../routines/journee.md#volets-liés-au-soleil)).
+- **Volets liés au soleil** : la température mesurée par le **capteur de mouvement du patio** détermine si les volets se ferment au coucher du soleil (voir [routine de la journée](../routines/journee.md#volets-liés-au-soleil)).

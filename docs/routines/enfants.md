@@ -8,7 +8,7 @@ Adapter les **veilleuses** des chambres d'Émilie et de Timothée au moment de l
 
 ## Périmètre
 
-Ces routines réagissent aux **phases de la journée** (voir [routine de la journée](journee.md)) plutôt qu'à des horaires propres. Elles ne décident pas elles-mêmes du coucher des enfants — elles s'alignent sur les bascules de phase déclenchées par la journée.
+Ces routines réagissent aux **phases de la journée** et à l'**heure de nuit** (voir [routine de la journée](journee.md)) plutôt qu'à des horaires propres. Elles ne décident pas elles-mêmes du coucher des enfants — elles s'alignent sur les bascules de phase déclenchées par la journée.
 
 Trois comportements indépendants :
 
@@ -18,17 +18,20 @@ Trois comportements indépendants :
 
 ## Veilleuse de Timothée
 
-<!-- source: automation:routine_daylight_light -->
+<!-- source: automation:routine_daylight_light, automation:routine_night_time, script:routine_night_all_light_turn_off -->
 
 La veilleuse de la chambre de Timothée évolue selon la phase de la journée :
 
-| Phase déclencheuse | Effet sur la veilleuse |
+| Moment déclencheur | Effet sur la veilleuse |
 |---|---|
 | Soirée (début de soirée) | allumée à **100 %**, en mode dynamique automatique : un effet lumineux tiré au hasard, remplacé par un autre toutes les **45 secondes** |
 | Soirée - retour au calme | passe à **50 %**, mode dynamique automatique. Si le **plafonnier de la chambre** est allumé, son intensité est ramenée à **30 %** |
 | Soirée - enfants couché | passe à **10 %** |
-| Nuit (parents couchés) | passe à **8 %** en **rouge fixe** (pour ne pas perturber le sommeil mais permettre un repérage en cas de réveil) |
+| [Heure de nuit](journee.md#heure-de-nuit-couché-des-parents) (horaire réglé, indépendant du mode nuit) | passe à **8 %** en **rouge fixe** (pour ne pas perturber le sommeil mais permettre un repérage en cas de réveil) |
+| Activation du mode nuit de la maison | **éteinte**, avec les autres lumières de la chambre |
 | Matin - reveil enfants | aucune action |
+
+Si le mode nuit s'active avant l'heure de nuit, la veilleuse s'éteint, puis se rallume en rouge à l'heure de nuit.
 
 ## Horloge d'Émilie
 

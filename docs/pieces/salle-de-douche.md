@@ -4,7 +4,7 @@
 
 ## Présentation
 
-La salle de douche regroupe le **dressing** et la **douche**, considérés comme un seul espace. Elle dispose de plusieurs éclairages distincts (plafonnier dressing, plafonnier salle de douche, lumière de la douche) pilotés en groupe et d'un signal lumineux d'**alerte « douche froide »**.
+La salle de douche regroupe le **dressing** et la **douche**, considérés comme un seul espace. Elle dispose de plusieurs éclairages distincts (plafonnier dressing, plafonnier salle de douche, lumière de la douche, lumière du miroir) pilotés en groupe et d'un signal lumineux d'**alerte « douche froide »**.
 
 ## Comportements automatiques
 
@@ -34,10 +34,14 @@ Les éclairages suivent le mécanisme commun (voir [éclairage](../fonctions/ecl
 
 <!-- source: automation:salle_de_douche_light_switch_dressing, automation:salle_de_douche_light_switch_shower -->
 
-Deux **interrupteurs tactiles** disposent chacun de plusieurs gestes (touches, glissements, pression longue, multi-touch). L'interrupteur de la douche pilote séparément :
+La pièce a deux **interrupteurs tactiles** :
 
-- la **lumière de la douche** (touche 1),
-- les deux plafonniers du dressing et de la salle de douche (touche 2).
+| Geste | Interrupteur du dressing | Interrupteur de la douche |
+|---|---|---|
+| Touche 1 | bascule **tous les éclairages** de la pièce | bascule la **lumière de la douche** |
+| Touche 2 | — | bascule les **deux plafonniers** (dressing et salle de douche) |
+| Multi-touch | éteint **toutes les lumières** de la pièce et **arrête la musique** | idem |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue | idem |
 
 ### Alerte « douche froide »
 

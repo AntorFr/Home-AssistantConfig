@@ -62,7 +62,7 @@ Quand la température de référence manque (plus aucune sonde exploitable, ou b
 - Au retour à la maison, et à la préparation du retour, le thermostat reprend le réglage qui correspond au moment : préchauffage, éco ou confort.
 - Pendant les **heures pleines d'un jour rouge**, le chauffage est coupé (voir [suivi de l'énergie](suivi-energie.md)).
 
-Chaque changement de réglage est **réessayé** tant que le thermostat ne l'a pas pris en compte : la maison attend jusqu'à **1 minute** entre deux tentatives, **10 tentatives** au maximum. Une nouvelle demande annule les réessais de la précédente.
+Chaque changement de réglage est **réessayé** tant que le thermostat ne l'a pas pris en compte : la maison attend jusqu'à **1 minute** entre deux tentatives, **10 tentatives** au maximum. Une nouvelle demande annule les réessais de la précédente. Seule exception : le **préchauffage à 22 °C** est envoyé une seule fois, sans réessai.
 
 ### Résistance d'appoint les nuits avant un jour rouge
 
@@ -148,7 +148,7 @@ Pendant les heures creuses qui précèdent un jour rouge, si la maison n'est pas
 Le thermostat de la maison passe en **hors-gel** et les vannes Netatmo en mode **hors gel** lors de l'activation du mode absence longue. Cette activation est elle-même soit :
 
 - **automatique**, lorsque le mode absence reste actif pendant **24 heures consécutives**,
-- **manuelle**, en activant explicitement le mode absence longue.
+- **manuelle**, en activant explicitement le mode absence longue, ce qui active aussi le mode absence.
 
 ### Quand le retour est anticipé par une date
 

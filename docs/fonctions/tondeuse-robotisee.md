@@ -36,4 +36,4 @@ L'alerte est **acquittable**. À la résolution, un message « Robot tondeuse de
 
 ## Utilisée par
 
-- la fonction [présence](presence.md) — l'**état de la tondeuse à la station de charge** est l'un des signaux du capteur probabiliste de présence à l'extérieur.
+- la fonction [présence](presence.md) — l'**état de la tondeuse à la station de charge** fait partie des signaux du capteur probabiliste de présence à l'extérieur, avec un poids neutre : il ne change pas le résultat.

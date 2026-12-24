@@ -32,4 +32,4 @@ Comme défini dans la fonction [éclairage](../fonctions/eclairage.md#adaptation
 
 ## Rôle dans les scénarios maison
 
-- **Détection de présence à l'étage** : le mouvement aux toilettes est l'un des signaux du capteur probabiliste, avec une pondération faible.
+- **Détection de présence à l'étage** : le mouvement aux toilettes est l'un des signaux du capteur probabiliste. Il suffit à lui seul à conclure à une présence.

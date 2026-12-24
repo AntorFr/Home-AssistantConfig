@@ -4,41 +4,31 @@
 
 ## But
 
-Garantir qu'une commande aboutisse, même si une première tentative échoue (problème de communication, état temporairement inaccessible) : **verrouillage** ou **déverrouillage** d'une serrure connectée, **changement de mode** et **changement de planning** des vannes Netatmo des radiateurs.
+Garantir qu'une commande aboutisse, même si une première tentative échoue (problème de communication, état temporairement inaccessible) : **verrouillage** d'une serrure connectée, **changement de mode** et **changement de planning** des vannes Netatmo des radiateurs.
 
 ## Périmètre
 
-La fonction couvre les **serrures connectées** de la maison, utilisées par les routines qui ferment ou ouvrent les serrures en lot (par exemple la routine de [départ](../routines/depart.md) et la routine de retour), ainsi que les **vannes Netatmo**, dont le mode est changé au départ, au retour et en absence longue (voir [chauffage](chauffage.md)), et dont le planning est changé aux transitions des jours rouges Tempo (voir [suivi de l'énergie](suivi-energie.md)).
+La fonction couvre les **serrures connectées** de la maison, verrouillées ensemble par la routine de [départ](../routines/depart.md) et au coucher, ainsi que les **vannes Netatmo**, dont le mode est changé au départ, au retour et en absence longue (voir [chauffage](chauffage.md)), et dont le planning est changé aux transitions des jours rouges Tempo (voir [suivi de l'énergie](suivi-energie.md)).
 
 ## Règles de fonctionnement
 
-### Réessai du déverrouillage d'une serrure
+### Réessai du verrouillage d'une serrure
 
-<!-- source: script:unlock_retry -->
+<!-- source: script:lock_retry, script:lock_many_retry -->
 
-Pour une serrure donnée, la maison répète l'opération de déverrouillage tant que :
+Pour une serrure donnée, la maison répète l'opération de verrouillage tant que :
 
-- la serrure n'est pas dans l'état **« déverrouillée »**,
+- la serrure n'est pas dans l'état **« verrouillée »**,
 - **et** le nombre maximum de tentatives n'a pas été atteint.
 
-Entre deux tentatives, elle attend que la serrure passe à l'état déverrouillée, jusqu'à concurrence d'un **délai d'attente** configurable.
+Entre deux tentatives, elle attend que la serrure passe à l'état verrouillée, jusqu'à concurrence d'un **délai d'attente** configurable.
 
 Valeurs par défaut :
 
 - **délai entre deux tentatives** : 1 minute,
 - **nombre maximum de tentatives** : 10.
 
-### Réessai du verrouillage d'une serrure
-
-<!-- source: script:lock_retry -->
-
-Symétrique au déverrouillage : la maison répète tant que la serrure n'est pas dans l'état **« verrouillée »**, avec les mêmes valeurs par défaut (1 minute entre deux tentatives, 10 tentatives au maximum).
-
-### Application en lot
-
-<!-- source: script:unlock_many_retry, script:lock_many_retry -->
-
-Deux variantes prennent une **liste de serrures** plutôt qu'une seule. Chaque serrure de la liste est traitée par la procédure individuelle décrite ci-dessus, en parallèle.
+Quand plusieurs serrures sont à verrouiller, chacune suit cette procédure, en parallèle.
 
 ### Réessai du changement de mode des vannes Netatmo
 
@@ -78,6 +68,7 @@ Une nouvelle demande de changement de planning annule les réessais encore en co
 
 ## Utilisée par
 
-- la routine de [départ](../routines/depart.md) — verrouillage en partant.
+- la routine de [départ](../routines/depart.md) — verrouillage en partant,
+- la routine de la [journée](../routines/journee.md#déroulé-du-coucher) — verrouillage au coucher,
 - la fonction [chauffage](chauffage.md) — changement de mode des vannes Netatmo au départ, au retour, en absence longue et à la préparation du retour.
 - la fonction [suivi de l'énergie](suivi-energie.md) — changement de planning des vannes Netatmo la veille, au début et à la fin d'un jour rouge Tempo.

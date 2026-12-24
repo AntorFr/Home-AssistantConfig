@@ -24,7 +24,16 @@ L'éclairage suit le mécanisme commun (voir [éclairage](../fonctions/eclairage
 | Adaptation automatique pendant l'allumage | oui (groupe par défaut) |
 | Commutateur de neutralisation | **« Lumière mode manuel »** propre à la salle de bain |
 
-L'éclairage est aussi pilotable par un **interrupteur tactile** disposant de plusieurs gestes (touches, glissements, pression longue, multi-touch).
+Tant que le mode sommeil de l'éclairage est actif, la lumière s'allume en **rouge** à **10 %** (voir [éclairage](../fonctions/eclairage.md#adaptation-automatique-de-la-lumière)).
+
+<!-- source: automation:salle_de_bain_light, automation:salle_de_bain_light_switch, blueprint:antorfr/tx_ultimate.yaml -->
+L'éclairage est aussi pilotable par un **interrupteur tactile** :
+
+| Geste | Effet |
+|---|---|
+| Touche | bascule l'**éclairage** de la salle de bain |
+| Multi-touch | éteint **toutes les lumières** de la pièce et **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ### Alerte « bain froid »
 

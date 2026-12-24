@@ -49,8 +49,9 @@ Chaque pièce automatisée s'appuie sur un mécanisme commun, paramétré par le
 Chaque pièce peut être associée à un ou plusieurs **interrupteurs logiques** (« kill switch »). Tant qu'au moins un de ces interrupteurs est actif :
 
 - l'allumage automatique sur mouvement est désactivé,
+- l'extinction automatique, par absence de mouvement ou par excès de lumière, est désactivée,
 - l'avertissement avant extinction est désactivé,
-- les **commandes manuelles** déclarées dans la pièce (interrupteurs physiques, télécommandes) restent fonctionnelles et permettent d'allumer, éteindre ou basculer la lumière indépendamment.
+- les **commandes manuelles** déclarées dans la pièce (interrupteurs physiques, télécommandes) restent fonctionnelles et permettent d'allumer, éteindre ou basculer la lumière indépendamment. Il en va de même des allumages et extinctions déclenchés par un appareil (ouverture d'une porte de garage, connexion du PC).
 
 L'usage de ce mécanisme est propre à chaque pièce (par exemple un mode TV qui suspend l'allumage automatique tant que le téléviseur est allumé).
 
@@ -72,7 +73,7 @@ Lorsqu'un éclairage piloté est allumé, l'**intensité** et la **température 
 | Salle à manger | 35 % | idem 19 h |
 | Cuisine | 35 % | idem 19 h |
 | Couloir étage et escalier | 15 % | descend à 5 % en mode sommeil |
-| Toilettes du rez-de-chaussée, toilettes de l'étage, buanderie | 10 % | en mode sommeil, lumière forcée en **rouge** |
+| Toilettes du rez-de-chaussée, toilettes de l'étage, buanderie | 10 % | en mode sommeil, lumière forcée en **rouge** ; la salle de bain reprend ces réglages au moment de l'allumage automatique |
 | Entrée (spots et vestibule) | par défaut | aucun réglage spécifique |
 | Chambre d'Émilie | par défaut | la transition de teinte « soir » est calée au plus tard à 21 h |
 | Chambre de Timothée | par défaut | la transition de teinte « soir » est calée au plus tard à 21 h |

@@ -45,7 +45,7 @@ Le **mode TV** est un commutateur qui suit l'état du téléviseur :
 - quand le téléviseur **s'allume**, le mode TV est activé,
 - quand le téléviseur **s'éteint**, le mode TV est désactivé.
 
-Tant que le mode TV est actif, l'éclairage automatique du salon ne s'allume pas sur détection de mouvement, et l'avertissement avant extinction ne se produit pas. Les commandes manuelles (interrupteurs, télécommande) restent fonctionnelles.
+Tant que le mode TV est actif, l'éclairage automatique du salon ne s'allume pas sur détection de mouvement, ne s'éteint pas de lui-même (ni par absence de mouvement, ni par excès de lumière), et l'avertissement avant extinction ne se produit pas. Les commandes manuelles (interrupteurs, télécommande) restent fonctionnelles.
 
 ### Ambiances d'éclairage
 

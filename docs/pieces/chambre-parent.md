@@ -30,13 +30,13 @@ Le **plafonnier** suit le mécanisme commun (voir [éclairage](../fonctions/ecla
 | Capteur de luminosité | aucun |
 | Allumage limité à la nuit | **oui** |
 | Adaptation automatique pendant l'allumage | oui |
-| Commutateurs de neutralisation | **« Lumière mode manuel (chambre parent) »**, **« Présence lit »** (allumage neutralisé tant que quelqu'un est au lit), **« Mode nuit »** de la maison |
+| Commutateurs de neutralisation | **« Lumière mode manuel (chambre parent) »**, **« Présence lit »** (tant que quelqu'un est au lit), **« Mode nuit »** de la maison. Tant que l'un d'eux est actif, le plafonnier ne s'allume ni ne s'éteint tout seul |
 
 ### Éclairage automatique des lumières de lit
 
 <!-- source: automation:chambre_parent_bed_light_auto_left, automation:chambre_parent_bed_light_auto_right, blueprint:antorfr/motion_light.yaml -->
 
-Chaque **lumière de lit** (gauche, droite) s'allume automatiquement sur détection de mouvement de son côté du lit, **uniquement la nuit**, en **rouge à 20 %**. Elle s'éteint **5 secondes** après la fin du mouvement.
+Chaque **lumière de lit** (gauche, droite) s'allume automatiquement sur détection de mouvement de son côté du lit, **uniquement la nuit**, en **rouge à 20 %**. Un capteur de cible mobile commun aux deux côtés allume les deux lumières à la fois. Chaque lumière s'éteint **5 secondes** après la fin du mouvement.
 
 Le commutateur de neutralisation de la chambre désactive aussi cet éclairage automatique.
 
@@ -82,12 +82,16 @@ Le commutateur de neutralisation de la chambre désactive aussi cet éclairage a
 
 | Geste | Effet |
 |---|---|
+| Touche | bascule le **plafonnier** (et les deux lampes d'ambiance qui lui sont associées) |
+| Glissement à gauche | bascule les **volets** |
+| Multi-touch | éteint **toutes les lumières** de la chambre et **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 | Glissement à droite | allume les **lumières de lit gauche et droite** en **rouge à 30 %** pendant **15 secondes**, puis les éteint (mode « se repérer pour aller au lit ») |
 
 ## Rôle dans les scénarios maison
 
 - **Routine de la [journée](../routines/journee.md)** : passage en mode sommeil de l'éclairage de la chambre. Le mode nuit pris en compte dans le commutateur de neutralisation du plafonnier (le plafonnier ne s'allume pas automatiquement en mode nuit).
-- **Routine de [départ](../routines/depart.md)** : extinction des éclairages, fermeture des volets, désactivation du commutateur de neutralisation, **extinction des couvertures chauffantes** étiquetées à couper la nuit / en absence.
+- **Routine de [départ](../routines/depart.md)** : extinction des éclairages, fermeture des volets, **extinction des couvertures chauffantes**.
 - **[Chauffe-lit](../fonctions/chauffe-lit.md)** : allumage automatique en soirée si la température extérieure est basse, extinction au bout de 2 heures.
 - **[Réveil](../fonctions/reveil.md)** : allumage de la couverture chauffante de Sébastien en semaine.
 - **Réglages de nuit** : la **lumière d'écoute** du panneau d'assistant vocal de la chambre est éteinte en mode nuit et rallumée le matin (voir [routine de la journée](../routines/journee.md#déroulé-du-coucher)).

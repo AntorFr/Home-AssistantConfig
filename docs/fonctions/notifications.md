@@ -11,7 +11,7 @@ Faire passer un message — texte sur téléphone, voix dans une pièce, signal 
 La fonction couvre :
 
 - les **messages adressés à une personne** (annonce vocale dans une pièce ou message sur téléphone selon les cas),
-- les **annonces dans une pièce** (TTS sur l'enceinte de la pièce, bascule téléphone si la pièce est vide),
+- les **annonces dans une pièce** (voix de synthèse sur l'enceinte de la pièce),
 - les **alertes lumineuses** (clignotement rouge sur des éclairages désignés),
 - les **alertes sonores** (son court diffusé sur des enceintes en mode annonce),
 - les **annonces planifiées** : départ de transport, repas.
@@ -27,7 +27,7 @@ Une pièce peut être placée en **mode silence** par un commutateur logique. Le
 - si un **mode silence global** est actif (commutateur sans pièce associée), toutes les pièces sont considérées en silence,
 - sinon, une pièce est en silence si son **propre commutateur de silence** est actif.
 
-Le mode silence supprime toutes les annonces vocales **destinées** à la pièce concernée.
+Le mode silence supprime les [messages adressés à une personne](#message-à-une-personne) dans la pièce concernée. L'annonce « À table » et les annonces de départ n'en tiennent pas compte.
 
 ## Règles de fonctionnement
 
@@ -111,8 +111,8 @@ Cette annonce est aussi accessible par commande vocale.
 
 ## Cas particuliers
 
-- **Mode silence global** : si le mode silence global est activé, toutes les annonces vocales sont supprimées, dans toutes les pièces.
-- **Aucune annonce ne tombe en pièce vide** sans bascule téléphone : pour les annonces destinées aux enfants, il n'y a pas de bascule vers un téléphone — si la pièce est en silence, le message n'est pas délivré.
+- **Mode silence global** : si le mode silence global est activé, les messages vocaux adressés à une personne sont supprimés dans toutes les pièces.
+- **Bascule vers le téléphone** : elle ne concerne que Sébastien. Pour les enfants, il n'y en a pas : si leur chambre est en silence, le message n'est pas délivré. La maison ne vérifie pas que l'enfant est dans sa chambre.
 
 ## Utilisée par
 

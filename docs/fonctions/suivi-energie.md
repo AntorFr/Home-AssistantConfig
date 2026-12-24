@@ -4,7 +4,7 @@
 
 ## But
 
-Mesurer la **consommation cumulée d'énergie** d'un certain nombre de **prises pilotées** de la maison, et **adapter le fonctionnement** de la maison aux **jours rouges Tempo** (basculement de mode du chauffage, de l'eau chaude, des batteries de stockage, et coupure des appareils non essentiels en heure pleine). La **batterie photovoltaïque**, reliée aux panneaux solaires, est pilotée selon le soleil, la période tarifaire et la couleur Tempo.
+Mesurer la **consommation cumulée d'énergie** d'un certain nombre de **prises pilotées** de la maison, et **adapter le fonctionnement** de la maison aux **jours rouges Tempo** (basculement de mode du chauffage, de l'eau chaude, de la [batterie de stockage](batterie-stockage.md) du garage, et coupure des appareils non essentiels en heure pleine). La **batterie photovoltaïque**, reliée aux panneaux solaires, est pilotée selon le soleil, la période tarifaire et la couleur Tempo.
 
 ## Périmètre
 
@@ -36,7 +36,7 @@ Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **len
 
 - notification **« Tempo rouge Preparation »** sur le téléphone de Sébastien,
 - **réalimentation** de toutes les prises portant l'étiquette « à allumer par défaut »,
-- réglage des **batteries de stockage** :
+- réglage de la **batterie de stockage** du garage :
     - capacité **maximale** ramenée à **100 %**, **minimale** à **10 %**,
     - **limite d'entrée** réglée à **900 W**,
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
@@ -54,9 +54,9 @@ La bascule de planning des vannes Netatmo est **réessayée** tant qu'elle n'est
 Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jour en cours** est **rouge**, la maison réduit fortement sa consommation :
 
 - notification **« Tempo rouge HP »** sur le téléphone de Sébastien,
-- **mise hors tension** des prises non essentielles (mêmes étiquettes que la routine de départ),
+- **mise hors tension** des prises non essentielles, comme au [départ](../routines/depart.md#mise-hors-tension-des-appareils-électriques) : mêmes étiquettes, et coupure différée de l'imprimante 3D, de la machine à laver et du sèche-linge,
 - **mise hors tension** des prises portant l'étiquette « à couper en jour rouge »,
-- réglage des **batteries de stockage** :
+- réglage de la **batterie de stockage** du garage :
     - **limite d'entrée** ramenée à **0 W** (plus de charge depuis le réseau),
 - **extinction** du chauffage d'appoint mobile,
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
@@ -73,7 +73,7 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 
 - notification **« Fin Tempo rouge »** sur le téléphone de Sébastien,
 - **réalimentation** des prises « à allumer par défaut »,
-- réglage des **batteries de stockage** :
+- réglage de la **batterie de stockage** du garage :
     - capacité maximale ramenée à **80 %**, minimale à **10 %**,
     - **limite d'entrée** revenue à **900 W**,
 - bascule des **vannes Netatmo** sur leur planning « Normal »,
@@ -81,7 +81,7 @@ Quand la maison passe en **heures creuses**, que le **jour en cours est rouge** 
 - **blocage** de la résistance d'appoint de la pompe à chaleur,
 - réglage de la **consigne d'eau chaude** à **55 °C** en mode performance.
 
-La bascule de planning des vannes Netatmo est réessayée comme la veille.
+Les bascules de la pompe à chaleur sont réessayées, à 1 minute d'intervalle, comme la veille. La bascule de planning des vannes Netatmo est réessayée comme la veille.
 
 ### Pilotage de la batterie photovoltaïque
 
@@ -105,7 +105,7 @@ En heures creuses, la batterie ne se décharge jamais. Le soleil du soir ou du p
 #### Cas particuliers
 
 - Pendant son **auto-calibration** mensuelle, où elle se recharge d'elle-même à 100 %, la maison ne change aucun réglage.
-- Si la couleur Tempo du jour ou le niveau de la batterie sont inconnus, aucun réglage n'est changé.
+- Si le niveau de la batterie est inconnu, aucun réglage n'est changé. Il en va de même en heures pleines si la couleur Tempo du jour est inconnue.
 - Si la couleur du lendemain est inconnue, la nuit suit le cas « lendemain bleu ou blanc ».
 
 #### Réévaluation

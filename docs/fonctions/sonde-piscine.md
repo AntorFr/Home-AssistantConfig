@@ -53,7 +53,7 @@ L'alerte est **acquittable**. La première occurrence est sautée. À la résolu
 
 ### Pas d'alerte automatique pour pH, température, oxydoréduction, salinité
 
-Les indicateurs de pH, de température et d'oxydoréduction de cette page **alimentent les alertes** de la page [piscine](../pieces/piscine.md), mais sans alerte propre dans cette page.
+Les indicateurs de **pH** et d'**oxydoréduction** alimentent les alertes de la page [piscine](../pieces/piscine.md). Les indicateurs de **température** et de **salinité** ne déclenchent aucune alerte.
 
 ## Utilisée par
 

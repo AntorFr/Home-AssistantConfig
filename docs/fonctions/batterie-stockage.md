@@ -31,4 +31,4 @@ Si le **switch AC** de la batterie de stockage passe à un état différent de *
 
 ## Utilisée par
 
-- la fonction [suivi de l'énergie](suivi-energie.md) — l'orchestration Tempo Rouge ajuste les **limites d'entrée et de sortie** de cette batterie selon le contexte tarifaire.
+- la fonction [suivi de l'énergie](suivi-energie.md) — l'orchestration Tempo Rouge ajuste les **charges minimale et maximale** et la **limite d'entrée** de cette batterie selon le contexte tarifaire.

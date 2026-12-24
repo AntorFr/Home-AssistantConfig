@@ -27,7 +27,7 @@ La phase peut être changée **manuellement**. Tout changement de phase, automat
 
 <!-- source: input_datetime:morning_time, input_datetime:morning_time_we, input_datetime:afternoon_time, input_datetime:evening_time, input_datetime:evening_time_we, input_datetime:children_morning_time, input_datetime:children_morning_time_we, input_datetime:children_evening_ritual_time, input_datetime:children_evening_ritual_time_we, input_datetime:children_night_time, input_datetime:children_night_time_we, input_datetime:children_curfew_emilie, input_datetime:children_curfew_we_emilie, input_datetime:children_curfew_timothee, input_datetime:children_curfew_we_timothee, input_datetime:night_time, input_datetime:night_time_we -->
 
-Plusieurs horaires sont configurables, avec une **version semaine** et une **version week-end** distinctes :
+Plusieurs horaires sont configurables. Tous ont une **version semaine** et une **version week-end** distinctes, sauf l'heure de l'après-midi, qui est la même tous les jours :
 
 - heure du **matin** (passage en phase Matin),
 - heure du **réveil des enfants**,
@@ -39,7 +39,15 @@ Plusieurs horaires sont configurables, avec une **version semaine** et une **ver
 - heure du **couvre-feu de Timothée**,
 - heure de **nuit** (couché des parents).
 
-La maison choisit la version **semaine** ou **week-end** selon le **statut du lendemain** : version semaine si demain est un jour travaillé non vacances, version week-end sinon.
+Le choix entre version **semaine** et version **week-end** dépend de l'horaire :
+
+| Horaire | Version semaine si… |
+|---|---|
+| Début de soirée | **demain** est un jour travaillé, vacances scolaires ou non |
+| Retour au calme, coucher des enfants, couvre-feux, heure de nuit | **demain** est un jour d'école |
+| Matin | **aujourd'hui** est un jour d'école |
+
+Un jour d'école est un jour travaillé hors [vacances scolaires](../fonctions/vacances-scolaires.md). Dans les autres cas, la version week-end s'applique.
 
 ## Bascules automatiques
 
@@ -82,7 +90,7 @@ La maison choisit la version **semaine** ou **week-end** selon le **statut du le
 
 <!-- source: automation:routine_emilie_curfew, automation:routine_timothee_curfew -->
 
-À l'heure de couvre-feu d'**Émilie**, son **commutateur de couvre-feu** est activé. Idem pour **Timothée**, indépendamment, à son propre horaire.
+À l'heure de couvre-feu d'**Émilie**, si la maison n'est pas en mode absence, son **commutateur de couvre-feu** est activé. Idem pour **Timothée**, indépendamment, à son propre horaire.
 
 Ce commutateur peut être levé temporairement par la fonction de [musique douce](../fonctions/musique.md#musique-douce-dans-une-chambre-denfant), puis remis en place à l'arrêt de la musique douce.
 
@@ -100,7 +108,9 @@ Ce commutateur peut être levé temporairement par la fonction de [musique douce
 
 <!-- source: automation:routine_night_time -->
 
-À l'heure de nuit correspondant au statut du lendemain (semaine si demain est travaillé, week-end sinon), si la maison n'est pas en mode absence, la maison **prépare le couchage** : **pré-refroidissement de la chambre d'amis** si un invité est présent (voir [climatisation des chambres](../fonctions/climatisation.md)).
+À l'heure de nuit correspondant au statut du lendemain (semaine si demain est un jour d'école, week-end sinon), si la maison n'est pas en mode absence, la **veilleuse de Timothée** passe en rouge fixe (voir [routines des enfants](enfants.md#veilleuse-de-timothée)).
+
+Cette heure sert aussi d'heure de coucher à la climatisation de la **chambre d'amis**, qui rafraîchit la pièce **avant** cette heure si un invité est présent (voir [climatisation des chambres](../fonctions/climatisation.md)).
 
 Cette heure de nuit est **distincte du mode nuit** décrit ci-dessous : elle marque l'heure prévue du coucher des parents, tandis que le mode nuit correspond au sommeil réellement détecté ou déclenché.
 
@@ -152,7 +162,7 @@ Quand le mode nuit s'active, la maison :
     - extinction des éclairages : les mêmes pièces qu'au [départ](depart.md#extinction-des-éclairages), sauf les éclairages extérieurs ; la chambre d'amis n'est éteinte que si le mode invité est inactif, et le sapin est éteint aussi quand l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
     - arrêt de la lecture sur l'ensemble des enceintes,
     - mise hors tension des prises portant l'étiquette « à couper la nuit » (avec attente fin d'impression 3D si nécessaire),
-    - extinction de la couverture chauffante des deux occupants si elle est étiquetée à couper la nuit,
+    - extinction des **deux couvertures chauffantes**,
     - fermeture des volets (variante nuit),
     - fermeture des portes de garage,
     - verrouillage des serrures,
@@ -200,7 +210,7 @@ Le mode nuit reste actif. Le passage en mode jour normal se fera plus tard, par 
 Indépendamment des phases de la journée :
 
 - **30 minutes avant le lever du soleil**, les **volets du matin sont ouverts**, à condition que la maison ne soit pas en absence et que le mode nuit soit inactif (les volets concernés sont ceux des pièces de vie du rez-de-chaussée et la chambre d'amis si elle n'est pas occupée par un invité).
-- **15 minutes après le coucher du soleil**, les **volets de nuit sont fermés** (toutes les pièces équipées hors chambre d'amis si invité, ainsi que la baie du rez-de-chaussée), à condition que la maison ne soit pas en absence **et** que la **température extérieure soit inférieure à 20 °C**. Au-delà de ce seuil, les volets ne sont pas fermés automatiquement le soir (laisser entrer la fraîcheur en été).
+- **15 minutes après le coucher du soleil**, les **volets de nuit sont fermés** (toutes les pièces équipées hors chambre d'amis si invité, ainsi que la baie du rez-de-chaussée), à condition que la maison ne soit pas en absence **et** que la **température mesurée au patio soit inférieure à 20 °C**. Au-delà de ce seuil, les volets ne sont pas fermés automatiquement le soir (laisser entrer la fraîcheur en été).
 
 ## Commandes vocales et scènes
 

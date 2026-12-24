@@ -4,7 +4,7 @@
 
 ## But
 
-Mettre à disposition de la maison l'information « **est-on en vacances scolaires ou en jour férié aujourd'hui ?** » et « demain ? », pour adapter les routines des enfants (lever, coucher, fermeture des volets en semaine, ambiance musicale du soir).
+Mettre à disposition de la maison l'information « **est-on en vacances scolaires ou en jour férié aujourd'hui ?** » et « demain ? », pour adapter les routines des enfants (lever, coucher, fermeture des volets en semaine).
 
 ## Périmètre
 
@@ -43,10 +43,10 @@ Le premier indicateur est celui utilisé par les routines pour décider si les c
 
 <!-- source: template:binary_sensor:vacances_scolaires_demain -->
 
-Un indicateur **« vacances scolaires demain »** est vrai si **demain** est dans la période de vacances **ou** est un jour non travaillé. Il est utilisé pour décider la fermeture automatique des volets des chambres des enfants la veille au soir, et pour caler les heures de coucher utilisées par l'ambiance musicale.
+Un indicateur **« vacances scolaires demain »** est vrai si **demain** est dans la période de vacances **ou** est un jour non travaillé. Il est utilisé pour décider la fermeture automatique des volets des chambres des enfants la veille au soir, pour choisir la version semaine ou week-end des horaires du soir (retour au calme, coucher, couvre-feux, heure de nuit), et pour caler l'heure de coucher utilisée par la climatisation des chambres.
 
 ## Utilisée par
 
 - les routines des [enfants](../routines/enfants.md) — l'horloge d'Émilie ne s'allume pas le matin et les rappels vocaux du départ pour l'école sont coupés pendant les vacances et les jours non travaillés,
-- la fonction [musique](musique.md) — les heures de coucher des enfants et la fin de soirée varient selon que demain est ou non travaillé,
-- la routine de [départ](../routines/depart.md) (indirectement, via la routine des enfants pour les volets en semaine).
+- la routine de la [journée](../routines/journee.md) — choix des horaires du matin et du soir, fermeture des volets des chambres des enfants les veilles d'école,
+- la fonction [climatisation](climatisation.md) — heure de coucher des chambres des enfants et de la chambre d'amis.

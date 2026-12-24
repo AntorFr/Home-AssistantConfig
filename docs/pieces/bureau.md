@@ -40,7 +40,7 @@ Les **barres LED des écrans** (rétroéclairage) suivent une variante du mécan
 - elles **s'éteignent** quand le **PC se déconnecte** (déclencheur d'extinction explicite),
 - elles s'éteignent aussi après **5 minutes** sans mouvement dans le bureau,
 - avertissement à 30 secondes avant extinction,
-- neutralisable par le **« Lumière mode manuel (bureau) »**.
+- le **« Lumière mode manuel (bureau) »** suspend l'avertissement et l'extinction sur absence, mais pas l'allumage ni l'extinction liés au PC.
 
 ### Arrêt de la musique
 
@@ -113,7 +113,7 @@ Quand le mode réunion s'**active** :
 
 <!-- source: script:office_door_bell_ring -->
 
-Le bureau a sa propre **sonnette** (utilisée par la sonnette de l'entrée — voir [portail](../fonctions/portail.md)).
+Le bureau a sa propre **sonnette** (utilisée par les sonnettes de l'entrée et du portail, quand la maison n'est pas en mode absence — voir [portail](../fonctions/portail.md)).
 
 | Mode réunion | Comportement |
 |---|---|
@@ -136,7 +136,9 @@ Le scan d'une étiquette physique dédiée (« Lapin ») dans le bureau lance la
 |---|---|
 | Touche 1 | bascule la **lumière du couloir** du bureau |
 | Glissement à gauche | **séquence d'arrivée** : allume la lumière du couloir, attend 3 secondes, allume les lumières du bureau, attend 3 secondes, éteint la lumière du couloir |
+| Glissement à droite | bascule les **stores** du bureau |
 | Multi-touch | éteint **toutes les lumières** du bureau et **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ### Interrupteur tactile à l'entrée du bureau
 
@@ -147,6 +149,7 @@ Le scan d'une étiquette physique dédiée (« Lapin ») dans le bureau lance la
 | Multi-touch | éteint **toutes les lumières** du bureau et **arrête la musique** |
 | Glissement à droite | bascule les **stores** (gauche et droite ensemble) |
 | Glissement à gauche | bascule les **stores** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ### Interrupteur tactile sur l'applique du bureau
 
@@ -159,12 +162,14 @@ Le scan d'une étiquette physique dédiée (« Lapin ») dans le bureau lance la
 | Touche 3 | bascule la **lampe d'ambiance** du bureau |
 | Multi-touch | éteint **toutes les lumières** et **arrête la musique** |
 | Glissement à droite ou à gauche | bascule les **stores** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ## Rôle dans les scénarios maison
 
 - **Détection de présence à l'étage** : le bureau est la **seule pièce** dont les mouvements alimentent l'indicateur d'activité dans les pièces de vie de l'étage. Voir [présence](../fonctions/presence.md).
 - **Routine de [départ](../routines/depart.md)** : extinction des éclairages, désactivation du commutateur de neutralisation, attente de fin d'impression 3D avant coupure de la prise associée.
-- **Sonnette du portail** : la sonnette du bureau est déclenchée quand quelqu'un sonne à la porte d'entrée (voir [portail](../fonctions/portail.md)).
+- **[Jour rouge Tempo](../fonctions/suivi-energie.md#pendant-le-jour-rouge-passage-en-heures-pleines)** : la même coupure différée de l'imprimante 3D est lancée au passage en heures pleines.
+- **Sonnettes** : la sonnette du bureau est déclenchée quand quelqu'un sonne à la porte d'entrée ou au portail, si la maison n'est pas en mode absence (voir [portail](../fonctions/portail.md)).
 - **Annonce « À table »** : si une présence est détectée dans le bureau, l'annonce y est diffusée (voir [notifications](../fonctions/notifications.md)).
 - **Suivi d'énergie** : plusieurs prises du bureau (PC, routeur, prise 1) sont suivies en énergie cumulée (voir [suivi de l'énergie](../fonctions/suivi-energie.md)).
 - **Imprimante 3D** : les notifications de l'imprimante 3D installée dans le bureau sont décrites dans [imprimante 3D](../fonctions/imprimante-3d.md).

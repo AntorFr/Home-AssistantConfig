@@ -40,7 +40,7 @@ L'éclairage est aussi pilotable par un **bouton** : chaque changement d'état b
 
 ### Désactivation pendant le dîner
 
-Au passage en phase **« Soirée »** de la routine de la [journée](../routines/journee.md), l'**adaptation automatique de l'éclairage** de la salle à manger est désactivée — la lumière reste donc fixe pendant le dîner. Elle est **réactivée** au passage en phase « Soirée - enfants couché ».
+À l'heure du **début de soirée** de la routine de la [journée](../routines/journee.md), l'**adaptation automatique de l'éclairage** de la salle à manger est désactivée — la lumière reste donc fixe pendant le dîner. Elle est **réactivée** à l'heure du coucher des enfants. Un changement de phase fait à la main n'a pas cet effet.
 
 ### Ambiances d'éclairage
 

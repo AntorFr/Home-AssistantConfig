@@ -23,7 +23,13 @@ L'éclairage de la buanderie (plafonnier de la pièce) suit le mécanisme commun
 | Allumage limité à la nuit | non |
 | Adaptation automatique pendant l'allumage | oui |
 
-L'éclairage est aussi pilotable par un **interrupteur filaire** : chaque changement d'état bascule l'éclairage automatique.
+<!-- source: automation:buanderie_lumiere_auto, automation:buanderie_light_switch, blueprint:antorfr/tx_ultimate_v2.yaml -->
+L'éclairage est aussi pilotable par un **interrupteur tactile** :
+
+| Geste | Effet |
+|---|---|
+| Touche | bascule l'**éclairage** de la buanderie |
+| Multi-touch | éteint **toutes les lumières** de la buanderie |
 
 ### Notification de fin de lavage et de séchage
 
@@ -45,3 +51,4 @@ Comme défini dans la fonction [éclairage](../fonctions/eclairage.md#adaptation
 ## Rôle dans les scénarios maison
 
 - **Routine de [départ](../routines/depart.md)** : la mise hors tension de la **machine à laver** et du **sèche-linge** attend la fin du cycle en cours avant de couper la prise (procédure d'attente d'arrêt de consommation).
+- **[Jour rouge Tempo](../fonctions/suivi-energie.md#pendant-le-jour-rouge-passage-en-heures-pleines)** : la même mise hors tension différée est lancée au passage en heures pleines.

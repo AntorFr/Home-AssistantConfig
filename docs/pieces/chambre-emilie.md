@@ -28,7 +28,7 @@ Un commutateur **« Couvre-feu Émilie »** peut être activé manuellement ou p
 
 Tant que le couvre-feu est actif, le **lecteur multimédia de la chambre** est traité de la façon suivante :
 
-- toute lecture en cours est **arrêtée**,
+- toute lecture en cours est **arrêtée** ; si le morceau se termine dans **10 minutes ou moins**, la maison attend sa fin,
 - toute tentative de remise en lecture **redéclenche l'arrêt** automatique tant que le couvre-feu reste actif.
 
 Le couvre-feu est levé soit manuellement, soit par la routine de réveil des enfants, soit temporairement par la commande de [musique douce](../fonctions/musique.md#musique-douce-dans-une-chambre-denfant).
@@ -69,9 +69,11 @@ L'éclairage ne s'allume **que sur action manuelle** (interrupteur tactile, bout
 |---|---|
 | Touche 1 | bascule l'**horloge LED** en mode « Clock » |
 | Touche 2 | bascule la **prise du bureau** |
+| Touche 3 | bascule le **plafonnier** |
 | Glissement à droite | bascule les **volets** |
 | Glissement à gauche | bascule les **volets** |
 | Multi-touch | éteint **toutes les lumières**, **coupe la prise du bureau**, **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ### Interrupteur tactile au-dessus du bureau
 
@@ -80,9 +82,11 @@ L'éclairage ne s'allume **que sur action manuelle** (interrupteur tactile, bout
 | Geste | Effet |
 |---|---|
 | Touche 1 | bascule la **prise du bureau** |
+| Touche 2 | bascule le **plafonnier** |
 | Glissement à droite | bascule les **volets** |
 | Glissement à gauche | bascule les **volets** |
 | Multi-touch | éteint **toutes les lumières**, **coupe la prise du bureau**, **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ## Rôle dans les scénarios maison
 

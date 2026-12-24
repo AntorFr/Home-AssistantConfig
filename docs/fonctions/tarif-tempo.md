@@ -4,13 +4,14 @@
 
 ## But
 
-Exposer les **informations tarifaires** issues du compteur Linky et permettre à la maison d'**adapter son comportement** aux périodes coûteuses, en particulier pour la réalimentation des prises au retour.
+Exposer les **informations tarifaires** issues du compteur Linky et permettre à la maison d'**adapter son comportement** aux périodes coûteuses, en particulier pour la réalimentation des prises au retour et le matin.
 
 ## Périmètre
 
 - la **couleur du jour Tempo** (bleu, blanc, rouge), fournie par le compteur Linky,
+- la **couleur du lendemain**, fournie par RTE,
 - la **période tarifaire** courante (heures pleines / heures creuses), avec un planning de secours en cas d'indisponibilité de la donnée Linky,
-- l'**utilisation** de ces informations dans la routine de retour pour gating des prises.
+- l'**utilisation** de ces informations dans les routines de retour et du matin, pour choisir les prises à rallumer.
 
 ## Règles de fonctionnement
 
@@ -29,11 +30,17 @@ La maison indique en permanence si la valeur vient du compteur ou du planning de
 
 La couleur du jour Tempo (bleu, blanc, rouge) est fournie directement par le compteur Linky. Elle n'est pas calculée par la maison.
 
-### Gating des prises au retour
+### Couleur du lendemain
+
+<!-- source: automation:energie_change_tarif, automation:energie_solarflow_pilotage, script:heating_house_thermostat_home -->
+
+La couleur Tempo du **lendemain** est fournie par **RTE**, et non par le compteur Linky. C'est elle qui décide de la préparation d'un jour rouge pendant la nuit : [préchauffage et résistance d'appoint](chauffage.md), [recharge des batteries](suivi-energie.md), [chauffage d'appoint du bureau](../pieces/bureau.md#chauffage-dappoint-automatique).
+
+### Prises rallumées au retour et le matin
 
 <!-- source: script:routine_all_power_device_on -->
 
-Lors de la routine de retour, la maison réalimente les prises portant l'étiquette interne **« à allumer par défaut »**. Si la **journée Tempo en cours est rouge** **et** que la maison est en **heure pleine** au moment du retour :
+Lors de la routine de retour et de la [routine du matin](../routines/journee.md#déroulé-du-matin), la maison réalimente les prises portant l'étiquette interne **« à allumer par défaut »**. Si la **journée Tempo en cours est rouge** **et** que la maison est en **heure pleine** à ce moment :
 
 - la maison **n'allume pas** les prises portant en plus l'étiquette **« à couper en jour rouge »**,
 - toutes les autres prises « à allumer par défaut » sont rallumées normalement.
@@ -42,9 +49,10 @@ Dans tous les autres cas (jour bleu, jour blanc, ou jour rouge en heure creuse),
 
 ### Orchestration automatique aux transitions Tempo Rouge
 
-L'arrivée et la fin d'un **jour rouge Tempo** déclenchent une orchestration automatique de la maison (chauffage, eau chaude, batteries de stockage, prises non essentielles). Cette orchestration est décrite en détail dans la fonction [suivi de l'énergie](suivi-energie.md).
+L'arrivée et la fin d'un **jour rouge Tempo** déclenchent une orchestration automatique de la maison (chauffage, eau chaude, batterie de stockage du garage, prises non essentielles). Cette orchestration est décrite en détail dans la fonction [suivi de l'énergie](suivi-energie.md).
 
 ## Utilisée par
 
-- la routine de [départ](../routines/depart.md) — gating des prises lors du retour,
+- la routine de [départ](../routines/depart.md) — choix des prises rallumées au retour,
+- la routine de la [journée](../routines/journee.md) — même choix le matin,
 - la fonction [suivi de l'énergie](suivi-energie.md) — orchestration des équipements lors des transitions Tempo Rouge.

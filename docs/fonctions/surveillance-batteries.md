@@ -25,7 +25,9 @@ La liste des batteries à surveiller est constituée de :
 
 <!-- source: input_number:battery_alerte_level -->
 
-Un **seuil d'alerte** est paramétré en pourcentage (par défaut **20 %**, ajustable de 1 à 100 %). Les batteries dont le niveau passe sous ce seuil sont considérées comme **faibles**.
+Un **seuil d'alerte** est paramétré en pourcentage, ajustable de 1 à 100 %. Si ce réglage est illisible, la maison utilise **20 %**. Les batteries dont le niveau atteint ce seuil ou passe dessous sont considérées comme **faibles**.
+
+Le [compteur](#compteur-et-liste-des-batteries-faibles) compte aussi comme faible une batterie dont le niveau est **indisponible**.
 
 ### Compteur et liste des batteries faibles
 

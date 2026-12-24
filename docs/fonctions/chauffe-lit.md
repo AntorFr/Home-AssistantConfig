@@ -35,4 +35,5 @@ Chaque couverture chauffante s'éteint automatiquement après **2 heures conséc
 ## Utilisée par
 
 - la fonction [réveil](reveil.md) — utilise la couverture chauffante de Sébastien comme dispositif de réveil progressif en semaine,
-- la routine de [départ](../routines/depart.md) — coupe les couvertures chauffantes au passage en mode absence.
+- la routine de [départ](../routines/depart.md) — coupe les couvertures chauffantes au passage en mode absence,
+- la routine de la [journée](../routines/journee.md#déroulé-du-coucher) — coupe les deux couvertures chauffantes quand le mode nuit s'active.

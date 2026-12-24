@@ -104,8 +104,8 @@ Si l'occupant appuie sur l'action **« Ouvrir le portail »** dans la notificati
 
 Une commande dédiée — déclenchable manuellement ou par commande vocale — gère l'accueil d'un livreur quand les occupants ne peuvent pas répondre :
 
-1. la maison **affiche** sur l'écran de la sonnette le message **« Déposer sous le porche d'entré »**,
-2. **si le portail est fermé**, elle l'ouvre,
+1. **si le portail est fermé**, la maison l'ouvre,
+2. elle **affiche** sur l'écran de la sonnette le message **« Déposer sous le porche d'entré »**,
 3. elle prononce un message vocal sur la sonnette via la voix « MauriceNeural » :
 
    > « Bonjour, je suis Nestor, l'assistant de la maison. Mes occupants ne sont pas disponibles. Je vais vous ouvrir le portail (uniquement si le portail était fermé). Vous pouvez déposer les colis sous le porche devant la porte d'entrée. Merci. »

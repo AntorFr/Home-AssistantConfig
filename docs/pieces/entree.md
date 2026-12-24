@@ -47,5 +47,4 @@ Un **bouton** dédié dans l'entrée permet, par une **pression simple**, de **b
 
 - **Détection de présence rez-de-chaussée** : le mouvement dans l'entrée pèse modérément dans le capteur probabiliste de présence au rez-de-chaussée.
 - **Routine de [départ](../routines/depart.md)** : extinction de l'éclairage, **verrouillage** de la serrure connectée de l'entrée.
-- **Routine de retour** : **déverrouillage** de la serrure connectée.
 - **Portail** : le retour à la maison via une voiture détectée à l'entrée déclenche l'**ouverture automatique** du portail (voir [portail](../fonctions/portail.md)).

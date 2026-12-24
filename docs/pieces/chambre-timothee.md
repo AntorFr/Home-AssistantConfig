@@ -22,7 +22,7 @@ Un commutateur **« Couvre-feu Timothée »** peut être activé manuellement ou
 
 Tant que le couvre-feu est actif, le **lecteur multimédia de la chambre** est traité de la façon suivante :
 
-- toute lecture en cours est **arrêtée**,
+- toute lecture en cours est **arrêtée** ; si le morceau se termine dans **10 minutes ou moins**, la maison attend sa fin,
 - toute tentative de remise en lecture **redéclenche l'arrêt** automatique tant que le couvre-feu reste actif.
 
 Le couvre-feu est levé soit manuellement, soit par la routine de réveil des enfants, soit temporairement par la commande de [musique douce](../fonctions/musique.md#musique-douce-dans-une-chambre-denfant).
@@ -79,6 +79,8 @@ Le scan d'une étiquette **« mode fête »** dédiée déclenche une séquence 
 | Touche 2 | bascule la **lampe de lit** (déclenche aussi son éclairage automatique) |
 | Glissement à droite | bascule les **volets** |
 | Glissement à gauche | bascule les **volets** |
+| Multi-touch | éteint **toutes les lumières** de la chambre et **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ### Interrupteur tactile à l'entrée de la chambre
 
@@ -87,14 +89,16 @@ Le scan d'une étiquette **« mode fête »** dédiée déclenche une séquence 
 | Geste | Effet |
 |---|---|
 | Touche 1 | bascule le **plafonnier** |
-| Touche 2 | bascule la **lampe de lit** |
-| Touche 3 | bascule l'**horloge LED** en mode « Clock » |
+| Touche 2 | bascule l'**horloge LED** en mode « Clock » |
+| Touche 3 | bascule la **lampe de lit** |
 | Glissement à droite | bascule les **volets** |
 | Glissement à gauche | bascule les **volets** |
+| Multi-touch | éteint **toutes les lumières** de la chambre et **arrête la musique** |
+| Pression longue | lance la **musique d'ambiance** de la pièce, ou l'arrête si elle joue |
 
 ## Rôle dans les scénarios maison
 
-- **[Routine des enfants](../routines/enfants.md)** : la veilleuse (ourson) suit la phase de la journée (allumée à 100 % en début de soirée, 50 % au retour au calme, 10 % au coucher, 8 % en rouge fixe la nuit).
+- **[Routine des enfants](../routines/enfants.md)** : la veilleuse (ourson) suit la phase de la journée (allumée à 100 % en début de soirée, 50 % au retour au calme, 10 % au coucher, 8 % en rouge fixe à l'heure de nuit), puis s'éteint quand le mode nuit de la maison s'active.
 - **Routine de la [journée](../routines/journee.md)** : activation du couvre-feu, du mode nuit, désactivation au réveil. Fermeture automatique des volets en semaine d'école.
 - **Routine de [départ](../routines/depart.md)** : désactivation du couvre-feu et du mode nuit, fermeture des volets, extinction des éclairages.
 - **Annonces** : les annonces vocales destinées à Timothée sont diffusées sur l'enceinte de sa chambre, sous réserve qu'elle ne soit pas en mode silence (voir [notifications](../fonctions/notifications.md)).

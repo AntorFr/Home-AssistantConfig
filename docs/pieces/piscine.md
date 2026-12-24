@@ -33,15 +33,17 @@ Ces compteurs alimentent le calcul du besoin de filtration journalier.
 
 Deux compteurs supplémentaires totalisent les **durées de filtration et d'électrolyse sur les 24 dernières heures**.
 
-### Indicateur « piscine sécurisée »
+### Indicateur de porte non sécurisée
 
 <!-- source: template:binary_sensor:Piscine Sécurisée -->
 
-L'indicateur de sécurité de la piscine est **vrai** quand :
+La maison signale un **problème de sécurité** à la piscine quand les trois conditions suivantes sont réunies :
 
 - l'**alarme piscine** est activée,
-- la **porte de la piscine** n'est pas dans un état différent de « fermée »,
-- aucune **présence** n'est détectée à proximité immédiate.
+- la **porte de la piscine** est ouverte, ou son capteur est déconnecté,
+- **personne** n'est détecté dans la piscine.
+
+Ce signal déclenche l'alerte [porte de la piscine non sécurisée](#porte-de-la-piscine-non-sécurisée).
 
 ### Calcul du besoin de filtration
 
@@ -63,7 +65,7 @@ L'**heure de début en heures pleines** est calculée :
 
 <!-- source: automation:Swimingpool_auto_filtering_hchp -->
 
-Toutes les **30 minutes**, et à chaque changement de tarif, de température, de présence ou de température extérieure, la filtration est recalculée. Le mode dépend du contexte (la pompe est arrêtée si la piscine est en mode hivernage et que ce n'est pas l'heure planifiée — voir « Hivernage ») :
+Toutes les **30 minutes**, à chaque changement de tarif, de température de l'eau ou de température de l'air de la piscine, et au démarrage du système domotique, la filtration est recalculée. Le mode dépend du contexte (la pompe est arrêtée si la piscine est en mode hivernage et que ce n'est pas l'heure planifiée — voir « Hivernage ») :
 
 | Condition | Filtration | Électrolyse |
 |---|---|---|
@@ -77,7 +79,7 @@ Toutes les **30 minutes**, et à chaque changement de tarif, de température, de
 
 <!-- source: automation:Swimingpool_auto_filtering_winter -->
 
-Quand le **mode hivernage** est activé, la filtration et l'électrolyse suivent un **planning dédié** (créneaux horaires hebdomadaires) plutôt que le calcul de besoin journalier.
+Quand le **mode hivernage** est activé, la filtration et l'électrolyse suivent un **planning dédié** (créneaux horaires hebdomadaires) plutôt que le calcul de besoin journalier. Ce planning s'applique aussi les **jours rouges Tempo**.
 
 ### Chauffe-eau automatique
 
@@ -87,6 +89,8 @@ Le **chauffe-eau de la piscine** est piloté en fonction du tarif :
 
 - en **heures creuses**, à condition que la maison ne soit ni en mode absence ni en hivernage : **allumé**,
 - dans tous les autres cas : **éteint**.
+
+La couleur Tempo n'intervient pas : le chauffe-eau s'allume aussi pendant les heures creuses d'un jour rouge.
 
 ### Éclairage automatique sur présence
 
@@ -148,4 +152,4 @@ Tant que le signal est actif, une notification est envoyée à **tous les télé
 
 - **Détection de présence à l'extérieur** : le mouvement à la piscine est l'un des signaux pondérés du capteur probabiliste de présence à l'extérieur.
 - **[Système de sécurité](../fonctions/alarme-systeme-securite.md)** : la porte de la piscine déclenche son alerte spécifique, et l'extérieur est surveillé en mode armée nuit / armée absence.
-- **[Tarif Tempo](../fonctions/tarif-tempo.md)** : la filtration et le chauffe-eau sont éteints en jour Tempo rouge.
+- **[Tarif Tempo](../fonctions/tarif-tempo.md)** : hors hivernage, la filtration et l'électrolyse sont éteintes en jour rouge. Le chauffe-eau ne dépend que des heures creuses.

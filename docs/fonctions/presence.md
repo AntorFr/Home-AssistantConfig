@@ -104,7 +104,7 @@ Pondère les signaux suivants, avec un seuil de décision élevé :
 - **téléviseur du salon** allumé,
 - mouvement détecté dans les **toilettes du rez-de-chaussée** sur 5 min.
 
-Le mouvement dans le salon et dans la salle à manger pèsent le plus lourd ; le téléviseur allumé est un signal supplémentaire mais non discriminant à lui seul.
+Un seul signal suffit à conclure à une présence s'il vient, du plus fort au plus faible, du téléviseur, du salon, de la salle à manger ou des toilettes. Un mouvement dans l'entrée seule ou dans la cuisine seule ne suffit pas.
 
 #### Présence à l'étage
 
@@ -117,7 +117,7 @@ Pondère les signaux suivants :
 - mouvement détecté dans les **toilettes de l'étage** sur 5 min,
 - mouvement détecté dans le **bureau** sur 5 min.
 
-Le mouvement dans le bureau pèse plus que les autres.
+Chacun de ces signaux suffit seul à conclure à une présence. Le mouvement dans le bureau est celui qui pèse le moins ; les trois autres pèsent autant.
 
 #### Présence à l'extérieur
 
@@ -129,12 +129,13 @@ Pondère les signaux suivants, sur des fenêtres de 10 minutes :
 - mouvement à proximité du **garage** (deux capteurs),
 - mouvement sur le **patio**,
 - mouvement à la **piscine**,
-- mouvement détecté par la **caméra de l'entrée**,
+- mouvement dans la zone **« Jardin devant »** (caméra de l'entrée, portail et allée compris),
 - mouvement détecté par la **caméra du parking**,
-- mouvement sur la **terrasse**,
-- état de la **tondeuse robotisée** (à la station de charge ou non).
+- mouvement sur la **terrasse**.
 
-Le seuil de décision est très élevé : la présence extérieure n'est conclue que sur un faisceau de signaux convergents.
+L'état de la **tondeuse robotisée** (à la station de charge ou non) fait partie des signaux, mais son poids est neutre : il ne change pas le résultat.
+
+Le seuil de décision est très élevé. Un mouvement à la **piscine** suffit seul à l'atteindre. Un mouvement dans un **garage** l'atteint dès qu'un autre mouvement s'y ajoute. Deux des autres zones réunies (aire de jeux, patio, jardin devant, parking, terrasse) ne suffisent pas.
 
 ### Détection du sommeil
 
@@ -180,10 +181,20 @@ Tous les événements émis par les caméras Netatmo sont par ailleurs **comptab
 <!-- source: automation:IFTT_Invoxia_notification, package:packages/integrations/netatmo.yaml -->
 ### Sources de localisation supplémentaires
 
-La position d'un occupant peut aussi être mise à jour depuis l'extérieur :
+La position du **traceur Invoxia** est transmise à la maison par le **service IFTTT**, avec ses coordonnées GPS.
 
-- via le **service IFTTT** (utilisé pour le traceur Invoxia, qui transmet sa position GPS),
-- via les **caméras Netatmo de surveillance** (entrée, parking, salon, couloir) : chaque détection de personne, mouvement, véhicule, fumée ou silence (« hush ») produit un événement qui peut alimenter d'autres comportements.
+<!-- source: automation:IFTT_Binary_switch -->
+### Commandes à distance par IFTTT
+
+Le service IFTTT peut aussi **allumer** ou **éteindre** à distance n'importe quel appareil de la maison qu'il désigne.
+
+<!-- source: package:packages/integrations/netatmo.yaml -->
+### Mouvements vus par les caméras Netatmo
+
+Les caméras Netatmo ne donnent pas la position des occupants, sauf celle des enfants par reconnaissance de visage. Leurs détections alimentent des indicateurs de mouvement :
+
+- les caméras de l'**entrée** et du **parking** signalent un mouvement pendant **5 minutes** après chaque détection de personne, de véhicule ou de mouvement, et une personne pendant **3 minutes**,
+- les caméras du **salon** et du **couloir** signalent un mouvement pendant **5 minutes** après chaque détection de personne ou de mouvement.
 
 ## Utilisée par
 

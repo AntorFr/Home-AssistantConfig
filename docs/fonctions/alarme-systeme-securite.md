@@ -96,7 +96,7 @@ Quand au moins un de ces capteurs détecte de la fumée :
 
 <!-- source: alert:swiming_pool -->
 
-Une alerte est émise lorsque la **porte de la piscine** est ouverte sans personne à proximité, ou si elle est **déconnectée** :
+Quand l'**alarme piscine** est activée, une alerte est émise si la **porte de la piscine** est ouverte, ou son capteur **déconnecté**, sans que personne soit détecté dans la piscine :
 
 - le message indique précisément la situation (porte ouverte, ou capteur déconnecté),
 - l'image en direct de la **caméra de la piscine** est jointe,

@@ -26,7 +26,7 @@ Le mode absence ne s'active pas si :
 
 Le mode absence se désactive dans deux cas :
 
-- **automatiquement**, dès qu'un des occupants est de nouveau localisé à la maison,
+- **automatiquement**, dès qu'un des occupants est de nouveau localisé à la maison, ou que le **mode invité** est activé,
 - **manuellement**, via une action **« Retour Maison »** disponible sur les téléphones des occupants.
 
 La désactivation ne se produit que si le mode absence est actuellement actif.
@@ -55,7 +55,13 @@ La lecture est arrêtée sur les enceintes du salon, et sur celles présentes da
 
 La maison coupe les prises pilotées portant les étiquettes internes **« coupable la nuit »** et **« coupable en absence »**.
 
-Pour trois équipements à risque (imprimante 3D, machine à laver, sèche-linge), la maison **n'éteint pas brutalement** mais déclenche une procédure d'attente : la coupure se fait quand l'équipement n'a plus consommé d'énergie significative pendant la durée prévue.
+Pour trois équipements à risque (imprimante 3D, machine à laver, sèche-linge), la maison **n'éteint pas brutalement** mais déclenche une procédure d'attente : la coupure se fait quand la consommation est passée sous **75 W** pendant une durée propre à chaque équipement :
+
+| Équipement | Durée sous 75 W |
+|---|---|
+| Imprimante 3D | **10 minutes** |
+| Machine à laver | **15 minutes** |
+| Sèche-linge | **10 minutes** |
 
 ### Fermeture des volets
 
@@ -116,7 +122,7 @@ Cette action n'est pas dans la séquence de départ : elle se déclenche seuleme
 Le mode **absence longue** s'active dans deux cas :
 
 - **automatiquement**, si le mode absence reste actif **24 heures consécutives**,
-- **manuellement**, via le commutateur dédié.
+- **manuellement**, via le commutateur dédié. Si la maison n'était pas encore en mode absence, celui-ci est activé aussi, ce qui lance tout le [déroulé du départ](#déroulé-du-départ).
 
 À l'activation, la maison :
 
@@ -188,4 +194,5 @@ Si le soleil est sous l'horizon, **aucun volet n'est ouvert** au retour.
 - [Éclairage](../fonctions/eclairage.md) — extinction et réinitialisation des réglages.
 - [Notifications](../fonctions/notifications.md) — messages de départ, retour, absence longue, préparation.
 - [Tarif Tempo](../fonctions/tarif-tempo.md) — gating des prises au retour.
-- [Reprise après échec](../fonctions/reprise-apres-echec.md) — verrouillage et déverrouillage des serrures.
+- [Reprise après échec](../fonctions/reprise-apres-echec.md) — verrouillage des serrures.
+- [Système de sécurité](../fonctions/alarme-systeme-securite.md#armement-automatique) — armement de l'alarme au passage en mode absence.

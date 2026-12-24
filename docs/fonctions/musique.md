@@ -82,34 +82,34 @@ Pour le **bureau** :
 
 | Condition | Étiquettes appliquées |
 |---|---|
-| Jour ouvré **et** heure ≤ 19 h | ambiance = Concentration, contexte = Travail |
-| Heure ≤ 9 h | ambiance = Calme |
-| Heure ≤ 10 h | ambiance = chill |
-| Avant la fin de soirée | ambiance = Énergie |
-| Après la fin de soirée | ambiance = Calme |
+| Jour ouvré, **avant 20 h** | ambiance = Concentration, contexte = Travail |
+| Avant 10 h | ambiance = Calme |
+| De 10 h à 11 h | ambiance = chill |
+| De 11 h au début de soirée | ambiance = Énergie |
+| Après le début de soirée | ambiance = Calme |
 
 L'étiquette « not_genre = Récit » est toujours ajoutée pour le bureau (les contenus de type récit sont exclus).
 
-L'« heure de fin de soirée » est définie par un horaire dédié, distinct selon que **demain est un jour travaillé ou non**.
+Le « début de soirée » est l'heure de soirée de la [routine de la journée](../routines/journee.md#paramètres-horaires), distincte selon que **demain est un jour travaillé ou non**.
 
 #### Chambres des enfants
 
-| Pièce | Avant l'heure de coucher | Après l'heure de coucher |
+| Pièce | Avant l'heure de couvre-feu | Après l'heure de couvre-feu |
 |---|---|---|
 | Chambre de Timothée | propriétaire = Timothée, tranche d'âge = Enfants | propriétaire = Timothée, tranche d'âge = Enfants, ambiance = Sommeil |
 | Chambre d'Émilie | propriétaire = Émilie, tranche d'âge = Enfants | propriétaire = Émilie, tranche d'âge = Enfants, ambiance = Sommeil |
 
-L'**heure de coucher** est définie par un horaire dédié à chaque enfant, distinct selon que **demain est un jour travaillé ou non**.
+L'**heure de couvre-feu** est définie par un horaire dédié à chaque enfant (voir [couvre-feu individuel](../routines/journee.md#couvre-feu-individuel)), distinct selon que **demain est un jour travaillé ou non**.
 
 #### Toutes les autres pièces
 
 | Condition | Étiquettes appliquées |
 |---|---|
 | **Mode nuit maison** actif | ambiance = Sommeil |
-| Heure ≤ 9 h | ambiance = Calme |
-| Heure ≤ 10 h | ambiance = chill |
-| Avant la fin de soirée | ambiance = Énergie |
-| Après la fin de soirée | ambiance = Calme |
+| Avant 10 h | ambiance = Calme |
+| De 10 h à 11 h | ambiance = chill |
+| De 11 h au début de soirée | ambiance = Énergie |
+| Après le début de soirée | ambiance = Calme |
 
 L'étiquette « not_genre = Récit » est toujours ajoutée pour ces pièces.
 
@@ -143,7 +143,7 @@ Chaque pièce qui possède un **sélecteur de morceaux** (un sélecteur dont le 
 - la maison construit, pour la pièce, une **liste de 10 titres** correspondant à son ambiance par défaut courante, avec le mode de repli **forcé** (le sélecteur n'est jamais vide tant que la bibliothèque contient des titres),
 - le rafraîchissement est déclenché à chaque mise à jour des ambiances de pièces,
 - la sélection courante est ramenée à la valeur vide après rafraîchissement,
-- choisir un titre dans le sélecteur lance ce titre dans la pièce ; la sélection est ensuite ramenée à la valeur vide.
+- choisir un titre dans le sélecteur ne lance pas la lecture : le titre est retenu, puis joué au prochain lancement de musique dans la pièce, par exemple avec le bouton de lecture placé à côté du sélecteur. La sélection est ensuite ramenée à la valeur vide.
 
 ### Adaptation automatique du volume du salon
 
@@ -175,7 +175,7 @@ Outre la lecture, le système accepte les actions suivantes :
 | Pause | Met en pause les enceintes principales de la zone. |
 | Arrêter | Arrête les enceintes principales de la zone. |
 | Jouer ou arrêter | Joue si rien ne joue, arrête sinon. |
-| Jouer ou mettre en pause | Joue si rien ne joue, met en pause sinon. |
+| Jouer ou mettre en pause | Reprend la lecture si rien ne joue (sans choisir de titre), met en pause sinon. |
 
 ## Cas particuliers
 
@@ -217,9 +217,9 @@ Pour certaines étiquettes nommées explicitement (par exemple « Harry Potter �
 
 Les commandes vocales **« lance la musique »** et **« arrête la musique »** acceptent un nom de pièce :
 
-- si **aucune pièce** n'est précisée, la commande s'applique au **rez-de-chaussée**,
-- si la pièce précisée est **salon ou salle à manger**, la commande est étendue au **rez-de-chaussée**,
-- sinon, la commande s'applique à la pièce demandée.
+- si **aucune pièce** n'est précisée, la commande s'applique à la **pièce où se trouve l'appareil qui écoute**,
+- si la pièce ainsi retenue est le **salon ou la salle à manger**, la commande est étendue au **rez-de-chaussée**,
+- sinon, la commande s'applique à cette pièce.
 
 La maison répond en confirmant le titre lancé et la zone concernée. Les phrases reconnues sont récapitulées dans [commandes vocales](commandes-vocales.md#musique).
 
