@@ -75,6 +75,8 @@ Toutes les **30 minutes**, à chaque changement de tarif, de température de l'e
 | Heures pleines, **fenêtre de filtration ouverte** (besoin > 0 et heure ≥ heure de début calculée) | allumée | allumée si oxydoréduction sous milieu de plage |
 | Tous les autres cas | éteinte | éteinte |
 
+La filtration automatique peut être **désactivée**, par exemple quand le niveau d'eau est trop bas et que la pompe risque de tourner à vide. La maison ne pilote alors plus ni la filtration ni l'électrolyse, et l'écran d'accueil le signale (voir [filtration automatique désactivée](#filtration-automatique-désactivée)). Elle ne reprend que lorsqu'on la réactive.
+
 ### Filtration en hivernage
 
 <!-- source: automation:Swimingpool_auto_filtering_winter -->
@@ -118,9 +120,17 @@ Voir [système de sécurité](../fonctions/alarme-systeme-securite.md#surveillan
 
 ### Pas de filtration depuis 24 heures
 
-<!-- source: alert:pool_flitering_alert -->
+<!-- source: alert:pool_flitering_alert, template:binary_sensor:piscine_sans_filtration_24h, sensor:Durée filtration auto désactivée piscine 24h -->
 
 Si la durée de filtration cumulée sur 24 heures retombe à **zéro**, une alerte est envoyée toutes les **3 heures** (180 minutes), sur le canal de notification par défaut. Acquittement possible.
+
+Cette alerte est suspendue quand la filtration automatique est désactivée, et pendant les **24 heures** qui suivent sa réactivation.
+
+### Filtration automatique désactivée
+
+<!-- source: alert:pool_auto_filtering_disabled, template:binary_sensor:piscine_filtration_auto_desactivee -->
+
+Quand la filtration automatique normale ou celle d'hivernage est désactivée, l'écran d'accueil affiche **« Filtration piscine auto désactivée »**. Aucune notification n'est envoyée. Le signalement ne s'acquitte pas : il disparaît quand les deux sont réactivées.
 
 ### pH anormal
 

@@ -51,9 +51,15 @@ sensor:
         {{ today_at('22:00') - timedelta(days=1) }}
       {% endif %}
     end: "{{ now() }}"
-
-
-
+  # Temps passé filtration auto coupée : évite l'alerte « pas de filtration
+  # depuis 24h » pendant la coupure et les 24 h qui suivent la réactivation
+  - platform: history_stats
+    name: Durée filtration auto désactivée piscine 24h
+    entity_id: binary_sensor.piscine_filtration_auto_desactivee
+    state: "on"
+    type: time
+    duration: "24:00:00"
+    end: "{{ now() }}"
 
 template:
   # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
@@ -76,6 +82,22 @@ template:
           {{ is_state('input_boolean.alarme_piscine', 'on') and
              not is_state('binary_sensor.bludoor_porte_piscine_window','off') and
              not is_state('binary_sensor.indoor_pool_person_occupancy', 'on') }}
+      - device_class: problem
+        unique_id: piscine_filtration_auto_desactivee
+        default_entity_id: binary_sensor.piscine_filtration_auto_desactivee
+        name: Piscine filtration auto désactivée
+        state: >-
+          {{ is_state('automation.area_piscine_filtration_automatique_hp_hc', 'off') or
+             is_state('automation.area_piscine_filtration_automatique_hivernage', 'off') }}
+      - device_class: problem
+        unique_id: piscine_sans_filtration_24h
+        default_entity_id: binary_sensor.piscine_sans_filtration_24h
+        name: Piscine sans filtration depuis 24h
+        # Une coupure volontaire de la filtration auto n'est pas une panne
+        state: >-
+          {{ states('sensor.duree_filtration_piscine_24h') | float(1) == 0 and
+             is_state('binary_sensor.piscine_filtration_auto_desactivee', 'off') and
+             states('sensor.duree_filtration_auto_desactivee_piscine_24h') | float(0) == 0 }}
   - sensor:
       - unique_id: piscine_filtration_need
         name: "Piscine filtration need"
@@ -151,14 +173,27 @@ alert_plus:
     message: >
       "Alerte pas de filtration depuis 24h"
     done_message: >
-      "Filtration de nouveau actif"
-    entity_id: sensor.duree_filtration_piscine_24h
-    state: 0.0
+      {% if is_state('binary_sensor.piscine_filtration_auto_desactivee', 'on') %}
+      Filtration automatique désactivée, alerte suspendue
+      {% else %}
+      Filtration de nouveau active
+      {% endif %}
+    entity_id: binary_sensor.piscine_sans_filtration_24h
+    state: "on"
     repeat: 180
     can_acknowledge: true  # Optional, default is true
     skip_first: false  # Optional, false is the default
     notifiers:
       - notify
+
+  # Affichée sur la home uniquement : pas de notifiers, donc aucune notification
+  pool_auto_filtering_disabled:
+    name: "Filtration piscine auto désactivée"
+    icon: mdi:water-pump-off
+    entity_id: binary_sensor.piscine_filtration_auto_desactivee
+    state: "on"
+    repeat: 1440
+    can_acknowledge: false
 
   pool_ph_alert:
     name: "Alerte PH Piscine"
