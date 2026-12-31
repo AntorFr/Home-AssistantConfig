@@ -42,6 +42,20 @@ intents:
           domain: cover
           device_class: garage
         response: cover
+      # Sans numéro : le garage où se trouve l'assistant qui écoute.
+      - sentences:
+          - "(ferme|fermer) (le garage|la porte (du|de) garage)"
+        slots:
+          domain: cover
+          device_class: garage
+        requires_context:
+          area:
+            value:
+              - "Garage 1"
+              - "Garage 2"
+              - "Garage 3"
+            slot: true
+        response: cover
   HassTurnOn:
     data:
       - sentences:
@@ -49,6 +63,20 @@ intents:
         slots:
           domain: cover
           device_class: garage
+        response: cover
+      # Sans numéro : le garage où se trouve l'assistant qui écoute.
+      - sentences:
+          - "(ouvre|ouvrir) (le garage|la porte (du|de) garage)"
+        slots:
+          domain: cover
+          device_class: garage
+        requires_context:
+          area:
+            value:
+              - "Garage 1"
+              - "Garage 2"
+              - "Garage 3"
+            slot: true
         response: cover
 expansion_rules:
   porte_garage: "[la ]porte (du|de|de garage du)"

@@ -66,7 +66,7 @@ Un **bouton sans fil à 4 touches** est installé dans le garage 1. Chaque press
 
 <!-- source: intent:HassTurnOn, intent:HassTurnOff -->
 
-Chaque porte de garage **s'ouvre et se ferme à la voix**, depuis n'importe quel assistant vocal de la maison, en nommant le garage : « ferme le garage 2 », « ouvre la porte du garage 1 ». Contrairement au bouton du garage 1, la commande vocale agit **quel que soit l'état de l'alarme** (voir [commandes vocales](../fonctions/commandes-vocales.md#portes-de-garage)).
+Chaque porte de garage **s'ouvre et se ferme à la voix**, depuis n'importe quel assistant vocal de la maison, en nommant le garage : « ferme le garage 2 », « ouvre la porte du garage 1 ». Dit à un assistant vocal placé dans un garage, « ferme le garage » suffit : la commande vise la porte de **ce garage**. Contrairement au bouton du garage 1, la commande vocale agit **quel que soit l'état de l'alarme** (voir [commandes vocales](../fonctions/commandes-vocales.md#portes-de-garage)).
 
 ## Rôle dans les scénarios maison
 

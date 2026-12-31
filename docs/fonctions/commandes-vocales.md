@@ -72,6 +72,7 @@ Récapituler les **phrases en français** que la maison reconnaît et l'**effet*
 |---|---|---|
 | « ouvre le garage 2 », « ouvre la porte du garage 2 », « ouvre la porte de garage 2 » | **ouvre** la porte du garage indiqué (1, 2 ou 3) | [garage](../pieces/garage.md#commandes-vocales) |
 | « ferme le garage 2 », « ferme la porte du garage 2 », « ferme la porte de garage 2 » | **ferme** la porte du garage indiqué (1, 2 ou 3) | [garage](../pieces/garage.md#commandes-vocales) |
+| « ouvre / ferme le garage », « ouvre / ferme la porte du garage », sans numéro | agit sur la porte du **garage où se trouve l'assistant vocal** ; ailleurs dans la maison, il faut préciser le numéro | [garage](../pieces/garage.md#commandes-vocales) |
 
 ### Aspirateur
 
