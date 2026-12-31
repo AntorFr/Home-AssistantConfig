@@ -31,18 +31,20 @@ intents:
         expansion_rules:
           prepare: "(prépare|prepare|fait[s] chauffer)"
           voiture: "(voiture|tesla|electromobile)"
-  # « Ferme / ouvre (la porte du) garage 2 » vise la porte de la PIÈCE.
+  # « Ferme / ouvre (la porte du) garage 2 » vise la porte de garage de la PIÈCE.
   # HA n'a pas de règle « ferme + pièce » sans type d'appareil, et « porte »
   # y désigne une porte ordinaire, jamais une porte de garage.
+  # Aucun nom de pièce en dur : {area} est la liste des pièces de HA (noms et
+  # alias), et seule une pièce qui a une porte de garage donne un résultat.
   HassTurnOff:
     data:
       - sentences:
-          - "(ferme|fermer) [<porte_garage>] [le ]{garage_area:area}"
+          - "(ferme|fermer) [<porte_de>][<article>]{area}"
         slots:
           domain: cover
           device_class: garage
         response: cover
-      # Sans numéro : le garage où se trouve l'assistant qui écoute.
+      # Sans pièce nommée : celle où se trouve l'assistant qui écoute.
       - sentences:
           - "(ferme|fermer) (le garage|la porte [(du|de) garage])"
         slots:
@@ -50,21 +52,17 @@ intents:
           device_class: garage
         requires_context:
           area:
-            value:
-              - "Garage 1"
-              - "Garage 2"
-              - "Garage 3"
             slot: true
         response: cover
   HassTurnOn:
     data:
       - sentences:
-          - "(ouvre|ouvrir) [<porte_garage>] [le ]{garage_area:area}"
+          - "(ouvre|ouvrir) [<porte_de>][<article>]{area}"
         slots:
           domain: cover
           device_class: garage
         response: cover
-      # Sans numéro : le garage où se trouve l'assistant qui écoute.
+      # Sans pièce nommée : celle où se trouve l'assistant qui écoute.
       - sentences:
           - "(ouvre|ouvrir) (le garage|la porte [(du|de) garage])"
         slots:
@@ -72,21 +70,8 @@ intents:
           device_class: garage
         requires_context:
           area:
-            value:
-              - "Garage 1"
-              - "Garage 2"
-              - "Garage 3"
             slot: true
         response: cover
 expansion_rules:
-  porte_garage: "[la ]porte (du|de|de garage du)"
-lists:
-  # « out » = nom de la pièce dans Home Assistant.
-  garage_area:
-    values:
-      - in: "garage (1|un)"
-        out: "Garage 1"
-      - in: "garage (2|deux)"
-        out: "Garage 2"
-      - in: "garage (3|trois)"
-        out: "Garage 3"
+  porte_de: "[la ]porte [de garage ](du |de |des )"
+  article: "(le |la |les |l')"
