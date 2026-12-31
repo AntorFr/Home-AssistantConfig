@@ -31,3 +31,34 @@ intents:
         expansion_rules:
           prepare: "(prépare|prepare|fait[s] chauffer)"
           voiture: "(voiture|tesla|electromobile)"
+  # « Ferme / ouvre (la porte du) garage 2 » vise la porte de la PIÈCE.
+  # HA n'a pas de règle « ferme + pièce » sans type d'appareil, et « porte »
+  # y désigne une porte ordinaire, jamais une porte de garage.
+  HassTurnOff:
+    data:
+      - sentences:
+          - "(ferme|fermer) [<porte_garage>] [le ]{garage_area:area}"
+        slots:
+          domain: cover
+          device_class: garage
+        response: cover
+  HassTurnOn:
+    data:
+      - sentences:
+          - "(ouvre|ouvrir) [<porte_garage>] [le ]{garage_area:area}"
+        slots:
+          domain: cover
+          device_class: garage
+        response: cover
+expansion_rules:
+  porte_garage: "[la ]porte (du|de|de garage du)"
+lists:
+  # « out » = nom de la pièce dans Home Assistant.
+  garage_area:
+    values:
+      - in: "garage (1|un)"
+        out: "Garage 1"
+      - in: "garage (2|deux)"
+        out: "Garage 2"
+      - in: "garage (3|trois)"
+        out: "Garage 3"

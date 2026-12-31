@@ -64,6 +64,15 @@ Récapituler les **phrases en français** que la maison reconnaît et l'**effet*
 |---|---|---|
 | « réponds au livreur », « ouvre le portail au livreur » | déclenche la séquence de **livraison de colis** (ouverture du portail si fermé, message vocal au livreur, attente de fermeture) | [portail](portail.md#livraison-de-colis) |
 
+### Portes de garage
+
+<!-- source: intent:HassTurnOn, intent:HassTurnOff -->
+
+| Phrases reconnues | Effet | Voir |
+|---|---|---|
+| « ouvre le garage 2 », « ouvre la porte du garage 2 », « ouvre la porte de garage 2 » | **ouvre** la porte du garage indiqué (1, 2 ou 3) | [garage](../pieces/garage.md#commandes-vocales) |
+| « ferme le garage 2 », « ferme la porte du garage 2 », « ferme la porte de garage 2 » | **ferme** la porte du garage indiqué (1, 2 ou 3) | [garage](../pieces/garage.md#commandes-vocales) |
+
 ### Aspirateur
 
 <!-- source: intent:HassVacuumStart, intent:HassVacuumReturnToBase, intent:HassVacuumCleanArea -->

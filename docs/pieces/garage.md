@@ -1,4 +1,4 @@
-<!-- source: package:packages/areas/garage.yaml -->
+<!-- source: package:packages/areas/garage.yaml, package:custom_sentences/fr/functions.yaml -->
 
 # Garage
 
@@ -61,6 +61,12 @@ Un **bouton sans fil à 4 touches** est installé dans le garage 1. Chaque press
 | 2 | bascule l'état de la **porte de garage 1** |
 | 3 | bascule l'état de la **porte de garage 2** |
 | 4 | bascule l'état de la **porte de garage 3** |
+
+### Commandes vocales
+
+<!-- source: intent:HassTurnOn, intent:HassTurnOff -->
+
+Chaque porte de garage **s'ouvre et se ferme à la voix**, depuis n'importe quel assistant vocal de la maison, en nommant le garage : « ferme le garage 2 », « ouvre la porte du garage 1 ». Contrairement au bouton du garage 1, la commande vocale agit **quel que soit l'état de l'alarme** (voir [commandes vocales](../fonctions/commandes-vocales.md#portes-de-garage)).
 
 ## Rôle dans les scénarios maison
 
