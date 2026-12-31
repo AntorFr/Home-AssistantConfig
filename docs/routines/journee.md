@@ -159,7 +159,7 @@ Quand le mode nuit s'active, la maison :
 - passe en phase **« Nuit »**,
 - envoie un message **« Bonne nuit »** sur le téléphone de Sébastien,
 - exécute en parallèle :
-    - extinction des éclairages : les mêmes pièces qu'au [départ](depart.md#extinction-des-éclairages), sauf les éclairages extérieurs ; la chambre d'amis n'est éteinte que si le mode invité est inactif, et le sapin est éteint aussi quand l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
+    - extinction des éclairages : les mêmes pièces qu'au [départ](depart.md#extinction-des-éclairages), jardin compris ; la chambre d'amis n'est éteinte que si le mode invité est inactif, et le sapin est éteint aussi quand l'[ambiance de la maison](../pieces/maison.md#ambiance-de-la-maison) est sur Noël ou Réveillon,
     - arrêt de la lecture sur l'ensemble des enceintes,
     - extinction des appareils (prises, lumières…) portant l'étiquette « à couper la nuit » (avec attente fin d'impression 3D si nécessaire),
     - extinction des **deux couvertures chauffantes**,

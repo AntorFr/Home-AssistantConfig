@@ -31,16 +31,12 @@ script:
         - salle_de_douche
         - chambre_d_amis
         - buanderie
+        # Whole garden area. For the Netatmo camera floodlights, light.turn_off means
+        # "back to auto mode": it also releases a lamp that was forced on.
+        - jardin
         entity_id:
-        #jardin 
-        - light.garden_light_back_lumi_re_arri_re_jardin
-        - light.garden_light_front_lumi_re_devant_jardin
-        - light.garden_parking_light
-        - light.jardin
-
         #salon
         - light.salon
-        - light.plafonnier_entree
         - light.led_bibliotheque
 ################################################################################
   routine_night_all_light_turn_off:
@@ -71,10 +67,11 @@ script:
         - mezzanine
         - salle_de_douche
         - buanderie
+        # Whole garden area, same as on departure (camera floodlights go back to auto mode).
+        - jardin
         entity_id:
         - light.salon
         - light.led_bibliotheque
-        - light.plafonnier_entree
 
     - if:
         - alias: "Gest mode off" 

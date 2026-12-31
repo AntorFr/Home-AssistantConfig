@@ -78,6 +78,14 @@ La lumière **arrière du jardin** s'allume sur détection sur la **terrasse**, 
 | Allumage limité à la nuit | **oui** |
 | Commutateur de neutralisation | **« Lumière mode manuel (jardin) »** |
 
+### Lampes des caméras
+
+<!-- source: script:routine_night_all_light_turn_off, script:routine_all_light_turn_off -->
+
+Les caméras Netatmo de l'**entrée** et du **parking** ont chacune une lampe intégrée. En **mode automatique**, la caméra gère elle-même sa lampe. Une lampe allumée depuis la maison reste **forcée en marche** ; l'éteindre depuis la maison la remet en **mode automatique**.
+
+Au [coucher](../routines/journee.md#déroulé-du-coucher) et au [départ](../routines/depart.md#extinction-des-éclairages), la maison remet ces deux lampes en mode automatique.
+
 ### Guirlandes de Noël
 
 <!-- source: automation:jardin_xmas-light_auto -->
@@ -98,5 +106,6 @@ Quand l'[ambiance de la maison](maison.md#ambiance-de-la-maison) est sur **Noël
 ## Rôle dans les scénarios maison
 
 - **Détection de présence à l'extérieur** : les compteurs de mouvement du jardin alimentent le capteur probabiliste de présence à l'[extérieur](../fonctions/presence.md).
-- **Routine de [départ](../routines/depart.md)** : extinction des éclairages du jardin (façade, parking, arrière), désactivation du commutateur de neutralisation propre au jardin.
+- **Routine de [départ](../routines/depart.md)** : extinction de tous les éclairages du jardin, désactivation du commutateur de neutralisation propre au jardin.
+- **[Coucher](../routines/journee.md#déroulé-du-coucher)** : extinction de tous les éclairages du jardin. L'éclairage automatique sur détection reste actif la nuit.
 - **Volets liés au soleil** : la température mesurée par le **capteur de mouvement du patio** détermine si les volets se ferment au coucher du soleil (voir [routine de la journée](../routines/journee.md#volets-liés-au-soleil)).
