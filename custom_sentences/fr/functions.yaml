@@ -44,7 +44,7 @@ intents:
         response: cover
       # Sans numéro : le garage où se trouve l'assistant qui écoute.
       - sentences:
-          - "(ferme|fermer) (le garage|la porte (du|de) garage)"
+          - "(ferme|fermer) (le garage|la porte [(du|de) garage])"
         slots:
           domain: cover
           device_class: garage
@@ -66,7 +66,7 @@ intents:
         response: cover
       # Sans numéro : le garage où se trouve l'assistant qui écoute.
       - sentences:
-          - "(ouvre|ouvrir) (le garage|la porte (du|de) garage)"
+          - "(ouvre|ouvrir) (le garage|la porte [(du|de) garage])"
         slots:
           domain: cover
           device_class: garage
