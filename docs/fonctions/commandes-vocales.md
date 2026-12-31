@@ -64,6 +64,17 @@ Récapituler les **phrases en français** que la maison reconnaît et l'**effet*
 |---|---|---|
 | « réponds au livreur », « ouvre le portail au livreur » | déclenche la séquence de **livraison de colis** (ouverture du portail si fermé, message vocal au livreur, attente de fermeture) | [portail](portail.md#livraison-de-colis) |
 
+### Ouvrants d'une pièce
+
+<!-- source: intent:HassTurnOn, intent:HassTurnOff -->
+
+| Phrases reconnues | Effet | Voir |
+|---|---|---|
+| « ouvre / ferme \<la pièce> » (« ferme le salon », « ouvre la cuisine ») | ouvre ou ferme **tous les ouvrants motorisés** de la pièce : volets, stores, porte de garage | — |
+| « ouvre / ferme le jardin » | ouvre ou ferme le **portail** | [portail](portail.md) |
+
+Les **serrures** ne sont pas concernées : « ferme l'entrée » ne verrouille pas la porte d'entrée.
+
 ### Portes de garage
 
 <!-- source: intent:HassTurnOn, intent:HassTurnOff -->

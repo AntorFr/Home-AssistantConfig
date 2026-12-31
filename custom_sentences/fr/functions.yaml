@@ -31,15 +31,20 @@ intents:
         expansion_rules:
           prepare: "(prépare|prepare|fait[s] chauffer)"
           voiture: "(voiture|tesla|electromobile)"
-  # « Ferme / ouvre (la porte du) garage 2 » vise la porte de garage de la PIÈCE.
+  # « Ferme / ouvre <pièce> » agit sur TOUS les ouvrants de la pièce (volets,
+  # porte de garage, portail) ; « la porte de <pièce> », sur sa porte de garage.
   # HA n'a pas de règle « ferme + pièce » sans type d'appareil, et « porte »
   # y désigne une porte ordinaire, jamais une porte de garage.
-  # Aucun nom de pièce en dur : {area} est la liste des pièces de HA (noms et
-  # alias), et seule une pièce qui a une porte de garage donne un résultat.
+  # Aucun nom de pièce en dur : {area} est la liste des pièces de HA (noms et alias).
   HassTurnOff:
     data:
       - sentences:
-          - "(ferme|fermer) [<porte_de>][<article>]{area}"
+          - "(ferme|fermer) [<article>]{area}"
+        slots:
+          domain: cover
+        response: cover
+      - sentences:
+          - "(ferme|fermer) <porte_de>[<article>]{area}"
         slots:
           domain: cover
           device_class: garage
@@ -57,7 +62,12 @@ intents:
   HassTurnOn:
     data:
       - sentences:
-          - "(ouvre|ouvrir) [<porte_de>][<article>]{area}"
+          - "(ouvre|ouvrir) [<article>]{area}"
+        slots:
+          domain: cover
+        response: cover
+      - sentences:
+          - "(ouvre|ouvrir) <porte_de>[<article>]{area}"
         slots:
           domain: cover
           device_class: garage
