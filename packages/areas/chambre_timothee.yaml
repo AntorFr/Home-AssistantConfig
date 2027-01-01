@@ -98,8 +98,8 @@ automation:
       toggle_trigger:
         trigger: state
         entity_id: 
-          - event.bouton_lumiere_timothee
-          - event.bouton_lumiere_lit_timothee
+          - event.chambre_timothee_bouton_lumiere
+          - event.chambre_timothee_bouton_lumiere_lit
         attribute: event_type
         to: "button_left_press"
         id: toggle
@@ -121,8 +121,8 @@ automation:
       toggle_trigger:
         trigger: state
         entity_id: 
-          - event.bouton_lumiere_timothee
-          - event.bouton_lumiere_lit_timothee
+          - event.chambre_timothee_bouton_lumiere
+          - event.chambre_timothee_bouton_lumiere_lit
         attribute: event_type
         to: "button_right_press"
         id: toggle
@@ -133,7 +133,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_lumiere_lit_timothee
+      action_event: event.chambre_timothee_bouton_lumiere_lit
 
 
 ################################################################################
@@ -143,7 +143,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_lumiere_timothee
+      action_event: event.chambre_timothee_bouton_lumiere
 
       touchfield_2_action:
         - action: light.toggle
