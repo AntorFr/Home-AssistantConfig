@@ -260,7 +260,7 @@ script:
         energy_monitor: sensor.office_entry_power_strip_watt
         devices:
           - switch.office_entry_power_strip_switch_1
-          - switch.office_entry_power_strip_switch_3
+          - switch.bureau_multiprise_entree_switch_3
         duration:
           minutes: 10
         threshold: 75

@@ -59,7 +59,7 @@ automation:
         minutes: 10
       no_motion_warning: 30
       only_during_night: false
-      light_sensor: sensor.capteur_presence_bureau_light_sensor
+      light_sensor: sensor.bureau_capteur_presence_light_sensor
       lux_cutoff: 80
       lux_sun_cutoff: 250
       only_turn_off: false
@@ -71,7 +71,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_couloir_bureau
+      action_event: event.bureau_bouton_couloir
 
       touchfield_2_action:
         - action: light.toggle
@@ -112,10 +112,10 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input: 
-      long_press: binary_sensor.bouton_lumiere_bureau_long_press
-      multi_touch: binary_sensor.bouton_lumiere_bureau_multi_touch
-      swipe_left: binary_sensor.bouton_lumiere_bureau_swipe_left
-      swipe_right: binary_sensor.bouton_lumiere_bureau_swipe_right
+      long_press: binary_sensor.bureau_bouton_lumiere_long_press
+      multi_touch: binary_sensor.bureau_bouton_lumiere_multi_touch
+      swipe_left: binary_sensor.bureau_bouton_lumiere_swipe_left
+      swipe_right: binary_sensor.bureau_bouton_lumiere_swipe_right
 
       multi_touch_action:
         - parallel: 
@@ -147,13 +147,13 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      touchfield_1: binary_sensor.bouton_applique_bureau_bouton_gauche
-      touchfield_2: binary_sensor.bouton_applique_bureau_bouton_centre
-      touchfield_3: binary_sensor.bouton_applique_bureau_bouton_droite
-      long_press: binary_sensor.bouton_applique_bureau_long_press
-      multi_touch: binary_sensor.bouton_applique_bureau_multi_touch
-      swipe_left: binary_sensor.bouton_applique_bureau_swipe_left
-      swipe_right: binary_sensor.bouton_applique_bureau_swipe_right
+      touchfield_1: binary_sensor.bureau_bouton_applique_bouton_gauche
+      touchfield_2: binary_sensor.bureau_bouton_applique_bouton_centre
+      touchfield_3: binary_sensor.bureau_bouton_applique_bouton_droite
+      long_press: binary_sensor.bureau_bouton_applique_long_press
+      multi_touch: binary_sensor.bureau_bouton_applique_multi_touch
+      swipe_left: binary_sensor.bureau_bouton_applique_swipe_left
+      swipe_right: binary_sensor.bureau_bouton_applique_swipe_right
 
       touchfield_1_action:
         - action: light.toggle
@@ -387,7 +387,7 @@ automation:
                 entity_id:
                   - switch.office_solder_iron_switch_fer_souder
                   - switch.office_solder_fume_filtre_fum_e_soudure
-                  - switch.prise_sonic_saber
+                  - switch.bureau_prise_sonic_saber
                   - switch.hotglue_gun_plug_pistolet_colle
         - conditions:
             - condition: trigger
@@ -569,14 +569,14 @@ automation:
       turn_on_trigger:
         trigger: state
         entity_id:
-          - binary_sensor.capteur_bureau_pc_connected
+          - binary_sensor.bureau_capteur_pc_connected
         from: ["off"]
         to: ["on"]
         id: turn_on
       turn_off_trigger:
         trigger: state
         entity_id:
-          - binary_sensor.capteur_bureau_pc_connected
+          - binary_sensor.bureau_capteur_pc_connected
         from: ["on"]
         to: ["off"]
         id: turn_off
