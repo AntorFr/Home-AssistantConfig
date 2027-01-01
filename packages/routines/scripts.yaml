@@ -111,7 +111,7 @@ script:
           target:
             entity_id:
               - light.sapin
-              - light.guirlande_salle_a_manger
+              - light.salle_a_manger_guirlande_salle_a_manger
 ################################################################################
   routine_all_light_mode_night_on:
     alias: Routine - Lumières mode nuit

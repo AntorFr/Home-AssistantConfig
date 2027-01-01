@@ -95,7 +95,7 @@ automation:
         minutes: 20
       no_motion_warning: 30
       only_during_night: false
-      light_sensor: sensor.presence_sensor_dining_light_sensor
+      light_sensor: sensor.salle_a_manger_capteur_presence_light_sensor
       lux_cutoff: 30
       lux_sun_cutoff: 100
       adaptive_lighting: switch.adaptive_lighting_salle_a_manger
