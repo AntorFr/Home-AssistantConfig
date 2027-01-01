@@ -322,6 +322,56 @@ automation:
   mode: single
 
 ################################################################################
+# TEMPORAIRE (ajouté le 01/01/2027) : surveillance pour contrôler la règle « eau
+# chaude avant un jour rouge » sur la vraie pompe à chaleur, car elle n'a été
+# essayée qu'en simulation. À retirer d'un bloc (et sa section dans
+# docs/fonctions/chauffage.md) quand quelques veilles de jour rouge se seront bien
+# passées : forçage arrêté au bout d'1 heure au plus, maison préchauffée à 6 h.
+# 75 minutes : 1 heure de chauffe, plus les réessais d'arrêt.
+- id: heating_hot_water_force_watchdog
+  alias: Heating - Eau chaude - surveillance du forçage (TEMPORAIRE)
+  description: >
+    TEMPORAIRE, pour contrôle de la règle « eau chaude avant un jour rouge » ;
+    à retirer une fois la règle validée. Arrête le forçage de l'eau chaude quand
+    il dure depuis plus de 75 minutes sans qu'un script s'en occupe, et prévient
+    si la pompe à chaleur n'obéit pas.
+  trigger:
+    - trigger: time_pattern
+      minutes: "/5"
+  condition:
+    - condition: state
+      entity_id: binary_sensor.garage_1_pompe_a_chaleur_garage_forcage_ecs_actif
+      state: "on"
+      for:
+        minutes: 75
+    - condition: state
+      entity_id: script.heating_hot_water_before_red
+      state: "off"
+    - condition: state
+      entity_id: script.heating_hot_water_forced
+      state: "off"
+    - condition: state
+      entity_id: script.heating_hot_water_release
+      state: "off"
+  action:
+    # Appel direct : attend la fin des réessais
+    - action: script.heating_hot_water_release
+    - condition: state
+      entity_id: binary_sensor.garage_1_pompe_a_chaleur_garage_forcage_ecs_actif
+      state: "on"
+    - action: notify.mobile_seb
+      data:
+        title: Chauffage bloqué
+        message: >-
+          La pompe à chaleur refuse d'arrêter l'eau chaude forcée : la maison n'est
+          pas chauffée. Nouvel essai automatique toutes les 5 minutes.
+        data:
+          # Même étiquette : le message se remplace au lieu de s'empiler
+          tag: hot_water_force_stuck
+  mode: single
+  max_exceeded: silent
+
+################################################################################
 # Garde-fou de la résistance d'appoint : 6 kW de plus que la pompe, avec un
 # abonnement de 12 kVA. Bloquée dès que la maison dépasse 11 kVA, ou que le
 # compteur ne répond plus ; réautorisée pendant le préchauffage d'un jour rouge

@@ -126,11 +126,18 @@ Une commande déclenchable à la demande exécute la séquence suivante sur la p
 
 ## Cas particuliers
 
-### Quand l'eau chaude reste forcée après une coupure
+### Quand l'eau chaude reste forcée trop longtemps
 
-<!-- source: automation:heating_hot_water_force_orphan, script:heating_hot_water_release -->
+<!-- source: automation:heating_hot_water_force_orphan, automation:heating_hot_water_force_watchdog, script:heating_hot_water_release -->
 
-Si la pompe à chaleur redevient joignable avec la production d'eau chaude encore forcée, et qu'aucune chauffe forcée n'est en cours, la maison **arrête** le forçage. En heures creuses, elle ramène aussi la consigne à **55 °C**.
+Tant que l'eau chaude est forcée, la maison n'est pas chauffée. Quand aucune chauffe forcée lancée par la maison n'est en cours, le forçage est **arrêté** automatiquement :
+
+- s'il dure depuis plus de **75 minutes** (vérifié toutes les **5 minutes**),
+- dès que la pompe à chaleur redevient joignable avec le forçage encore actif.
+
+En heures creuses, la consigne d'eau chaude est aussi ramenée à **55 °C**.
+
+Si la pompe à chaleur n'obéit pas après **10 tentatives**, une notification **« Chauffage bloqué »** est envoyée sur le téléphone de Sébastien, et la maison continue d'essayer.
 
 ### Quand une sonde de référence se tait
 
