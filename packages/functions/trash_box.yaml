@@ -6,12 +6,12 @@ template:
       icon:  mdi:trash-can
       state: >-
          {% from 'trash_functions.jinja' import trash_status %}
-         {{trash_status('binary_sensor.garage_ble_relay_poubelle_emballages',
+         {{trash_status('binary_sensor.jardin_poubelle_emballages',
                         'calendar.poubelle', '🟡')}}
       attributes:
         message: >-
          {% from 'trash_functions.jinja' import trash_message %}
-         {{trash_message('binary_sensor.garage_ble_relay_poubelle_emballages',
+         {{trash_message('binary_sensor.jardin_poubelle_emballages',
                         'calendar.poubelle', '🟡','emballages')}}
   - binary_sensor:
     - unique_id: poubelle_menageres
@@ -20,10 +20,10 @@ template:
       icon:  mdi:trash-can
       state: >-
          {% from 'trash_functions.jinja' import trash_status %}
-         {{- trash_status('binary_sensor.garage_ble_relay_poubelle_m_nag_res',
+         {{- trash_status('binary_sensor.jardin_poubelle_menageres',
                         'calendar.poubelle', '🟢')}}
       attributes:
         message: >-
          {% from 'trash_functions.jinja' import trash_message %}
-         {{- trash_message('binary_sensor.garage_ble_relay_poubelle_m_nag_res',
+         {{- trash_message('binary_sensor.jardin_poubelle_menageres',
                         'calendar.poubelle', '🟢','ménagères')}}

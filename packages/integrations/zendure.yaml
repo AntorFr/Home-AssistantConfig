@@ -20,14 +20,14 @@ automation:
   actions:
     - if:
         - condition: state
-          entity_id: switch.power_plug_ups_garage_prise_onduleur_garage
+          entity_id: switch.garage_1_prise_onduleur
           state: "off"
       then:
         - action: switch.turn_on
           metadata: {}
           data: {}
           target:
-            entity_id: switch.power_plug_ups_garage_prise_onduleur_garage
+            entity_id: switch.garage_1_prise_onduleur
       else:
         - action: notify.all_mobile
           metadata: {}

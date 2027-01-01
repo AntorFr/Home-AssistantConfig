@@ -79,7 +79,7 @@ automation:
     input:
       light_target:
         entity_id: 
-          - light.plafonnier_garage_1
+          - light.garage_1_plafonnier_plafonnier
       no_motion_wait: 
         minutes: 10
       only_during_night: false
@@ -95,7 +95,7 @@ automation:
         trigger: template
         id: turn_off
         value_template: >
-          {{ is_state('light.plafonnier_garage_1', 'on')
+          {{ is_state('light.garage_1_plafonnier_plafonnier', 'on')
              and is_state('input_boolean.auto_light_kill_switch_garage2', 'off') }}
         for:
           minutes: 10
