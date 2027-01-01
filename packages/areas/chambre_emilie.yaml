@@ -80,7 +80,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_lumiere_emilie
+      action_event: event.chambre_emilie_bouton_lumiere
 
       touchfield_1_action:
         - action: light.toggle
@@ -122,7 +122,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_bureau_emilie
+      action_event: event.chambre_emilie_bouton_bureau
       touchfield_1_action:
         - action: switch.toggle
           target:
@@ -178,8 +178,8 @@ automation:
       toggle_trigger:
         trigger: state
         entity_id: 
-          - event.bouton_lumiere_emilie
-          - event.bouton_bureau_emilie
+          - event.chambre_emilie_bouton_lumiere
+          - event.chambre_emilie_bouton_bureau
         attribute: event_type
         to: "button_right_press"
         id: toggle
