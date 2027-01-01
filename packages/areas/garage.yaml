@@ -30,7 +30,7 @@ binary_sensor:
     unique_id: garage2_motion_sensors
     all: false
     entities:
-      - binary_sensor.garage2_presence_sensor_occupancy
+      - binary_sensor.garage_2_capteur_occupancy
 
   - platform: group 
     name: "Capteurs presence garage 2"
@@ -108,14 +108,14 @@ automation:
     input:
       light_target:
         entity_id: 
-          - light.garage2_ceilling_light
+          - light.garage_2_plafonnier
           - light.plafonnier_garage_3
       motion_sensor: binary_sensor.capteurs_mouvement_garages_2_3
       no_motion_wait: 
         minutes: 5
       no_motion_warning: 0
       only_during_night: false
-      light_sensor: sensor.garage2_presence_sensor_light_sensor
+      light_sensor: sensor.garage_2_capteur_light_sensor
       lux_cutoff: 30
       lux_sun_cutoff: 100
       kill_switch: input_boolean.auto_light_kill_switch_garage2
@@ -124,7 +124,7 @@ automation:
         id: turn_on
         value_template: >
           {{ is_state('cover.garage_2_garage_2_porte', 'opening')
-            and (states('sensor.garage2_presence_sensor_light_sensor') | int(999)) < 30 }}
+            and (states('sensor.garage_2_capteur_light_sensor') | int(999)) < 30 }}
 ################################################################################
 - id: garage1_bouton_portails
   alias: Area - Garage 1 - Bonton portails
