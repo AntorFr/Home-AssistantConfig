@@ -351,7 +351,7 @@ automation:
       id: away
     - platform: numeric_state
       entity_id:
-        - sensor.office_solder_iron_switch_power
+        - sensor.bureau_fer_a_souder_power
       above: 100
       for:
         hours: 0
@@ -360,7 +360,7 @@ automation:
       id: iron_in_use
     - platform: numeric_state
       entity_id:
-        - sensor.office_solder_iron_switch_power
+        - sensor.bureau_fer_a_souder_power
       for:
         hours: 0
         minutes: 0

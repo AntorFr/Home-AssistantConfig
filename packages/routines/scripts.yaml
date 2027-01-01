@@ -257,7 +257,7 @@ script:
     use_blueprint:
       path: antorfr/wait_end_power.yaml
       input:
-        energy_monitor: sensor.office_entry_power_strip_watt
+        energy_monitor: sensor.bureau_multiprise_entree_watt
         devices:
           - switch.office_entry_power_strip_switch_1
           - switch.bureau_multiprise_entree_switch_3
@@ -270,7 +270,7 @@ script:
     use_blueprint:
       path: antorfr/wait_end_power.yaml
       input:
-        energy_monitor: sensor.washing_machine_plug_power
+        energy_monitor: sensor.buanderie_prise_machine_a_laver_power
         devices: switch.buanderie_prise_machine_a_laver
         duration:
           minutes: 15
@@ -281,7 +281,7 @@ script:
     use_blueprint:
       path: antorfr/wait_end_power.yaml
       input:
-        energy_monitor: sensor.dryer_plug_power
+        energy_monitor: sensor.buanderie_prise_seche_linge_power
         devices: switch.buanderie_prise_seche_linge
         duration:
           minutes: 10
