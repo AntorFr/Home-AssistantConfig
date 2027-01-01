@@ -29,8 +29,8 @@ automation:
       light_target:
         entity_id: light.salle_de_bain_lumieres
       adaptive_lighting: switch.adaptive_lighting_default   
-      motion_sensor: binary_sensor.bathroom_presence_sensor_occupancy
-      light_sensor: sensor.bathroom_presence_sensor_light_sensor
+      motion_sensor: binary_sensor.salle_de_bain_capteur_presence_occupancy
+      light_sensor: sensor.salle_de_bain_capteur_presence_light_sensor
       kill_switch: input_boolean.auto_light_kill_switch_salle_de_bain
       lux_cutoff: 30
       lux_sun_cutoff: 200 
@@ -40,7 +40,7 @@ automation:
       toggle_trigger:
         trigger: state
         entity_id: 
-          - event.bouton_salle_de_bain
+          - event.salle_de_bain_bouton
         attribute: event_type
         to: "button_center_press"
         id: toggle
@@ -52,7 +52,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_salle_de_bain
+      action_event: event.salle_de_bain_bouton
 
 ################################################################################
 - id: 'salle_de_bain_cold_bath_warning'
