@@ -22,11 +22,11 @@ light:
     name: Jardin lumieres
     entities:
       - light.guirlandes_noel
-      - light.garden_light_back_lumi_re_arri_re_jardin
-      - light.garden_parking_light
-      - light.garden_light_front_lumi_re_devant_jardin
+      - light.jardin_lumiere_arriere
+      - light.jardin_parking_jardin_lumiere_parking
+      - light.jardin_lumiere_devant
       - light.jardin
-      - light.breezeway_light
+      - light.jardin_lumiere_preau
 
 binary_sensor:
   - platform: group
@@ -184,7 +184,7 @@ automation:
               - 'Reveillon'
       sequence:
         - action: switch.turn_on
-          entity_id: switch.guirlandes_noel_switch
+          entity_id: switch.jardin_guirlandes_noel_switch
         - action: light.turn_on
           entity_id: light.guirlandes_noel
     - alias: "sunrise, sleep, away or ambiance leaving the festive ones > turn off"
@@ -210,7 +210,7 @@ automation:
       sequence:
         - action: switch.turn_off
           entity_id:
-            - switch.guirlandes_noel_switch
+            - switch.jardin_guirlandes_noel_switch
         - action: light.turn_off
           entity_id:
             - light.guirlandes_noel
@@ -224,8 +224,8 @@ automation:
     input:
       light_target:
         entity_id: 
-          - light.garden_light_front_lumi_re_devant_jardin
-          - light.garden_parking_light
+          - light.jardin_lumiere_devant
+          - light.jardin_parking_jardin_lumiere_parking
       motion_sensor: 
         - binary_sensor.jardin_devant_presence
       no_motion_wait:
@@ -242,7 +242,7 @@ automation:
     input:
       light_target:
         entity_id: 
-          - light.garden_parking_light
+          - light.jardin_parking_jardin_lumiere_parking
       motion_sensor: 
         - binary_sensor.jardin_parking_presence
       no_motion_wait:
@@ -259,7 +259,7 @@ automation:
     input:
       light_target:
         entity_id: 
-          - light.garden_light_back_lumi_re_arri_re_jardin
+          - light.jardin_lumiere_arriere
       motion_sensor: binary_sensor.terasse_person_occupancy
       no_motion_wait:
         minutes: 10

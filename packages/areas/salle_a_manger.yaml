@@ -102,7 +102,7 @@ automation:
       kill_switch: input_boolean.auto_light_kill_switch_salle_a_manger
       toggle_trigger:
         trigger: state
-        entity_id: binary_sensor.garden_light_front_bouton
+        entity_id: binary_sensor.jardin_lumiere_devant_bouton
         from: ["on","off"]
         to: ["on","off"]
         id: toggle

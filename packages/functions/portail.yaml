@@ -64,7 +64,7 @@ automation:
     # Aucun contact de fermeture depuis l'ordre (« on » = pas fermé). Sans cette
     # garde, une rafale juste après une fermeture réussie ferait rouvrir le portail.
     - condition: state
-      entity_id: binary_sensor.entrance_gate_gate_closed_sensor
+      entity_id: binary_sensor.jardin_portail_gate_closed_sensor
       state: "on"
       for:
         seconds: 24
@@ -99,7 +99,7 @@ automation:
       zone: zone.home
       event: enter
     - trigger: state
-      entity_id: binary_sensor.portail_ble_relay_badge_emilie
+      entity_id: binary_sensor.jardin_portail_relay_ble_badge_emilie
       to: "on"
       for: '00:00:10'
     - alias: "ios action Je rentre"
