@@ -39,7 +39,7 @@ automation:
       only_during_night: false
       toggle_trigger:
         trigger: state
-        entity_id: binary_sensor.restroom_groundfloor_light_bouton
+        entity_id: binary_sensor.toilettes_rdc_bouton_bouton
         from: ["on","off"]
         to: ["on","off"]
         id: toggle
