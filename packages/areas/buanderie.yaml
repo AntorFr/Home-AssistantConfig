@@ -15,7 +15,7 @@ automation:
     - trigger: state
       id: machine_a_laver
       entity_id:
-        - binary_sensor.washing_machine_plug_end
+        - binary_sensor.buanderie_prise_machine_a_laver_end
       from: "off"
       to: "on"
     - trigger: state
@@ -53,7 +53,7 @@ automation:
       only_turn_off: false    
       toggle_trigger:
         trigger: state
-        entity_id: event.bouton_buanderie
+        entity_id: event.buanderie_bouton
         attribute: event_type
         to: "button_center_press"
         id: toggle
@@ -65,4 +65,4 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate_v2.yaml
     input:
-      action_event: event.bouton_buanderie
+      action_event: event.buanderie_bouton

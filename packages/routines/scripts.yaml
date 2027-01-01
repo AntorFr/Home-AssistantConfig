@@ -271,7 +271,7 @@ script:
       path: antorfr/wait_end_power.yaml
       input:
         energy_monitor: sensor.washing_machine_plug_power
-        devices: switch.washing_machine_plug_prise_machine_laver
+        devices: switch.buanderie_prise_machine_a_laver
         duration:
           minutes: 15
         threshold: 75
@@ -282,7 +282,7 @@ script:
       path: antorfr/wait_end_power.yaml
       input:
         energy_monitor: sensor.dryer_plug_power
-        devices: switch.dryer_plug_prise_s_che_linge
+        devices: switch.buanderie_prise_seche_linge
         duration:
           minutes: 10
         threshold: 75
