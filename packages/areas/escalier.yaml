@@ -40,8 +40,8 @@ automation:
       toggle_trigger:
         trigger: state
         entity_id: 
-          - binary_sensor.telerupteur_etage_couloir_bouton_1
-          - binary_sensor.telerupteur_etage_couloir_bouton_2
+          - binary_sensor.couloir_etage_telerupteur_bouton_1
+          - binary_sensor.couloir_etage_telerupteur_bouton_2
         from: ["off"]
         to: ["on"]
         id: toggle
