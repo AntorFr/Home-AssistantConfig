@@ -2,7 +2,7 @@ light:
   - platform: group
     name: piscine
     entities:
-      - light.underwater_pool_light
+      - light.piscine_lumiere_immergee
       - light.piscine_lumiere_2
 
 sensor:
@@ -257,7 +257,7 @@ automation:
     input:
       light_target:
         entity_id: 
-          - light.underwater_pool_light
+          - light.piscine_lumiere_immergee
           - light.piscine_lumiere_2
       motion_sensor:
         - binary_sensor.bludoor_porte_piscine_window
