@@ -6,8 +6,8 @@ binary_sensor:
     unique_id: chambre_parents_bed_sensors
     all: false
     entities:
-      - binary_sensor.smart_bed_parent_presence_droite
-      - binary_sensor.smart_bed_parent_presence_gauche
+      - binary_sensor.chambre_parents_lit_presence_droite
+      - binary_sensor.chambre_parents_lit_presence_gauche
       - binary_sensor.presence_lit
 
 light:
@@ -15,9 +15,9 @@ light:
     name: Chambre parents lumieres
     entities:
       - light.chambre
-      - light.parent_bed_light
+      - light.chambre_parents_veilleuse_lit
       - light.chambre_parent_coeur_ardent
-      - light.smart_bed_parent_lumi_re_gauche
+      - light.chambre_parents_lit_lumiere_gauche
 
 template:
   # Présence de la pièce : capteurs de la pièce portant l'étiquette « Présence de la pièce »
@@ -168,14 +168,14 @@ automation:
       sequence:
         - action: light.toggle
           target:
-            entity_id: light.parent_bed_light
+            entity_id: light.chambre_parents_veilleuse_lit
     - conditions: 
       - condition: trigger
         id: action_2_double
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.parent_bed_light
+            entity_id: light.chambre_parents_veilleuse_lit
           data:
             color_name: red
             effect: color
@@ -186,7 +186,7 @@ automation:
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.parent_bed_light
+            entity_id: light.chambre_parents_veilleuse_lit
           data:
             color_name: red
             effect: color
@@ -353,7 +353,7 @@ automation:
       sequence:
         - action: light.toggle
           target:
-            entity_id: light.parent_bed_light
+            entity_id: light.chambre_parents_veilleuse_lit
           data:
             brightness_pct: 100
             effect: autoPlay
@@ -365,7 +365,7 @@ automation:
         - action: light.turn_on
           target:
             entity_id:
-              - light.parent_bed_light
+              - light.chambre_parents_veilleuse_lit
           data:
             color_name: red
             effect: color
@@ -377,7 +377,7 @@ automation:
         - action: light.turn_on
           target:
             entity_id:
-              - light.parent_bed_light
+              - light.chambre_parents_veilleuse_lit
           data:
             color_name: red
             effect: color
@@ -436,10 +436,10 @@ automation:
     path: antorfr/motion_light.yaml
     input:
       light_target:
-        entity_id: light.smart_bed_parent_lumi_re_gauche
+        entity_id: light.chambre_parents_lit_lumiere_gauche
       motion_sensor: 
-        - binary_sensor.smart_bed_parent_mouvement_gauche
-        - binary_sensor.smart_bed_parent_moving_target
+        - binary_sensor.chambre_parents_lit_mouvement_gauche
+        - binary_sensor.chambre_parents_lit_moving_target
       no_motion_wait:
         seconds: 5
       kill_switch: input_boolean.auto_light_kill_switch_chambre_parent
@@ -455,10 +455,10 @@ automation:
     path: antorfr/motion_light.yaml
     input:
       light_target:
-        entity_id: light.smart_bed_parent_lumi_re_droite
+        entity_id: light.chambre_parents_lit_lumiere_droite
       motion_sensor: 
-        - binary_sensor.smart_bed_parent_mouvement_droite
-        - binary_sensor.smart_bed_parent_moving_target
+        - binary_sensor.chambre_parents_lit_mouvement_droite
+        - binary_sensor.chambre_parents_lit_moving_target
       no_motion_wait:
         seconds: 5
       kill_switch: input_boolean.auto_light_kill_switch_chambre_parent
@@ -477,9 +477,9 @@ automation:
         entity_id: light.chambre
       adaptive_lighting: switch.adaptive_lighting_chambre_parent
       motion_sensor: 
-        - binary_sensor.smart_bed_parent_mouvement_droite
-        - binary_sensor.smart_bed_parent_mouvement_gauche
-        - binary_sensor.smart_bed_parent_moving_target
+        - binary_sensor.chambre_parents_lit_mouvement_droite
+        - binary_sensor.chambre_parents_lit_mouvement_gauche
+        - binary_sensor.chambre_parents_lit_moving_target
       no_motion_wait:
         minutes: 15
       no_motion_warning: 30
@@ -491,7 +491,7 @@ automation:
       only_during_night: true      
       toggle_trigger:
         trigger: state
-        entity_id: event.bouton_lumiere_chambre_parent
+        entity_id: event.chambre_parents_bouton_lumiere
         attribute: event_type
         to: "button_center_press"
         id: toggle
@@ -502,7 +502,7 @@ automation:
   use_blueprint:
     path: antorfr/tx_ultimate.yaml
     input:
-      action_event: event.bouton_lumiere_chambre_parent
+      action_event: event.chambre_parents_bouton_lumiere
 
       swipe_right_action:
         - action: light.turn_on
@@ -511,15 +511,15 @@ automation:
             brightness_pct: 30
           target:
             entity_id:
-              - light.smart_bed_parent_lumi_re_gauche
-              - light.smart_bed_parent_lumi_re_droite
+              - light.chambre_parents_lit_lumiere_gauche
+              - light.chambre_parents_lit_lumiere_droite
         - delay: "00:00:15" 
         - action: light.turn_off
           data: {}
           target:
             entity_id:
-              - light.smart_bed_parent_lumi_re_gauche
-              - light.smart_bed_parent_lumi_re_droite
+              - light.chambre_parents_lit_lumiere_gauche
+              - light.chambre_parents_lit_lumiere_droite
 ################################################################################
 
 homeassistant:

@@ -513,7 +513,7 @@ script:
       action: switch.turn_off
       target:
         entity_id: 
-          - switch.esp_assistant_parent_use_listen_light
+          - switch.chambre_parents_atom_use_listen_light
 ################################################################################
   routine_day_settings:
     alias: Routine - Parametres Jour
@@ -522,4 +522,4 @@ script:
       action: switch.turn_on
       target:
         entity_id: 
-          - switch.esp_assistant_parent_use_listen_light
+          - switch.chambre_parents_atom_use_listen_light
