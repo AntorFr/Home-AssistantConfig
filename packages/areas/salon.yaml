@@ -12,6 +12,19 @@ template:
           {% from 'room_functions.jinja' import room_presence_sensors %}
           {{ room_presence_sensors('salon') | from_json | reject('is_state', 'unavailable') | list | count > 0 }}
 
+  # Écran allumé, quelle que soit la source : la TV se déclare parfois en retard (ou jamais), sa prise non.
+  # Mesuré : 20-45 W en veille, plus de 145 W écran allumé.
+  - binary_sensor:
+      - name: "TV salon allumée"
+        unique_id: salon_tv_screen_on
+        default_entity_id: binary_sensor.tv_salon_allumee
+        device_class: power
+        icon: mdi:television
+        state: "{{ states('sensor.salon_prise_tv_power') | float(0) > 120 }}"
+        availability: "{{ states('sensor.salon_prise_tv_power') | is_number }}"
+        delay_on: "00:00:10"
+        delay_off: "00:00:30"
+
 light:
   - platform: group
     unique_id: salon_lumieres
@@ -31,7 +44,7 @@ sensor:
   - platform: history_stats
     name: Durée Tv aujourd'hui
     unique_id: salon_tv_duration_today
-    entity_id: media_player.tv01
+    entity_id: binary_sensor.tv_salon_allumee
     state: "on"
     type: time
     start: "{{ now().replace(hour=6, minute=0, second=0) }}"

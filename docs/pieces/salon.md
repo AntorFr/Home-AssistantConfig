@@ -65,12 +65,14 @@ Les quatre ambiances colorées **désactivent l'adaptation automatique** des éc
 
 ### Suivi d'usage
 
-<!-- source: sensor:salon_tv_duration_today, sensor:salon_apple_tv_duration_today -->
+<!-- source: sensor:salon_tv_duration_today, binary_sensor:salon_tv_screen_on, sensor:salon_apple_tv_duration_today -->
 
 Deux capteurs comptabilisent chaque jour, sur la plage **6h–21h** :
 
-- la **durée d'allumage du téléviseur**,
+- la **durée d'allumage du téléviseur**, quelle que soit la source (console de jeux, Apple TV, chaînes…),
 - la **durée de lecture du décodeur multimédia** (Apple TV).
+
+Le téléviseur est considéré comme allumé quand sa prise consomme plus de **120 W** pendant **10 secondes**, et comme éteint quand elle repasse à ce seuil ou en dessous pendant **30 secondes**.
 
 ### Adaptation du volume des enceintes selon la source
 
