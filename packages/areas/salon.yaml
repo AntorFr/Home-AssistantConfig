@@ -193,7 +193,7 @@ automation:
       no_motion_wait:
         minutes: 10
       no_motion_warning: 30
-      light_sensor: sensor.tv_presence_sensor_light_sensor
+      light_sensor: sensor.salon_capteur_presence_tv_light_sensor
       lux_cutoff: 80
       lux_sun_cutoff: 200
       adaptive_lighting: switch.adaptive_lighting_salon

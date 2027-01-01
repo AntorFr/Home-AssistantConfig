@@ -92,7 +92,7 @@ script:
       then:
         - action: light.turn_off
           target:
-            entity_id: light.sapin
+            entity_id: light.salon_sapin
 ################################################################################
   routine_morning_all_light_turn_on:
     alias: Routine - All light on morning
@@ -110,7 +110,7 @@ script:
         - action: light.turn_on
           target:
             entity_id:
-              - light.sapin
+              - light.salon_sapin
               - light.salle_a_manger_guirlande_salle_a_manger
 ################################################################################
   routine_all_light_mode_night_on:
