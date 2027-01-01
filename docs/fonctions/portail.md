@@ -56,6 +56,12 @@ Le portail se ferme automatiquement dans les cas suivants, à condition qu'il so
 | Portail ouvert depuis **3 minutes** | le portail reste ouvert sans raison |
 | Véhicule **vient de quitter** la zone | plus de détection depuis **30 secondes** |
 
+Si le portail n'est pas fermé **25 secondes** après l'ordre de fermeture, la maison renvoie l'ordre **une seule fois**. Ce second ordre n'est pas envoyé dans les cas suivants :
+
+- le portail a touché sa position fermée depuis le premier ordre,
+- une ouverture a été demandée entre-temps,
+- un véhicule est détecté devant le portail.
+
 ### Ouverture par identification biométrique ou NFC
 
 <!-- source: automation:function_portail_nfc_fingerprint -->

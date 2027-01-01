@@ -45,6 +45,36 @@ automation:
       data: {}
       target:
         entity_id: cover.portail_2
+    # Réessai unique. Le moteur ne reçoit qu'une impulsion, la même pour ouvrir
+    # et fermer : si le vent a décollé le portail fermé, le premier ordre l'ouvre.
+    # 25 s = au-delà des 20 s au bout desquelles le boîtier conclut à un échec.
+    # Une ouverture demandée entre-temps annule le réessai.
+    - wait_for_trigger:
+        - trigger: state
+          entity_id: cover.portail_2
+          to: "opening"
+      timeout:
+        seconds: 25
+      continue_on_timeout: true
+    - condition: template
+      value_template: "{{ wait.trigger is none }}"
+    - condition: state
+      entity_id: cover.portail_2
+      state: "open"
+    # Aucun contact de fermeture depuis l'ordre (« on » = pas fermé). Sans cette
+    # garde, une rafale juste après une fermeture réussie ferait rouvrir le portail.
+    - condition: state
+      entity_id: binary_sensor.entrance_gate_gate_closed_sensor
+      state: "on"
+      for:
+        seconds: 24
+    - condition: state
+      entity_id: binary_sensor.portail_detection_voiture
+      state: "off"
+    - action: cover.close_cover
+      data: {}
+      target:
+        entity_id: cover.portail_2
   mode: restart
 ################################################################################
 - id: 'function_portail_auto-open'
