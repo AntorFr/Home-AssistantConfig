@@ -99,6 +99,18 @@ Chaque changement de mode est **réessayé automatiquement** tant que le systèm
 
 Le **chauffage d'appoint mobile** est éteint au passage en absence et **n'est pas rallumé** automatiquement au retour : c'est à l'occupant de le réenclencher si besoin.
 
+### Eau chaude avant un jour rouge
+
+<!-- source: script:heating_hot_water_before_red, script:heating_hot_water_release, script:energy_tempo_red_before, script:energy_tempo_red_hp -->
+
+Au début des **heures creuses** qui précèdent un jour rouge, si la maison n'est pas en absence, l'eau chaude passe **avant** le chauffage :
+
+1. la **consigne d'eau chaude** est portée à **65 °C**,
+2. la production d'eau chaude est **forcée**, jusqu'à ce que l'eau atteigne **60 °C** ou pendant **1 heure** au plus,
+3. le forçage est **arrêté** et la consigne revient à **55 °C** : la pompe à chaleur passe au [préchauffage de la maison](#réglages-du-thermostat-de-la-maison).
+
+Le passage en **heures pleines** arrête aussi le forçage. Les commandes envoyées à la pompe à chaleur sont **réessayées** tant qu'elle ne les a pas prises en compte : la maison attend jusqu'à **1 minute** entre deux tentatives, **10 tentatives** au maximum.
+
 ### Eau chaude — chauffe forcée
 
 <!-- source: script:heating_hot_water_forced -->
@@ -113,6 +125,12 @@ Une commande déclenchable à la demande exécute la séquence suivante sur la p
 6. la **consigne d'eau chaude** est ramenée à **55 °C**.
 
 ## Cas particuliers
+
+### Quand l'eau chaude reste forcée après une coupure
+
+<!-- source: automation:heating_hot_water_force_orphan, script:heating_hot_water_release -->
+
+Si la pompe à chaleur redevient joignable avec la production d'eau chaude encore forcée, et qu'aucune chauffe forcée n'est en cours, la maison **arrête** le forçage. En heures creuses, elle ramène aussi la consigne à **55 °C**.
 
 ### Quand une sonde de référence se tait
 

@@ -30,7 +30,7 @@ L'orchestration automatique se déclenche sur les **changements de période tari
 
 #### Préparation de la veille (passage en heures creuses la veille d'un jour rouge)
 
-<!-- source: script:energy_tempo_red_before, script:climate_schedule_retry, script:heating_house_thermostat_home, script:heating_backup_heater_set -->
+<!-- source: script:energy_tempo_red_before, script:climate_schedule_retry, script:heating_house_thermostat_home, script:heating_backup_heater_set, script:heating_hot_water_before_red -->
 
 Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **lendemain** est **rouge**, la maison se prépare :
 
@@ -41,7 +41,7 @@ Quand la maison passe en **heures creuses** **et** que la couleur Tempo du **len
     - **limite d'entrée** réglée à **900 W**,
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
 - **allumage** du chauffage de la pompe à chaleur par le thermostat de la maison, puis, si la maison n'est pas en absence, **préchauffage à 22 °C** pendant les heures creuses (voir [chauffage](chauffage.md#réglages-du-thermostat-de-la-maison)) et **autorisation** de la résistance d'appoint de la pompe à chaleur (voir [chauffage](chauffage.md#résistance-dappoint-les-nuits-avant-un-jour-rouge)),
-- réglage de la **consigne d'eau chaude** à **65 °C** en mode performance.
+- **eau chaude d'abord** : si la maison n'est pas en absence, production forcée au début des heures creuses, pendant **1 heure** au plus (voir [chauffage](chauffage.md#eau-chaude-avant-un-jour-rouge)) ; en absence, la consigne d'eau chaude est seulement réglée à **65 °C** en mode performance.
 
 Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle, pour absorber les éventuelles indisponibilités temporaires.
 
@@ -61,6 +61,7 @@ Quand la maison passe en **heures pleines** **et** que la couleur Tempo du **jou
 - **extinction** du chauffage d'appoint mobile,
 - bascule des **vannes Netatmo** sur leur planning « Tempo rouge »,
 - **blocage** de la résistance d'appoint de la pompe à chaleur, puis **extinction** du chauffage de la pompe à chaleur par le thermostat de la maison,
+- **arrêt** du forçage de l'eau chaude s'il est encore actif,
 - **abaissement** de la consigne d'eau chaude à **40 °C** en mode performance.
 
 Les bascules de la pompe à chaleur sont **réessayées jusqu'à 10 fois**, à 1 minute d'intervalle. La bascule de planning des vannes Netatmo est réessayée comme la veille.

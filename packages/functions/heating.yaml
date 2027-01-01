@@ -41,6 +41,96 @@ script:
         target:
           entity_id: water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire
 ################################################################################
+# Eau chaude d'abord, la nuit qui précède un jour rouge. Sans forçage, la pompe à
+# chaleur reste en chauffage toute la nuit et le ballon n'est pas réchauffé (vu 3
+# nuits sur 5 en décembre 2026). Durée bornée : chaque minute passée sur l'eau
+# chaude est prise sur le préchauffage. À la fin, la consigne revient à 55 °C pour
+# que la pompe rende la main au chauffage (ballon jamais vu au-dessus de 55 °C en
+# 2026 : avec 65 °C, elle pourrait continuer longtemps).
+################################################################################
+  heating_hot_water_before_red:
+    alias: Heating - Eau chaude avant un jour rouge
+    description: >
+      Force la production d'eau chaude au début des heures creuses qui précèdent
+      un jour rouge, jusqu'à 60 °C ou pendant 1 heure au plus, puis rend la pompe
+      à chaleur au chauffage.
+    icon: mdi:water-boiler
+    mode: restart
+    variables:
+      tank: water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire
+      force: switch.garage_1_pompe_a_chaleur_garage_forcage_ecs
+      # État relu sur la pompe, et non l'état demandé
+      forced: binary_sensor.garage_1_pompe_a_chaleur_garage_forcage_ecs_actif
+    sequence:
+      - repeat:
+          while: "{{ not is_state_attr(tank, 'temperature', 65) and repeat.index <= 10 }}"
+          sequence:
+            - action: water_heater.set_temperature
+              continue_on_error: true
+              target:
+                entity_id: "{{ tank }}"
+              data:
+                temperature: 65
+            - wait_template: "{{ is_state_attr(tank, 'temperature', 65) }}"
+              timeout:
+                minutes: 1
+      - repeat:
+          while: "{{ not is_state(forced, 'on') and repeat.index <= 10 }}"
+          sequence:
+            - action: switch.turn_on
+              continue_on_error: true
+              target:
+                entity_id: "{{ force }}"
+            - wait_template: "{{ is_state(forced, 'on') }}"
+              timeout:
+                minutes: 1
+      - wait_template: >
+          {{ state_attr(tank, 'current_temperature') | float(0) >= 60
+             or is_state('sensor.template_teleinfo_periode_tarifaire', 'HP') }}
+        timeout:
+          hours: 1
+        continue_on_timeout: true
+      - action: script.turn_on
+        target:
+          entity_id: script.heating_hot_water_release
+################################################################################
+  heating_hot_water_release:
+    alias: Heating - Eau chaude - fin du forçage
+    description: >
+      Arrête le forçage de l'eau chaude, en réessayant tant que la pompe à chaleur
+      ne l'a pas pris en compte, et ramène la consigne à 55 °C en heures creuses
+      (en heures pleines, la consigne appartient au scénario du jour rouge).
+    mode: restart
+    variables:
+      tank: water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire
+      force: switch.garage_1_pompe_a_chaleur_garage_forcage_ecs
+      forced: binary_sensor.garage_1_pompe_a_chaleur_garage_forcage_ecs_actif
+    sequence:
+      - repeat:
+          while: "{{ (repeat.index == 1 or not is_state(forced, 'off')) and repeat.index <= 10 }}"
+          sequence:
+            - action: switch.turn_off
+              continue_on_error: true
+              target:
+                entity_id: "{{ force }}"
+            - wait_template: "{{ is_state(forced, 'off') }}"
+              timeout:
+                minutes: 1
+      - repeat:
+          while: >
+            {{ not is_state('sensor.template_teleinfo_periode_tarifaire', 'HP')
+               and not is_state_attr(tank, 'temperature', 55) and repeat.index <= 10 }}
+          sequence:
+            - action: water_heater.set_temperature
+              continue_on_error: true
+              target:
+                entity_id: "{{ tank }}"
+              data:
+                temperature: 55
+            - wait_template: "{{ is_state_attr(tank, 'temperature', 55) }}"
+              timeout:
+                minutes: 1
+################################################################################
 # Thermostat de la maison : le thermostat de pièce du HeishaMon (pompe à chaleur)
 # régule sur la température de référence ci-dessous ; Home Assistant ne fait que
 # choisir son réglage selon la situation (présence, nuit, absence, jour rouge).
@@ -201,6 +291,34 @@ automation:
     - action: script.turn_on
       target:
         entity_id: script.heating_house_thermostat_home
+  mode: single
+
+################################################################################
+# Un redémarrage de Home Assistant efface le script qui devait arrêter le forçage :
+# sans ce filet, l'eau chaude resterait forcée et la maison ne serait pas chauffée.
+- id: heating_hot_water_force_orphan
+  alias: Heating - Eau chaude - forçage orphelin
+  description: >
+    Arrête le forçage de l'eau chaude quand la pompe à chaleur redevient joignable
+    avec le forçage actif et qu'aucun script ne s'en occupe.
+  trigger:
+    - trigger: state
+      entity_id: binary_sensor.garage_1_pompe_a_chaleur_garage_forcage_ecs_actif
+      from:
+        - unavailable
+        - unknown
+      to: "on"
+  condition:
+    - condition: state
+      entity_id: script.heating_hot_water_before_red
+      state: "off"
+    - condition: state
+      entity_id: script.heating_hot_water_forced
+      state: "off"
+  action:
+    - action: script.turn_on
+      target:
+        entity_id: script.heating_hot_water_release
   mode: single
 
 ################################################################################
