@@ -48,7 +48,7 @@ L'armement de la centrale est déclenché par les routines maison :
 
 Le désarmement est déclenché par :
 
-- le **retour d'au moins un parent** à la maison, ou la désactivation du mode absence — la centrale est désarmée si elle ne l'était pas déjà,
+- le **retour d'un parent** alors que les deux étaient absents, ou la désactivation du mode absence — la centrale est désarmée si elle ne l'était pas déjà,
 - au **réveil** ou à l'**aurore** : la centrale est désarmée **uniquement si elle était armée nuit**.
 
 ### Déclenchement

@@ -88,6 +88,9 @@ automation:
   trigger:
   - trigger: state
     entity_id: group.parent_home
+    # Only a real arrival: on a group reload or a Home Assistant restart the group goes from
+    # nothing / unknown to home, which used to disarm the night alarm.
+    from: not_home
     to: home
   - trigger: state
     entity_id: input_boolean.away_mode
