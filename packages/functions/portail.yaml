@@ -174,8 +174,11 @@ automation:
               - media_player.cuisine_move
               - media_player.garage
             media_content_id: "media-source://media_source/sounds/harrypotter_ringbell.mp3"
-        - action: script.office_door_bell_ring
-          data: {}
+        # script.turn_on n'attend pas la fin du script : en réunion il dure 30 s
+        # (signal lumineux), ce qui retardait d'autant les notifications.
+        - action: script.turn_on
+          target:
+            entity_id: script.office_door_bell_ring
             
   - variables:
       notif_message: >-
