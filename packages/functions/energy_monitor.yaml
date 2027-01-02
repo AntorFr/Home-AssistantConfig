@@ -166,7 +166,7 @@ script:
               schedule: "Tempo rouge"
         - sequence:
           - repeat:
-              while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_thermostat_maison','heat') and repeat.index < 10}}"
+              while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_thermostat_maison','heat') and repeat.index <= 10}}"
               sequence:
                 - action: climate.turn_on
                   data: {}
@@ -196,7 +196,7 @@ script:
                   entity_id: script.heating_hot_water_before_red
             else:
               - repeat:
-                  while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 65) and repeat.index < 10}}"
+                  while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 65) and repeat.index <= 10}}"
                   sequence:
                     - action: water_heater.set_temperature
                       target:
@@ -256,7 +256,7 @@ script:
               variables:
                 allow: false
           - repeat:
-              while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_thermostat_maison','off') and repeat.index < 10}}"
+              while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_thermostat_maison','off') and repeat.index <= 10}}"
               sequence:
                 - action: climate.turn_off
                   data: {}
@@ -266,7 +266,7 @@ script:
                 - delay:
                     seconds: 60
           - repeat:
-              while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 40) and repeat.index < 10}}"
+              while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 40) and repeat.index <= 10}}"
               sequence:
                 - action: water_heater.set_temperature
                   target:
@@ -321,7 +321,7 @@ script:
               schedule: Normal
         - sequence:
           - repeat:
-              while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_thermostat_maison','heat') and repeat.index < 10}}"
+              while: "{{ not is_state('climate.garage_1_pompe_a_chaleur_garage_thermostat_maison','heat') and repeat.index <= 10}}"
               sequence:
                 - action: climate.turn_on
                   data: {}
@@ -345,7 +345,7 @@ script:
               variables:
                 allow: false
           - repeat:
-              while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 55) and repeat.index < 10}}"
+              while: "{{ not is_state_attr('water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire','temperature', 55) and repeat.index <= 10}}"
               sequence:
                 - action: water_heater.set_temperature
                   target:

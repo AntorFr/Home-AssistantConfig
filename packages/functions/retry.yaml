@@ -33,7 +33,7 @@ script:
       max_retry: "{{max_retry if max_retry is defined else 10}}"    
     sequence:
       - repeat:
-          while: "{{ not is_state(lock,'unlocked') and repeat.index < max_retry}}"
+          while: "{{ not is_state(lock,'unlocked') and repeat.index <= max_retry|int}}"
           sequence:
             - action: lock.unlock
               target:
@@ -124,7 +124,7 @@ script:
       max_retry: "{{max_retry if max_retry is defined else 10}}"    
     sequence:
       - repeat:
-          while: "{{ not is_state(lock,'locked') and repeat.index < max_retry}}"
+          while: "{{ not is_state(lock,'locked') and repeat.index <= max_retry|int}}"
           sequence:
             - action: lock.lock
               target:
