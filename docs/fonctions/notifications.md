@@ -43,8 +43,8 @@ Quand la maison s'adresse à **une personne précise**, elle choisit le canal se
 | Émilie | sa chambre est en mode silence, ou son enceinte est indisponible | **aucun message délivré** |
 | Timothée | sa chambre n'est pas en mode silence | annonce vocale dans sa chambre |
 | Timothée | sa chambre est en mode silence, ou son enceinte est indisponible | **aucun message délivré** |
-| Sébastien | il est à la maison **et** la pièce où il se trouve n'est pas en silence | annonce vocale dans cette pièce |
-| Sébastien | tous les autres cas (pas à la maison, pièce en silence, ou aucune enceinte disponible dans la pièce) | message sur son téléphone |
+| Sébastien | il est à la maison, le [mode réunion](../pieces/bureau.md#mode-réunion) est inactif **et** la pièce où il se trouve n'est pas en silence | annonce vocale dans cette pièce |
+| Sébastien | tous les autres cas (pas à la maison, en réunion, pièce en silence, ou aucune enceinte disponible dans la pièce) | message sur son téléphone |
 | Laurine | dans tous les cas | message sur son téléphone |
 
 La pièce où se trouve Sébastien est déterminée par un capteur dédié à sa localisation interne à la maison.

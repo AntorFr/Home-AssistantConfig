@@ -177,7 +177,9 @@ script:
               {{media_in_areas('chambre_timothee')|from_json}}
             {%- endif -%}
           {%- elif person == "person.sebastien"  -%}
-            {%- if (is_state("person.sebastien", 'home')) and 
+            {#- En réunion, aucune annonce vocale : le message va sur le téléphone -#}
+            {%- if (is_state("person.sebastien", 'home')) and
+                   (not is_state('input_boolean.meeting_mode', 'on')) and
                    (not is_area_in_quiet_mode(states('sensor.room_seb')) | bool) -%}
               {{media_in_areas(states('sensor.room_seb'))|from_json}}
             {%- endif -%}           
