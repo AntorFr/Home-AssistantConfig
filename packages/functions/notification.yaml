@@ -123,9 +123,24 @@ script:
         - condition: occupancy.is_detected
           target:
             area_id: bureau
+        - alias: "Hors réunion"
+          condition: state
+          entity_id: input_boolean.meeting_mode
+          state: "off"
       then:
         - variables:
             areas: "{{ areas + ['bureau'] }}"
+    - alias: "En réunion : sur le téléphone, rien à voix haute au bureau"
+      if:
+        - condition: state
+          entity_id: input_boolean.meeting_mode
+          state: "on"
+      then:
+        - action: notify.mobile_seb
+          # Un téléphone injoignable ne doit pas priver les enfants de l'annonce
+          continue_on_error: true
+          data:
+            message: "À table."
     - variables:
         media_player: >
           {%- from 'music_functions.jinja' import sonos_in_areas -%}

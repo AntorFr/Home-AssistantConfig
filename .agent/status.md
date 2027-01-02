@@ -8,4 +8,4 @@
 - [ ] Passer à Music Assistant 2.11 stable, déclarer la prise de chaque Sonos comme son alimentation, puis juger si le filet de reconnexion reste utile
 - [ ] Switch réseau du salon coupé chaque nuit avec les Sonos : identifier sa prise
 - [ ] Batterie photovoltaïque : vérifier en vrai un jour rouge (décharge répartie jusqu'à 22 h) et la recharge de la nuit qui le précède
-- [ ] Mettre en service la correction des 5 défauts trouvés en relisant la doc (branche `defauts-relecture`, templates testés sur les données réelles) : alerte batteries, messages vocaux aux enfants, réveil des enfants le week-end, sonnette du bureau en réunion, 10 tentatives
+- [ ] Mettre en service la correction des 5 défauts trouvés en relisant la doc (branche `defauts-relecture`, templates testés sur les données réelles) : alerte batteries, messages vocaux aux enfants, réveil des enfants le week-end, sonnette du bureau en réunion, 10 tentatives ; en plus : aucune annonce vocale au bureau en réunion (messages et « À table » sur le téléphone), notification de sonnette sans les 30 s d'attente. À essayer en vrai ensuite : sonnette et « À table » en mode réunion, « dis à Émilie… »

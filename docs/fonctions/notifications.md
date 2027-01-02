@@ -101,7 +101,8 @@ Le message est précédé d'un **jingle court** (sonnerie SNCF) et diffusé à *
 Une annonce dédiée prévient les enfants et un éventuel parent au bureau qu'il est l'heure de manger :
 
 - diffusion **systématique** dans la **chambre d'Émilie** et dans la **chambre de Timothée**,
-- diffusion **dans le bureau** uniquement si une présence y est détectée,
+- diffusion **dans le bureau** uniquement si une présence y est détectée et que le [mode réunion](../pieces/bureau.md#mode-réunion) est inactif,
+- en **mode réunion**, message « À table. » sur le **téléphone de Sébastien** à la place,
 - précédée d'un **son court** d'intercom,
 - voix synthétique « EloiseNeural » via le TTS cloud,
 - **volume 0,40**,

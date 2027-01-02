@@ -109,6 +109,8 @@ Quand le mode réunion s'**active** :
 
 - toute lecture sur les enceintes du bureau est **arrêtée**.
 
+Tant qu'il est actif, l'annonce « À table » et les messages adressés à Sébastien arrivent sur son téléphone au lieu d'être prononcés (voir [notifications](../fonctions/notifications.md)).
+
 ### Sonnette du bureau
 
 <!-- source: script:office_door_bell_ring -->
@@ -170,6 +172,6 @@ Le scan d'une étiquette physique dédiée (« Lapin ») dans le bureau lance la
 - **Routine de [départ](../routines/depart.md)** : extinction des éclairages, désactivation du commutateur de neutralisation, attente de fin d'impression 3D avant coupure de la prise associée.
 - **[Jour rouge Tempo](../fonctions/suivi-energie.md#pendant-le-jour-rouge-passage-en-heures-pleines)** : la même coupure différée de l'imprimante 3D est lancée au passage en heures pleines.
 - **Sonnettes** : la sonnette du bureau est déclenchée quand quelqu'un sonne à la porte d'entrée ou au portail, si la maison n'est pas en mode absence (voir [portail](../fonctions/portail.md)).
-- **Annonce « À table »** : si une présence est détectée dans le bureau, l'annonce y est diffusée (voir [notifications](../fonctions/notifications.md)).
+- **Annonce « À table »** : si une présence est détectée dans le bureau et que le mode réunion est inactif, l'annonce y est diffusée (voir [notifications](../fonctions/notifications.md)).
 - **Suivi d'énergie** : plusieurs prises du bureau (PC, routeur, prise 1) sont suivies en énergie cumulée (voir [suivi de l'énergie](../fonctions/suivi-energie.md)).
 - **Imprimante 3D** : les notifications de l'imprimante 3D installée dans le bureau sont décrites dans [imprimante 3D](../fonctions/imprimante-3d.md).
