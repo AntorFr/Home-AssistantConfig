@@ -78,8 +78,8 @@ Quand quelqu'un sonne (à la sonnette du portail ou de l'entrée) :
 
 **Si la maison est occupée** (mode absence inactif) :
 
-- diffusion d'une **sonnerie** (musique de Harry Potter) sur les enceintes : cuisine, salon, salle à manger, cuisine mobile, bureau, garage,
-- déclenchement de la sonnerie de la porte du bureau.
+- diffusion d'une **sonnerie** (musique de Harry Potter) sur les enceintes : cuisine, salon, salle à manger, cuisine mobile, garage,
+- déclenchement de la [sonnette du bureau](../pieces/bureau.md#sonnette-du-bureau) : la même sonnerie, ou un signal lumineux sans aucun son pendant une réunion.
 
 **Dans tous les cas** (occupé ou en absence) :
 

@@ -163,6 +163,8 @@ automation:
           entity_id: input_boolean.away_mode
           state: 'off'
       sequence:
+        # Le bureau n'est pas dans la liste : script.office_door_bell_ring s'en
+        # charge, en silence pendant une réunion.
         - action: script.sound_notify
           data:
             media_player_entities:
@@ -170,7 +172,6 @@ automation:
               - media_player.salon
               - media_player.salle_a_manger
               - media_player.cuisine_move
-              - media_player.bureau
               - media_player.garage
             media_content_id: "media-source://media_source/sounds/harrypotter_ringbell.mp3"
         - action: script.office_door_bell_ring
