@@ -22,7 +22,7 @@ automation:
   description: Fermeture automatique du portail
   trigger:
   - trigger: state
-    entity_id: cover.portail_2
+    entity_id: cover.jardin_portail_portail
     to: "open"
     for:
       minutes: 3
@@ -35,7 +35,7 @@ automation:
       seconds: 30
   condition: 
     - condition: state
-      entity_id: cover.portail_2
+      entity_id: cover.jardin_portail_portail
       state: "open"
     - condition: state
       entity_id: binary_sensor.portail_detection_voiture
@@ -44,14 +44,14 @@ automation:
     - action: cover.close_cover
       data: {}
       target:
-        entity_id: cover.portail_2
+        entity_id: cover.jardin_portail_portail
     # Réessai unique. Le moteur ne reçoit qu'une impulsion, la même pour ouvrir
     # et fermer : si le vent a décollé le portail fermé, le premier ordre l'ouvre.
     # 25 s = au-delà des 20 s au bout desquelles le boîtier conclut à un échec.
     # Une ouverture demandée entre-temps annule le réessai.
     - wait_for_trigger:
         - trigger: state
-          entity_id: cover.portail_2
+          entity_id: cover.jardin_portail_portail
           to: "opening"
       timeout:
         seconds: 25
@@ -59,7 +59,7 @@ automation:
     - condition: template
       value_template: "{{ wait.trigger is none }}"
     - condition: state
-      entity_id: cover.portail_2
+      entity_id: cover.jardin_portail_portail
       state: "open"
     # Aucun contact de fermeture depuis l'ordre (« on » = pas fermé). Sans cette
     # garde, une rafale juste après une fermeture réussie ferait rouvrir le portail.
@@ -74,7 +74,7 @@ automation:
     - action: cover.close_cover
       data: {}
       target:
-        entity_id: cover.portail_2
+        entity_id: cover.jardin_portail_portail
   mode: restart
 ################################################################################
 - id: 'function_portail_auto-open'
@@ -112,7 +112,7 @@ automation:
       tag_id: 7A-E5-4D-3D     
   condition: 
     condition: state
-    entity_id: cover.portail_2
+    entity_id: cover.jardin_portail_portail
     state: closed
     for:
       minutes: 2
@@ -120,7 +120,7 @@ automation:
     - action: cover.open_cover
       data: {}
       target:
-        entity_id: cover.portail_2
+        entity_id: cover.jardin_portail_portail
   mode: single
 ################################################################################
 - id: 'function_portail_sonette'
@@ -241,7 +241,7 @@ automation:
   action:
       - action: cover.open_cover
         target:
-          entity_id: cover.portail_2
+          entity_id: cover.jardin_portail_portail
 ################################################################################
 - id: 'function_portail_nfc_fingerprint'
   alias: Function portail - NFC/Fingerprint
@@ -271,7 +271,7 @@ automation:
       metadata: {}
       data: {}
       target:
-        entity_id: cover.portail_2
+        entity_id: cover.jardin_portail_portail
   mode: single
 
 script:
@@ -286,20 +286,20 @@ script:
         message_audio: >-
           "Bonjour, je suis Nestor, l'assistant de la maison. 
           mes occupants ne sont pas disponibles.
-          {%- if is_state("cover.portail_2",'closed') %}
+          {%- if is_state("cover.jardin_portail_portail",'closed') %}
           je vais vous ouvrir le portail. 
           {%- endif %}
           Vous pouvez déposer les colis sous le porche devant la porte d'entrée. 
           Merci"
     - if:
         - condition: state
-          entity_id: cover.portail_2
+          entity_id: cover.jardin_portail_portail
           state: closed
       then:
         - action: cover.open_cover
           data: {}
           target:
-            entity_id: cover.portail_2
+            entity_id: cover.jardin_portail_portail
     - action: text.set_value
       data:
         value: "{{message_display}}"
@@ -315,7 +315,7 @@ script:
     - wait_for_trigger:
         - trigger: state
           entity_id:
-            - cover.portail_2
+            - cover.jardin_portail_portail
           to: closed
       continue_on_timeout: true
       timeout:

@@ -8,7 +8,7 @@ template:
   - trigger: #Portail viens de s'ouvrir
       - trigger: state
         entity_id:
-          - cover.portail_2
+          - cover.jardin_portail_portail
         to: open
     binary_sensor:
       - name: Portail just open
@@ -21,7 +21,7 @@ light:
     unique_id: jardin_lumieres
     name: Jardin lumieres
     entities:
-      - light.guirlandes_noel
+      - light.jardin_guirlandes_noel
       - light.jardin_lumiere_arriere
       - light.jardin_parking_jardin_lumiere_parking
       - light.jardin_lumiere_devant
@@ -186,7 +186,7 @@ automation:
         - action: switch.turn_on
           entity_id: switch.jardin_guirlandes_noel_switch
         - action: light.turn_on
-          entity_id: light.guirlandes_noel
+          entity_id: light.jardin_guirlandes_noel
     - alias: "sunrise, sleep, away or ambiance leaving the festive ones > turn off"
       conditions:
         - condition: or
@@ -213,7 +213,7 @@ automation:
             - switch.jardin_guirlandes_noel_switch
         - action: light.turn_off
           entity_id:
-            - light.guirlandes_noel
+            - light.jardin_guirlandes_noel
 
 ################################################################################
 - id: jardin_front_light_auto

@@ -13,13 +13,13 @@ automation:
           metadata: {}
           data: {}
           target:
-            entity_id: cover.portail_2
+            entity_id: cover.jardin_portail_portail
       button_double:
         - action: cover.toggle
           metadata: {}
           data: {}
           target:
-            entity_id: cover.garage_1
+            entity_id: cover.garage_1_porte
       button_triple:
         - action: cover.toggle
           metadata: {}
@@ -43,13 +43,13 @@ automation:
           metadata: {}
           data: {}
           target:
-            entity_id: cover.portail_2
+            entity_id: cover.jardin_portail_portail
       button_double:
         - action: cover.toggle
           metadata: {}
           data: {}
           target:
-            entity_id: cover.garage_1
+            entity_id: cover.garage_1_porte
       button_triple:
         - action: cover.toggle
           metadata: {}
@@ -73,11 +73,11 @@ automation:
           metadata: {}
           data: {}
           target:
-            entity_id: cover.portail_2
+            entity_id: cover.jardin_portail_portail
       button_double:
         - action: cover.toggle
           metadata: {}
           data: {}
           target:
-            entity_id: cover.garage_1
+            entity_id: cover.garage_1_porte
 ################################################################################

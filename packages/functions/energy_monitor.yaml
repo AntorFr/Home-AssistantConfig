@@ -233,7 +233,7 @@ script:
         data: {}
         target:
           entity_id: 
-            - climate.mobile_heater_plug_thermostat
+            - climate.bureau_prise_radiateur_thermostat
       - action: script.turn_off
         target:
           entity_id: script.heating_hot_water_before_red

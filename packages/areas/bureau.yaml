@@ -17,7 +17,7 @@ light:
     name: bureau lumieres
     entities:
       - light.hue_color_lamp_5_3
-      - light.bouton_lumiere_bureau_spots
+      - light.bureau_bouton_lumiere_spots
 
 sensor:
   - name: mouvement_bureau_5min
@@ -76,14 +76,14 @@ automation:
       touchfield_2_action:
         - action: light.toggle
           target:
-            entity_id: light.bouton_lumiere_bureau_couloir
+            entity_id: light.bureau_bouton_lumiere_couloir
 
       swipe_left_action:
         - action: light.turn_on
           data: {}
           target:
             entity_id:
-              - light.bouton_lumiere_bureau_couloir
+              - light.bureau_bouton_lumiere_couloir
         - delay: "00:00:03" 
         - action: light.turn_on
           data: {}
@@ -95,7 +95,7 @@ automation:
           data: {}
           target:
             entity_id:
-              - light.bouton_lumiere_bureau_couloir
+              - light.bureau_bouton_lumiere_couloir
 
       multi_touch_action:
         - action: light.turn_off
@@ -163,7 +163,7 @@ automation:
       touchfield_2_action:
         - action: light.toggle
           target:
-            entity_id: light.bouton_lumiere_bureau_spots
+            entity_id: light.bureau_bouton_lumiere_spots
 
       touchfield_3_action:
         - action: light.toggle
@@ -267,11 +267,11 @@ automation:
               data:
                 preset_mode: Travail
               target:
-                entity_id: climate.mobile_heater_plug_thermostat
+                entity_id: climate.bureau_prise_radiateur_thermostat
             - action: climate.turn_on
               data: {}
               target:
-                entity_id: climate.mobile_heater_plug_thermostat                
+                entity_id: climate.bureau_prise_radiateur_thermostat                
         - conditions:
             - condition: trigger
               id: aurore
@@ -287,13 +287,13 @@ automation:
           sequence:
             - action: climate.set_temperature
               target:
-                entity_id: climate.mobile_heater_plug_thermostat
+                entity_id: climate.bureau_prise_radiateur_thermostat
               data:
                 temperature: 23
             - action: climate.turn_on
               data: {}
               target:
-                entity_id: climate.mobile_heater_plug_thermostat
+                entity_id: climate.bureau_prise_radiateur_thermostat
         - conditions:
             - condition: trigger
               id:
@@ -313,17 +313,17 @@ automation:
                   data:
                     preset_mode: Travail
                   target:
-                    entity_id: climate.mobile_heater_plug_thermostat
+                    entity_id: climate.bureau_prise_radiateur_thermostat
               else:
                 - action: climate.set_preset_mode
                   data:
                     preset_mode: home
                   target:
-                    entity_id: climate.mobile_heater_plug_thermostat
+                    entity_id: climate.bureau_prise_radiateur_thermostat
             - action: climate.turn_on
               data: {}
               target:
-                entity_id: climate.mobile_heater_plug_thermostat
+                entity_id: climate.bureau_prise_radiateur_thermostat
         - conditions:
             - condition: trigger
               id:
@@ -332,7 +332,7 @@ automation:
             - action: climate.turn_off
               data: {}
               target:
-                entity_id: climate.mobile_heater_plug_thermostat
+                entity_id: climate.bureau_prise_radiateur_thermostat
 ################################################################################
 - id: iron_auto_filter
   alias: Area - Bureau - Fer à souder auto
@@ -369,7 +369,7 @@ automation:
       id: iron_not_in_use
     - trigger: state
       entity_id:
-        - switch.office_solder_iron_switch_fer_souder
+        - switch.bureau_fer_a_souder
       to: "off"
       id: iron_not_in_use
   condition: []
@@ -385,10 +385,10 @@ automation:
               data: {}
               target:
                 entity_id:
-                  - switch.office_solder_iron_switch_fer_souder
-                  - switch.office_solder_fume_filtre_fum_e_soudure
+                  - switch.bureau_fer_a_souder
+                  - switch.bureau_filtre_fumee_soudure
                   - switch.bureau_prise_sonic_saber
-                  - switch.hotglue_gun_plug_pistolet_colle
+                  - switch.bureau_pistolet_a_colle
         - conditions:
             - condition: trigger
               id:
@@ -398,7 +398,7 @@ automation:
               metadata: {}
               data: {}
               target:
-                entity_id: switch.office_solder_fume_filtre_fum_e_soudure
+                entity_id: switch.bureau_filtre_fumee_soudure
         - conditions:
             - condition: trigger
               id:
@@ -408,7 +408,7 @@ automation:
               metadata: {}
               data: {}
               target:
-                entity_id: switch.office_solder_fume_filtre_fum_e_soudure
+                entity_id: switch.bureau_filtre_fumee_soudure
 ################################################################################
 - id: reconnect_ble_desk
   alias: Area - Bureau - Reconnecter bureau Idasen BLE

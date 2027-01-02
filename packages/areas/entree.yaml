@@ -49,7 +49,7 @@ automation:
     - action: cover.toggle
       data: {}
       target:
-        entity_id: cover.portail_2
+        entity_id: cover.jardin_portail_portail
 ################################################################################
 
 ################################################################################

@@ -48,7 +48,7 @@ automation:
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.veilleuse_timothee
+            entity_id: light.chambre_timothee_veilleuse_timothee
           data:
             brightness_pct: 100
             effect: autoPlay
@@ -59,19 +59,19 @@ automation:
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.veilleuse_timothee
+            entity_id: light.chambre_timothee_veilleuse_timothee
           data:
             brightness_pct: 50
             effect: autoPlay
         - choose:
             - conditions:
                 - condition: state
-                  entity_id: light.ceiling_light_timothee_plafonnier_timoth_e
+                  entity_id: light.chambre_timothee_plafonnier
                   state: "on"
               sequence:
                 - action: light.turn_on
                   target:
-                    entity_id: light.ceiling_light_timothee_plafonnier_timoth_e
+                    entity_id: light.chambre_timothee_plafonnier
                   data:
                     brightness_pct: 30
     - alias: "Evening - Children Sleep time"
@@ -81,7 +81,7 @@ automation:
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.veilleuse_timothee
+            entity_id: light.chambre_timothee_veilleuse_timothee
           data:
             brightness_pct: 10
     - alias: "Evening - Night (parent sleep)"
@@ -91,7 +91,7 @@ automation:
       sequence:
         - action: light.turn_on
           target:
-            entity_id: light.veilleuse_timothee
+            entity_id: light.chambre_timothee_veilleuse_timothee
           data:
             brightness_pct: 8
             # "None" stops the running effect (and autoPlay) so the fixed colour shows.
@@ -164,7 +164,7 @@ automation:
             brightness_pct: 100
             color_name: orange
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
     - alias: "Evening - Almost sleep time"
       conditions:
         - condition: trigger
@@ -175,7 +175,7 @@ automation:
             brightness_pct: 50
             color_name: red
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
         - choose:
             - conditions:
                 - condition: state
@@ -197,7 +197,7 @@ automation:
             brightness_pct: 10
             color_name: red
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
     - alias: "Evening - Night (parent sleep)"
       conditions:
         - condition: trigger
@@ -205,7 +205,7 @@ automation:
       sequence:
         - action: light.turn_off
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
     - alias: "Morning - Children morning"
       conditions:
         - condition: trigger
@@ -219,7 +219,7 @@ automation:
             brightness_pct: 100
             color_name: white
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
 ###############################################
 - id: routine_children_bus_time_warning
   alias: Routine - enfants - rappel départ école

@@ -41,12 +41,12 @@ automation:
       button_2_short:
         - action: select.select_option
           target:
-            entity_id: select.emilie_clock_display_mode
+            entity_id: select.chambre_emilie_horloge_display_mode
           data:
             option: Clock
         - action: light.toggle
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
           data: {}
       button_4_short:
         - if:
@@ -85,10 +85,10 @@ automation:
       touchfield_1_action:
         - action: light.toggle
           target:
-            entity_id: light.emilie_clock_led_matrix
+            entity_id: light.chambre_emilie_horloge_led_matrix
         - action: select.select_option
           target:
-            entity_id: select.emilie_clock_display_mode
+            entity_id: select.chambre_emilie_horloge_display_mode
           data:
             option: Clock
       touchfield_2_action:

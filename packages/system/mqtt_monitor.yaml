@@ -8,7 +8,7 @@ automation:
   description: ''
   trigger:
   - trigger: state
-    entity_id: cover.portail_2
+    entity_id: cover.jardin_portail_portail
     to: unavailable
     for: 00:01:00
   condition: []

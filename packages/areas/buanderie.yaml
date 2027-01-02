@@ -3,7 +3,7 @@ light:
     name: buanderie lumieres
     unique_id: buanderie_lumieres
     entities:
-      - light.laundry_ceiling_light
+      - light.buanderie_plafonnier
 
 
 automation:

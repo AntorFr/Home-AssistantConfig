@@ -24,7 +24,7 @@ light:
     entities:
       - light.dressing_plafonnier
       - light.salle_de_douche_plafonnier
-      - light.shower_light_lumi_re_douche
+      - light.salle_de_douche_lumiere
       - light.salle_de_douche_bouton_lumiere_miroir
 
 input_boolean:
@@ -88,7 +88,7 @@ automation:
 
       action_event: event.salle_de_douche_bouton_lumiere
       touchfield_1_controlled_entites:
-        - light.shower_light_lumi_re_douche
+        - light.salle_de_douche_lumiere
       touchfield_2_controlled_entites:
         - light.dressing_plafonnier
         - light.salle_de_douche_plafonnier
@@ -99,7 +99,7 @@ automation:
   use_blueprint:
     path: antorfr/hot_water_warning.yaml
     input:
-      light_target: light.shower_light_lumi_re_douche
+      light_target: light.salle_de_douche_lumiere
       tank_temperature: water_heater.garage_1_pompe_a_chaleur_garage_eau_chaude_sanitaire
       temp_treshold: 35
 

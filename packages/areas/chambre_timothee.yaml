@@ -4,10 +4,10 @@ light:
     unique_id: timothee_lumieres
     name: Lumieres Timothée
     entities:
-      - light.ceiling_light_timothee_plafonnier_timoth_e
-      - light.veilleuse_timothee
-      - light.timothee_bed_light_lumi_res_lit_timoth_e
-      - light.daynight_light_cadre_lumineux_timoth_e
+      - light.chambre_timothee_plafonnier
+      - light.chambre_timothee_veilleuse_timothee
+      - light.chambre_timothee_lumieres_lit
+      - light.chambre_timothee_cadre_lumineux
 
 input_boolean:
   curfew_timothee:
@@ -34,7 +34,7 @@ automation:
         - action: light.toggle
           data: {}
           target:
-            entity_id: light.ceiling_light_timothee_plafonnier_timoth_e
+            entity_id: light.chambre_timothee_plafonnier
       button_3_short:
         - action: cover.toggle
           target:
@@ -43,12 +43,12 @@ automation:
       button_2_short:
         - action: select.select_option
           target:
-            entity_id: select.display_mode
+            entity_id: select.chambre_timothee_bibliotheque_display_mode
           data:
             option: Clock
         - action: light.toggle
           target:
-            entity_id: light.led_matrix
+            entity_id: light.chambre_timothee_bibliotheque_led_matrix
           data: {}
       button_4_short:
         - if:
@@ -88,7 +88,7 @@ automation:
     path: antorfr/motion_light.yaml
     input:
       light_target:
-        entity_id: light.ceiling_light_timothee_plafonnier_timoth_e
+        entity_id: light.chambre_timothee_plafonnier
       adaptive_lighting: switch.adaptive_lighting_chambre_timothee
       motion_sensor: binary_sensor.anyone_home
       no_motion_wait:
@@ -111,7 +111,7 @@ automation:
     path: antorfr/motion_light.yaml
     input:
       light_target:
-        entity_id: light.timothee_bed_light_lumi_res_lit_timoth_e
+        entity_id: light.chambre_timothee_lumieres_lit
       adaptive_lighting: switch.adaptive_lighting_chambre_timothee
       motion_sensor: binary_sensor.anyone_home
       no_motion_wait:
@@ -148,10 +148,10 @@ automation:
       touchfield_2_action:
         - action: light.toggle
           target:
-            entity_id: light.led_matrix
+            entity_id: light.chambre_timothee_bibliotheque_led_matrix
         - action: select.select_option
           target:
-            entity_id: select.display_mode
+            entity_id: select.chambre_timothee_bibliotheque_display_mode
           data:
             option: Clock
 ################################################################################
@@ -173,7 +173,7 @@ automation:
         effect: Color Wipe
         brightness_pct: 100
       target:
-        entity_id: light.timothee_bed_light_lumi_res_lit_timoth_e
+        entity_id: light.chambre_timothee_lumieres_lit
     - delay:
         hours: 0
         minutes: 0
