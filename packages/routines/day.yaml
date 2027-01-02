@@ -435,7 +435,7 @@ automation:
     at: input_datetime.children_morning_time
     id: week
   - trigger: time
-    at: input_datetime.children_morning_time
+    at: input_datetime.children_morning_time_we
     id: weekend
   condition:
   - condition: state

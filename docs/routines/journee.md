@@ -45,7 +45,7 @@ Le choix entre version **semaine** et version **week-end** dépend de l'horaire 
 |---|---|
 | Début de soirée | **demain** est un jour travaillé, vacances scolaires ou non |
 | Retour au calme, coucher des enfants, couvre-feux, heure de nuit | **demain** est un jour d'école |
-| Matin | **aujourd'hui** est un jour d'école |
+| Matin, réveil des enfants | **aujourd'hui** est un jour d'école |
 
 Un jour d'école est un jour travaillé hors [vacances scolaires](../fonctions/vacances-scolaires.md). Dans les autres cas, la version week-end s'applique.
 
@@ -98,7 +98,7 @@ Ce commutateur peut être levé temporairement par la fonction de [musique douce
 
 <!-- source: automation:routine_children_morning -->
 
-À l'heure de réveil des enfants, si la maison n'est pas en mode absence et que les conditions de jour scolaire sont remplies :
+À l'heure de réveil des enfants correspondant au statut du jour (semaine si aujourd'hui est un jour d'école, week-end sinon), si la maison n'est pas en mode absence :
 
 - les **couvre-feux** d'Émilie et de Timothée sont **désactivés**,
 - les **modes nuit** des deux enfants sont **désactivés**,
