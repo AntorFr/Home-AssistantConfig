@@ -65,19 +65,19 @@ template:
           {% set ents = monitored_batteries_entity_ids() | from_json %}
           {% set level = states('input_number.battery_alerte_level') | float(20) %}
 
-          {% set any_low = false %}
-          {% set any_unavail = false %}
+          {# namespace : une variable modifiée dans une boucle est perdue à la sortie #}
+          {% set ns = namespace(any_low=false, any_unavail=false) %}
 
           {% for e in expand(ents) %}
             {% set v = e.state | float(none) %}
             {% if v is not none and v < level %}
-              {% set any_low = true %}
+              {% set ns.any_low = true %}
             {% elif e.state in ['unknown','unavailable'] %}
-              {% set any_unavail = true %}
+              {% set ns.any_unavail = true %}
             {% endif %}
           {% endfor %}
 
-          {{ any_low or any_unavail }}
+          {{ ns.any_low or ns.any_unavail }}
 
         # Retardement global pour filtrer micro-coupures & brefs passages bas
         delay_on: "00:10:00"   # alerte uniquement si le problème persiste 10 min
@@ -88,25 +88,25 @@ template:
             {% from 'battery_functions.jinja' import monitored_batteries_entity_ids %}
             {% set ents = monitored_batteries_entity_ids() | from_json %}
             {% set level = states('input_number.battery_alerte_level') | float(20) %}
-            {% set low = [] %}
+            {% set ns = namespace(low=[]) %}
             {% for e in expand(ents) %}
               {% set v = e.state | float(none) %}
               {% if v is not none and v < level %}
-                {% set low = low + [e.name ~ ' (' ~ (v|round(0)) ~ '%)'] %}
+                {% set ns.low = ns.low + [e.name ~ ' (' ~ (v|round(0)) ~ '%)'] %}
               {% endif %}
             {% endfor %}
-            {{ low | tojson }}
+            {{ ns.low | tojson }}
 
           unavailable_batteries: >
             {% from 'battery_functions.jinja' import monitored_batteries_entity_ids %}
             {% set ents = monitored_batteries_entity_ids() | from_json %}
-            {% set u = [] %}
+            {% set ns = namespace(u=[]) %}
             {% for e in expand(ents) %}
               {% if e.state in ['unknown','unavailable'] %}
-                {% set u = u + [e.name] %}
+                {% set ns.u = ns.u + [e.name] %}
               {% endif %}
             {% endfor %}
-            {{ u | tojson }}
+            {{ ns.u | tojson }}
 
 alert_plus:
   low_battery_alert:
