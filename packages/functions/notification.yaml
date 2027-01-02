@@ -16,7 +16,10 @@ intent_script:
     action:
       - action: script.sayto
         data:
-          person: "{{name}}"
+          # La phrase vocale transmet le nom affiché (« Émilie »), pas l'entité
+          person: >-
+            {{ states.person | selectattr('name', 'eq', name)
+               | map(attribute='entity_id') | first | default(name) }}
           message: "{{message}}"
 
 ################################################################################
@@ -159,27 +162,30 @@ script:
 
     sequence:
     - variables:
+        # La macro rend du texte (« True » / « False ») : toujours la convertir
+        # avec « | bool », sinon « False » passe pour vrai.
         media_player: >
           {%- from 'music_functions.jinja' import media_in_areas -%}
           {% from 'room_functions.jinja' import is_area_entity_room, is_area_in_quiet_mode %}
 
           {%- if person == "person.emilie"  -%}
-            {%- if not is_area_in_quiet_mode("chambre_emilie")  -%}
+            {%- if not is_area_in_quiet_mode("chambre_emilie") | bool  -%}
               {{media_in_areas('chambre_emilie')|from_json}}
             {%- endif -%}
           {%- elif person == "person.timothee"  -%}
-            {%- if not is_area_in_quiet_mode("chambre_timothee")  -%}
+            {%- if not is_area_in_quiet_mode("chambre_timothee") | bool  -%}
               {{media_in_areas('chambre_timothee')|from_json}}
             {%- endif -%}
           {%- elif person == "person.sebastien"  -%}
             {%- if (is_state("person.sebastien", 'home')) and 
-                   (not is_area_in_quiet_mode(states('sensor.room_seb'))) -%}
+                   (not is_area_in_quiet_mode(states('sensor.room_seb')) | bool) -%}
               {{media_in_areas(states('sensor.room_seb'))|from_json}}
             {%- endif -%}           
           {%- endif -%}
 
+        # Liste vide = aucune enceinte joignable dans la pièce
         action: >
-          {%- if media_player != ''  -%}
+          {%- if media_player | count > 0  -%}
             {{"tts.cloud_say"}}
           {%- else -%}
             {%- if person == "person.sebastien"  -%}

@@ -40,11 +40,11 @@ Quand la maison s'adresse à **une personne précise**, elle choisit le canal se
 | Personne | Condition | Canal |
 |---|---|---|
 | Émilie | sa chambre n'est pas en mode silence | annonce vocale dans sa chambre |
-| Émilie | sa chambre est en mode silence | **aucun message délivré** |
+| Émilie | sa chambre est en mode silence, ou son enceinte est indisponible | **aucun message délivré** |
 | Timothée | sa chambre n'est pas en mode silence | annonce vocale dans sa chambre |
-| Timothée | sa chambre est en mode silence | **aucun message délivré** |
+| Timothée | sa chambre est en mode silence, ou son enceinte est indisponible | **aucun message délivré** |
 | Sébastien | il est à la maison **et** la pièce où il se trouve n'est pas en silence | annonce vocale dans cette pièce |
-| Sébastien | tous les autres cas (pas à la maison, ou pièce en silence) | message sur son téléphone |
+| Sébastien | tous les autres cas (pas à la maison, pièce en silence, ou aucune enceinte disponible dans la pièce) | message sur son téléphone |
 | Laurine | dans tous les cas | message sur son téléphone |
 
 La pièce où se trouve Sébastien est déterminée par un capteur dédié à sa localisation interne à la maison.
@@ -112,7 +112,7 @@ Cette annonce est aussi accessible par commande vocale.
 ## Cas particuliers
 
 - **Mode silence global** : si le mode silence global est activé, les messages vocaux adressés à une personne sont supprimés dans toutes les pièces.
-- **Bascule vers le téléphone** : elle ne concerne que Sébastien. Pour les enfants, il n'y en a pas : si leur chambre est en silence, le message n'est pas délivré. La maison ne vérifie pas que l'enfant est dans sa chambre.
+- **Bascule vers le téléphone** : elle ne concerne que Sébastien. Pour les enfants, il n'y en a pas : si leur chambre est en silence ou leur enceinte indisponible, le message n'est pas délivré. La maison ne vérifie pas que l'enfant est dans sa chambre.
 
 ## Utilisée par
 
